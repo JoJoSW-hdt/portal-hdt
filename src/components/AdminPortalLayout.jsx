@@ -1,5 +1,5 @@
 import React from "react";
-import { ShieldCheck, Users, UserRound, LogOut, X, Clock3, Crown, AlertCircle, Award, CalendarDays, Eye, Pencil, Sparkles } from "lucide-react";
+import { ShieldCheck, Users, UserRound, LogOut, X, Clock3, Crown, AlertCircle, Award, CalendarDays, Eye, Pencil, Sparkles, Gift } from "lucide-react";
 import { Brand, BadgeModal } from "./PortalShared";
 import MemberModal from "./MemberModal";
 
@@ -10,7 +10,7 @@ export default function AdminPortalLayout({
   selectedMember, setSelectedMember, awards, ranks, manageMember, revokeMemberAccess,
   onExpGranted, children
 }) {
-  const titles={dashboard:"Visão geral",members:"Membros",myprofile:"Meu perfil",badges:"Catálogo de badges",approvals:"Aprovações",badgeadmin:"Gerenciar badges",grant:"Conceder badges",newsadmin:"Gerenciar notícias",eventsadmin:"Gerenciar eventos",ranks:"Configurar patentes",community:"Comunidade"};
+  const titles={dashboard:"Visão geral",members:"Membros",myprofile:"Meu perfil",badges:"Catálogo de badges",approvals:"Aprovações",badgeadmin:"Gerenciar badges",grant:"Conceder badges",newsadmin:"Gerenciar notícias",eventsadmin:"Gerenciar eventos",ranks:"Configurar patentes",battlepass:"Passe de Presença",community:"Comunidade"};
   return <div className="app-shell">
     <aside className="sidebar">
       <Brand/>
@@ -28,19 +28,12 @@ export default function AdminPortalLayout({
         {canPublish&&<button className={`nav-item ${view==="newsadmin"?"active":""}`} onClick={()=>setView("newsadmin")}><Pencil/>Gerenciar notícias</button>}
         {canManageEvents&&<button className={`nav-item ${view==="eventsadmin"?"active":""}`} onClick={()=>setView("eventsadmin")}><CalendarDays/>Gerenciar eventos</button>}
         {isFounder&&<button className={`nav-item ${view==="ranks"?"active":""}`} onClick={()=>setView("ranks")}><Crown/>Configurar patentes</button>}
+        {isFounder&&<button className={`nav-item ${view==="battlepass"?"active":""}`} onClick={()=>setView("battlepass")}><Gift/>Passe de Presença</button>}
       </>}
       <div className="sidebar-bottom"><div className="online-dot"/>Portal conectado</div>
     </aside>
     <main className="main-area">
-      <header className="topbar">
-        <div><span className="crumb">HERÓIS DO TEMPO</span><h1>{titles[view]}</h1></div>
-        <div className="top-user">
-          <div className="avatar">{profile.avatar_url?<img src={profile.avatar_url}/>:<span>{profile.display_name?.slice(0,1)||"H"}</span>}</div>
-          <div><strong>{profile.display_name}</strong><small>{roleNames[profile.role]}</small></div>
-          <button className="icon-btn" title="Voltar ao portal" onClick={()=>{setAdminMode(false);setView("home")}}><Eye/></button>
-          <button className="icon-btn" title="Sair" onClick={()=>supabase.auth.signOut()}><LogOut/></button>
-        </div>
-      </header>
+      <header className="topbar"><div><span className="crumb">HERÓIS DO TEMPO</span><h1>{titles[view]}</h1></div><div className="top-user"><div className="avatar">{profile.avatar_url?<img src={profile.avatar_url}/>:<span>{profile.display_name?.slice(0,1)||"H"}</span>}</div><div><strong>{profile.display_name}</strong><small>{roleNames[profile.role]}</small></div><button className="icon-btn" title="Voltar ao portal" onClick={()=>{setAdminMode(false);setView("home")}}><Eye/></button><button className="icon-btn" title="Sair" onClick={()=>supabase.auth.signOut()}><LogOut/></button></div></header>
       {message&&<div className="global-notice"><AlertCircle size={16}/>{message}<button onClick={()=>setMessage("")}><X size={15}/></button></div>}
       {children}
     </main>
