@@ -15,7 +15,7 @@ export default function PublicPortalContent({
   canPublish, newsPosts, events, members, awards, badges, setView,
   setSelectedBadge, setSelectedMember, filtered, search, setSearch,
   discord, setDiscord, tagline, setTagline, avatarFile, setAvatarFile,
-  busy, updateProfile,
+  busy, updateProfile, onFeaturedBadgesSaved,
 }) {
   return (
     <>
@@ -33,7 +33,7 @@ export default function PublicPortalContent({
       {view === "myprofile" && session && profile && <section className="public-profile-view">
         <div className="public-section-head"><div><span className="eyebrow">SUA JORNADA</span><h2>Meu perfil</h2><p>Suas informações, patente e conquistas no portal.</p></div></div>
         <div className="panel profile-panel"><div className="panel-heading"><div><h3>Personalizar meu perfil</h3><p>Somente você pode alterar estas informações.</p></div></div><ProfileEditForm profile={profile} discord={discord} tagline={tagline} avatarFile={avatarFile} busy={busy} onDiscordChange={setDiscord} onTaglineChange={setTagline} onAvatarChange={setAvatarFile} onSubmit={updateProfile}/></div>
-        <MyBadges awards={awards.filter(award => award.member_id === profile.id)} onBadge={setSelectedBadge}/>
+        <MyBadges awards={awards.filter(award => award.member_id === profile.id)} profile={profile} supabase={supabase} onSaved={onFeaturedBadgesSaved} onBadge={setSelectedBadge}/>
       </section>}
     </>
   );
