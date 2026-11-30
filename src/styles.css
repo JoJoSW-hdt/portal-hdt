@@ -196,3 +196,18 @@
  .auth-modal input{min-height:44px}
  .auth-modal .primary-btn{min-height:46px;margin-top:5px}
 }
+
+
+/* Seleção de badges em destaque no perfil */
+.featured-badge-count{display:inline-flex;align-items:center;justify-content:center;min-width:38px;padding:6px 10px;border:1px solid #d8e2d2;border-radius:20px;background:#f2f6ee;color:#486447;font:700 11px 'DM Mono',monospace}
+.featured-badge-picker{margin-top:22px;padding-top:16px;border-top:1px solid #e8ede4}
+.featured-badge-picker>strong{display:flex;align-items:center;gap:7px;color:#40583e;font-size:12px}
+.featured-badge-picker>p{margin:6px 0 12px;color:#788575;font-size:11px;line-height:1.5}
+.featured-badge-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.featured-badge-option{position:relative;display:flex;align-items:center;gap:8px;min-width:0;padding:8px;border:1px solid #e1e7dc;border-radius:9px;background:#fffefa;color:#53634e;text-align:left;font-size:10px;cursor:pointer}
+.featured-badge-option img{width:34px;height:34px;flex:0 0 34px;object-fit:contain}
+.featured-badge-option span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.featured-badge-option>svg{margin-left:auto;flex:0 0 auto}
+.featured-badge-option.selected{border-color:#6b9560;background:#f0f6ec;box-shadow:inset 0 0 0 1px #6b9560;color:#355c35}
+.featured-badge-preview{min-height:12px}
+@media(max-width:620px){.featured-badge-options{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-badge-option{padding:7px}.featured-badge-option img{width:30px;height:30px;flex-basis:30px}}
