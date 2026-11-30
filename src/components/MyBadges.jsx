@@ -48,7 +48,7 @@ export default function MyBadges({ awards, profile, supabase, onBadge, onSaved }
       });
       if (saveError) throw saveError;
       setSavedIds(selectedIds);
-      await onSaved?.();
+      await onSaved?.(selectedIds);
     } catch (err) {
       setError(err.message || "Não foi possível salvar suas badges em destaque.");
     } finally {
