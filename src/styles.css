@@ -183,3 +183,16 @@
 .signup-approval-notice strong{color:#4e3c1e}
 .signup-approval-notice .signup-approval-last{padding-top:8px;border-top:1px solid #eadbb8;font-weight:800}
 @media(max-width:480px){.signup-approval-notice{padding:12px}.signup-approval-heading{font-size:9px}.signup-approval-notice p{font-size:10px}}
+
+
+/* Cadastro mobile: permitir alcançar todos os campos mesmo com o teclado aberto */
+@media(max-width:620px){
+ .modal-backdrop{display:grid;place-items:start center;overflow-y:auto;overscroll-behavior:contain;padding:12px}
+ .auth-modal{width:min(100%,410px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:auto 0;padding:22px 20px 24px;scroll-padding-bottom:24px}
+ .auth-modal .brand{margin-bottom:8px}
+ .auth-modal h2{margin:2px 0 6px}
+ .auth-modal .signup-approval-notice{gap:7px;margin:0 0 4px}
+ .auth-modal label{margin:5px 0}
+ .auth-modal input{min-height:44px}
+ .auth-modal .primary-btn{min-height:46px;margin-top:5px}
+}
