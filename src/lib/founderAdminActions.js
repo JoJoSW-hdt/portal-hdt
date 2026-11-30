@@ -10,7 +10,7 @@ export async function saveCommunityRank(supabase, editingRank, rank) {
     p_description: rank.description,
     p_color: rank.color,
     p_sort_order: Number(rank.sort_order),
-    p_min_days: Number(rank.min_days),
+    p_min_days: 0,
     p_min_exp: Number(rank.min_exp),
     p_active: rank.active,
   });
@@ -27,20 +27,6 @@ export async function adjustMemberExp(supabase, memberId, amount, reason) {
     p_member_id: memberId,
     p_amount: Number(amount),
     p_reason: reason,
-  });
-  if (error) throw error;
-}
-
-export async function scanRankPromotions(supabase) {
-  const { data, error } = await supabase.rpc("admin_scan_rank_promotions");
-  if (error) throw error;
-  return data || 0;
-}
-
-export async function reviewRankPromotion(supabase, requestId, approve) {
-  const { error } = await supabase.rpc("admin_review_rank_promotion", {
-    p_request_id: requestId,
-    p_approve: approve,
   });
   if (error) throw error;
 }
