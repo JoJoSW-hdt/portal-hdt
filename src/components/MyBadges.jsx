@@ -12,8 +12,9 @@ export default function MyBadges({ awards, profile, supabase, onBadge, onSaved }
   const [error, setError] = useState("");
 
   useEffect(() => {
+    const ownedIds = new Set(awards.map(award => award.id));
     const initial = Array.isArray(profile?.featured_badge_ids)
-      ? profile.featured_badge_ids
+      ? profile.featured_badge_ids.filter(id => ownedIds.has(id)).slice(0, 5)
       : defaults;
     setSelectedIds(initial);
     setSavedIds(initial);
