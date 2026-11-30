@@ -16,7 +16,6 @@ export default function PublicHomeSections({ newsPosts, events, members, awards,
     {publishedEvents.length ? <div className="events-grid">{publishedEvents.slice(0,3).map(e=><EventCard key={e.id} event={e}/>)}</div> : <div className="empty-public"><div className="empty-public-icon"><CalendarDays size={25}/></div><strong>Nenhum evento anunciado por enquanto</strong><span>Volte em breve para descobrir os próximos encontros.</span></div>}
     <div className="public-section-head"><div><span className="eyebrow">A NOSSA COMUNIDADE</span><h2>Aventureiros em destaque</h2></div><button className="link-btn" onClick={onMembers}>Ver todos <span>→</span></button></div>
     <div className="public-members">{approvedMembers.slice(0,4).map(m=><PublicMember key={m.id} member={m} awards={awards.filter(a=>a.member_id===m.id)} onBadge={onBadge} onProfile={onProfile}/>)}</div>
-    <div className="public-section-head"><div><span className="eyebrow">COLECIONE CONQUISTAS</span><h2>Distintivos do portal</h2></div><button className="link-btn" onClick={onBadges}>Ver coleção →</button></div>
-    <BadgeCatalog badges={badges.slice(0,6)}/>
+
   </>;
 }
