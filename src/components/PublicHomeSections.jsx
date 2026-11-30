@@ -1,10 +1,10 @@
 import React from "react";
 import { Leaf, CalendarDays } from "lucide-react";
 import { cleanHtml } from "../RichTextEditor";
-import { EventCard, PublicMember, BadgeCatalog } from "./PortalShared";
+import { EventCard, PublicMember } from "./PortalShared";
 import { getUpcomingEvents } from "../lib/eventSchedule";
 
-export default function PublicHomeSections({ newsPosts, events, members, awards, badges, onNews, onEvents, onMembers, onBadges, onBadge, onProfile }) {
+export default function PublicHomeSections({ newsPosts, events, members, awards, onNews, onEvents, onMembers, onBadge, onProfile }) {
   const publishedNews = newsPosts.filter(n => n.status === "published" && (!n.published_at || new Date(n.published_at) <= new Date()));
   const publishedEvents = getUpcomingEvents(events);
   const approvedMembers = members.filter(m => m.status === "approved");
