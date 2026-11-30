@@ -1,0 +1,2 @@
+drop policy if exists "Founder can read all battle passes" on public.daily_battle_passes;
+create policy "Founder can read all battle passes" on public.daily_battle_passes for select to authenticated using(exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.status='approved' and p.role='founder'));
