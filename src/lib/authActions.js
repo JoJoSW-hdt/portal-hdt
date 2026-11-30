@@ -8,7 +8,7 @@ export async function submitPortalAuth(supabase, { authMode, email, password, us
     if (error) throw error;
     return {
       mode: "login",
-      message: "Cadastro enviado! Aguarde a análise da equipe. Confira também sua caixa de spam/lixo eletrônico para não perder mensagens de confirmação.",
+      message: "Cadastro enviado com sucesso! Atenção: sua conta ainda precisa ser aprovada pela equipe antes de você acessar o portal. Acompanhe o e-mail informado e confira também o spam/lixo eletrônico: as mensagens sobre a aprovação podem cair nessa pasta. A análise pode levar até 24 horas.",
     };
   }
 
