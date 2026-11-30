@@ -1,9 +1,10 @@
 import React from "react";
 import { CalendarDays } from "lucide-react";
 import { EventCard } from "./PortalShared";
+import { getUpcomingEvents } from "../lib/eventSchedule";
 
 export default function PublicEventsPage({ events }) {
-  const published = events.filter(e => e.status === "published");
+  const published = getUpcomingEvents(events);
 
   return <>
     <div className="public-section-head">
