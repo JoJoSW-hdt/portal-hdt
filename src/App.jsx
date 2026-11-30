@@ -64,7 +64,7 @@ export default function App(){
     filtered={filtered} search={search} setSearch={setSearch}
     discord={discord} setDiscord={setDiscord} tagline={tagline} setTagline={setTagline}
     avatarFile={avatarFile} setAvatarFile={setAvatarFile} busy={busy}
-    updateProfile={updateProfile}
+    updateProfile={updateProfile} onFeaturedBadgesSaved={loadProfile}
   />
 </PublicPortalLayout>;
  const myAwards=awards.filter(a=>a.member_id===profile.id);
@@ -96,7 +96,7 @@ export default function App(){
    grantBadge={grantBadge} setGrantMember={setGrantMember} setGrantBadge={setGrantBadge}
    grant={grant} revoke={revoke} supabase={supabase} loadPublic={loadPublic}
    setMessage={setMessage} canManageEvents={canManageEvents} isFounder={isFounder}
-   staffPermissions={staffPermissions}
+   staffPermissions={staffPermissions} onFeaturedBadgesSaved={loadProfile}
   />
- </AdminPortalLayout>;
+</AdminPortalLayout>;
 }
