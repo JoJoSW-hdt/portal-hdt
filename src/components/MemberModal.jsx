@@ -9,6 +9,7 @@ function MemberModal({
   onBadge,
   ranks = [],
   isFounder = false,
+  isModerator = false,
   canGrantExp = false,
   onExpGranted,
   onAdminChange,
@@ -169,16 +170,16 @@ function MemberModal({
           </section>
         )}
 
-        {isFounder && (
+        {isModerator && (
           <section className="member-admin-tools">
             <div className="member-admin-heading">
               <Crown size={18} />
               <div>
-                <h3>Administração do membro</h3>
-                <p>Alterações restritas ao Fundador e registradas no histórico.</p>
+                <h3>Ferramentas de moderação</h3>
+                <p>Gerencie a patente e o acesso deste membro. A atribuição de cargos administrativos continua exclusiva do Founder.</p>
               </div>
             </div>
-            {member.role === "founder" ? (
+            {isFounder && (member.role === "founder" ? (
               <p className="member-admin-error">O cargo Founder é protegido e não pode ser alterado por esta tela.</p>
             ) : member.status !== "approved" ? (
               <p className="member-admin-error">Atribuição de cargo disponível apenas para membros aprovados.</p>
@@ -213,7 +214,7 @@ function MemberModal({
               <p className="empty-copy">A patente pode ser administrada após a aprovação do membro.</p>
             )}
             {error && <p className="member-admin-error">{error}</p>}
-            <div className="member-admin-history">
+            {isFounder && <div className="member-admin-history">
               <strong>Histórico de alterações</strong>
               {history.length ? history.map((item, index) => (
                 <div key={index}>
@@ -221,7 +222,7 @@ function MemberModal({
                   <small>{new Date(item.created_at).toLocaleString("pt-BR")}</small>
                 </div>
               )) : <p>Nenhuma alteração administrativa registrada.</p>}
-            </div>
+            </div>}
             {member.status === "approved" && member.role !== "founder" && (
               <div className="member-revoke-access">
                 <strong>Controle de acesso</strong>
