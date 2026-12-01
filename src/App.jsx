@@ -37,7 +37,7 @@ export default function App(){
   setMembers, setBadges, setAwards, setRanks, setNewsPosts, setEvents,
   setProfile, setLoading, setMessage,
  });
- const { isAdmin, isFounder, canManageEvents, canApprove, canGrant, canPublish, canGrantExp, canEnterAdmin } = usePortalPermissions(profile);
+ const { isAdmin, isFounder, isModerator, canManageEvents, canApprove, canGrant, canPublish, canGrantExp, canEnterAdmin } = usePortalPermissions(profile);
  const {
   submitAuth, updateProfile, memberAction, saveBadge, deleteBadge,
   grant, revoke, manageMember, revokeMemberAccess,
@@ -78,7 +78,7 @@ export default function App(){
   themeClass={themeClass} profile={profile} roleNames={roleNames} view={view} setView={setView} setAdminMode={setAdminMode}
   setDiscord={setDiscord} setTagline={setTagline} supabase={supabase}
   canApprove={canApprove} canGrant={canGrant} canGrantExp={canGrantExp} canPublish={canPublish}
-  canManageEvents={canManageEvents} isAdmin={isAdmin} isFounder={isFounder}
+  canManageEvents={canManageEvents} isAdmin={isAdmin} isFounder={isFounder} isModerator={isModerator}
   message={message} setMessage={setMessage} selectedBadge={selectedBadge} setSelectedBadge={setSelectedBadge}
   selectedMember={selectedMember} setSelectedMember={setSelectedMember} awards={awards} ranks={ranks} manageMember={manageMember}
   revokeMemberAccess={revokeMemberAccess} onExpGranted={async()=>{await loadPublic();await loadProfile()}}
