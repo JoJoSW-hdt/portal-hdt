@@ -21,7 +21,7 @@ export default function App(){
  const themeClass=themeActive?"theme-christmas":"";
 
 
- const [profile,setProfile]=useState(null),[members,setMembers]=useState([]),[badges,setBadges]=useState([]),[awards,setAwards]=useState([]),[ranks,setRanks]=useState([]),[newsPosts,setNewsPosts]=useState([]),[events,setEvents]=useState([]),[staffPermissions,setStaffPermissions]=useState({approve_members:false,grant_badges:false,grant_exp:false,publish_news:false}),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[showAuth,setShowAuth]=useState(false);
+ const [profile,setProfile]=useState(null),[members,setMembers]=useState([]),[badges,setBadges]=useState([]),[awards,setAwards]=useState([]),[ranks,setRanks]=useState([]),[newsPosts,setNewsPosts]=useState([]),[events,setEvents]=useState([]),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[showAuth,setShowAuth]=useState(false);
  const {
   authMode,setAuthMode,email,setEmail,password,setPassword,username,setUsername,
   displayName,setDisplayName,discord,setDiscord,tagline,setTagline,avatarFile,setAvatarFile,
@@ -35,9 +35,9 @@ export default function App(){
  const { loadPublic, loadProfile } = usePortalData({
   supabase, hasSupabaseConfig, session,
   setMembers, setBadges, setAwards, setRanks, setNewsPosts, setEvents,
-  setStaffPermissions, setProfile, setLoading, setMessage,
+  setProfile, setLoading, setMessage,
  });
- const { isAdmin, isFounder, canManageEvents, canApprove, canGrant, canPublish, canGrantExp, canEnterAdmin } = usePortalPermissions(profile, staffPermissions);
+ const { isAdmin, isFounder, canManageEvents, canApprove, canGrant, canPublish, canGrantExp, canEnterAdmin } = usePortalPermissions(profile);
  const {
   submitAuth, updateProfile, memberAction, saveBadge, deleteBadge,
   grant, revoke, manageMember, revokeMemberAccess,
@@ -102,7 +102,7 @@ export default function App(){
    grantBadge={grantBadge} setGrantMember={setGrantMember} setGrantBadge={setGrantBadge}
    grant={grant} revoke={revoke} supabase={supabase} loadPublic={loadPublic}
    setMessage={setMessage} canManageEvents={canManageEvents} isFounder={isFounder}
-   staffPermissions={staffPermissions} themeSettings={themeSettings} onThemeSaved={setThemeSettings} onFeaturedBadgesSaved={ids=>setProfile(current=>({...current,featured_badge_ids:ids}))}
+   themeSettings={themeSettings} onThemeSaved={setThemeSettings} onFeaturedBadgesSaved={ids=>setProfile(current=>({...current,featured_badge_ids:ids}))}
   />
 </AdminPortalLayout>;
 }
