@@ -16,7 +16,7 @@ import PublicPortalContent from "./components/PublicPortalContent";
 
 export default function App(){
  const [themeSettings,setThemeSettings]=useState({theme_key:"default",enabled:false,activation_mode:"manual",starts_at:null,ends_at:null});
- useEffect(()=>{let alive=true;const loadTheme=async()=>{const {data}=await supabase.from("portal_theme_settings").select("*").eq("id",true).maybeSingle();if(alive&&data)setThemeSettings(data)};loadTheme();const timer=setInterval(loadTheme,60000);return()=>{alive=false;clearInterval(timer)}},[]);
+ useEffect(()=>{if(!supabase)return;let alive=true;const loadTheme=async()=>{const {data}=await supabase.from("portal_theme_settings").select("*").eq("id",true).maybeSingle();if(alive&&data)setThemeSettings(data)};loadTheme();const timer=setInterval(loadTheme,60000);return()=>{alive=false;clearInterval(timer)}},[]);
  const themeActive=themeSettings.enabled&&themeSettings.theme_key==="christmas"&&(themeSettings.activation_mode==="manual"||(themeSettings.starts_at&&themeSettings.ends_at&&Date.now()>=new Date(themeSettings.starts_at).getTime()&&Date.now()<=new Date(themeSettings.ends_at).getTime()));
  const themeClass=themeActive?"theme-christmas":"";
 
