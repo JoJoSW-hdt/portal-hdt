@@ -53,7 +53,7 @@ export default function App(){
  if(session&&!profile)return <main className="auth-wrap"><section className="auth-card pending-card"><Brand/><h1>Não foi possível carregar seu perfil</h1><p>{message||"Não encontramos os dados desta conta no portal."}</p><button className="primary-btn" onClick={loadProfile}>Tentar novamente</button><button className="outline-btn" onClick={()=>supabase.auth.signOut()}>Sair da conta</button></section></main>;
  if(session&&profile.status!=="approved")return <main className="auth-wrap"><section className="auth-card pending-card"><Brand/><div className="pending-icon"><Clock3 size={34}/></div><h1>{profile.status==="suspended"?"Acesso ao portal revogado":"Seu cadastro está em análise"}</h1><p>{profile.status==="suspended"?"O acesso desta conta foi revogado pela administração. Se acredita que isso aconteceu por engano, entre em contato com a equipe.":"A administração precisa aprovar sua entrada antes de liberar o acesso."}</p><button className="outline-btn" onClick={()=>supabase.auth.signOut()}>Sair da conta</button></section></main>;
  if(!adminMode)return <PublicPortalLayout
-  profile={profile} session={session} roleNames={roleNames} canEnterAdmin={canEnterAdmin}
+  themeClass={themeClass} profile={profile} session={session} roleNames={roleNames} canEnterAdmin={canEnterAdmin}
   view={view} setView={setView} setAdminMode={setAdminMode} setDiscord={setDiscord}
   setTagline={setTagline} supabase={supabase} setShowAuth={setShowAuth} setAuthMode={setAuthMode}
   showAuth={showAuth} message={message} setMessage={setMessage}
@@ -75,7 +75,7 @@ export default function App(){
 </PublicPortalLayout>;
  const myAwards=awards.filter(a=>a.member_id===profile.id);
  return <AdminPortalLayout
-  profile={profile} roleNames={roleNames} view={view} setView={setView} setAdminMode={setAdminMode}
+  themeClass={themeClass} profile={profile} roleNames={roleNames} view={view} setView={setView} setAdminMode={setAdminMode}
   setDiscord={setDiscord} setTagline={setTagline} supabase={supabase}
   canApprove={canApprove} canGrant={canGrant} canGrantExp={canGrantExp} canPublish={canPublish}
   canManageEvents={canManageEvents} isAdmin={isAdmin} isFounder={isFounder}
