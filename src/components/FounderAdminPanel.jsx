@@ -12,7 +12,7 @@ export default function FounderAdminPanel({supabase,members,ranks,onRefresh,onMe
  useEffect(()=>{loadExpHistory();},[]);
  async function saveRank(e){e.preventDefault();setBusy(true);try{await saveCommunityRank(supabase,editingRank,rank);onMessage("Patente salva. Os membros elegíveis foram atualizados automaticamente pela EXP.");setRank(emptyRank);setEditingRank(null);onRefresh();}catch(error){onMessage(error.message);}finally{setBusy(false);}}
  async function deleteRank(id){if(!confirm("Excluir esta patente?"))return;try{await deleteCommunityRank(supabase,id);onMessage("Patente excluída.");onRefresh();}catch(error){onMessage(error.message);}}
- async function assignModerator(memberId,role){try{await updateStaffRole(supabase,memberId,role);onMessage(role==="moderator"?"Cargo Moderador atribuído.":"Cargo Moderador removido.");onRefresh();}catch(error){onMessage(error.message);}}
+ async function assignModerator(memberId,role){try{await updateModeratorRole(supabase,memberId,role);onMessage(role==="moderator"?"Cargo Moderador atribuído.":"Cargo Moderador removido.");onRefresh();}catch(error){onMessage(error.message);}}
  return <section className="content">
   <div className="panel"><div className="panel-heading"><div><h3>{editingRank?"Editar patente":"Criar patente"}</h3><p>Progressão exclusivamente por EXP acumulada. Ao atingir o limite, a patente é atualizada automaticamente.</p></div><Crown/></div>
    <form className="badge-form" onSubmit={saveRank}>
