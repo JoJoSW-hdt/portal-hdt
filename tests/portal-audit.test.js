@@ -14,23 +14,26 @@ test("pending and suspended profiles receive no administrative permissions", () 
   }
 });
 
-test("staff permissions are limited to the switches granted by the founder", () => {
-  const access = usePortalPermissions(
-    { id: "staff-1", role: "staff", status: "approved" },
-    { approve_members: true, grant_badges: false, grant_exp: true, publish_news: false },
-  );
+test("Moderador receives the full operational administration toolkit", () => {
+  const access = usePortalPermissions({ id: "moderator-1", role: "moderator", status: "approved" });
+  assert.equal(access.isAdmin, true);
+  assert.equal(access.isFounder, false);
+  assert.equal(access.isModerator, true);
   assert.equal(access.canApprove, true);
-  assert.equal(access.canGrant, false);
+  assert.equal(access.canGrant, true);
   assert.equal(access.canGrantExp, true);
-  assert.equal(access.canPublish, false);
+  assert.equal(access.canPublish, true);
   assert.equal(access.canManageEvents, true);
+  assert.equal(access.canEnterAdmin, true);
 });
 
-test("legacy admin role cannot publish news or manage events from the interface", () => {
-  const access = usePortalPermissions({ id: "admin-1", role: "admin", status: "approved" });
-  assert.equal(access.isAdmin, true);
-  assert.equal(access.canPublish, false);
-  assert.equal(access.canManageEvents, false);
+test("legacy administrative roles are not accepted by the simplified interface", () => {
+  for (const role of ["staff", "admin", "organizer"]) {
+    const access = usePortalPermissions({ id: "legacy-1", role, status: "approved" });
+    assert.equal(access.isAdmin, false);
+    assert.equal(access.canPublish, false);
+    assert.equal(access.canManageEvents, false);
+  }
 });
 
 test("clearing a future news schedule changes it to immediate publication", () => {
@@ -63,11 +66,11 @@ test("missing profile data returns a recoverable error instead of dereferencing 
   const result = await fetchAuthenticatedProfile(supabase, "missing-user");
   assert.equal(result.profile, null);
   assert.equal(result.error.message, "Profile not found");
-  assert.equal(result.staffPermissions.grant_exp, false);
+  assert.equal("staffPermissions" in result, false);
 });
 
-test("staff permissions fail closed when the permissions row cannot be read", async () => {
-  const profile = { id: "staff-1", status: "approved", role: "staff", community_rank_id: null };
+test("approved Moderator profile loads without a separate permission matrix", async () => {
+  const profile = { id: "moderator-1", status: "approved", role: "moderator", community_rank_id: null };
   const supabase = {
     from(table) {
       const query = {
@@ -75,17 +78,19 @@ test("staff permissions fail closed when the permissions row cannot be read", as
         eq() { return this; },
         maybeSingle: async () => {
           if (table === "profiles") return { data: profile, error: null };
-          if (table === "portal_roles") return { data: null, error: { message: "Permission lookup failed" } };
-          return { data: { exp_total: 50 }, error: null };
+          if (table === "community_ranks") return { data: null, error: null };
+          if (table === "member_exp_balances") return { data: { exp_total: 50 }, error: null };
+          throw new Error("Unexpected table: " + table);
         },
       };
       return query;
     },
   };
-  const result = await fetchAuthenticatedProfile(supabase, "staff-1");
-  assert.equal(result.staffPermissions.approve_members, false);
-  assert.equal(result.staffPermissions.publish_news, false);
-  assert.equal(result.error.message, "Permission lookup failed");
+  const result = await fetchAuthenticatedProfile(supabase, "moderator-1");
+  assert.equal(result.profile.role, "moderator");
+  assert.equal(result.profile.exp_total, 50);
+  assert.equal(result.error, null);
+  assert.equal("staffPermissions" in result, false);
 });
 
 test("homepage event list includes upcoming and ongoing events but excludes past and drafts", () => {
