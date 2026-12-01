@@ -170,7 +170,7 @@ function MemberModal({
           </section>
         )}
 
-        {isModerator && (
+        {(isModerator || isFounder) && (
           <section className="member-admin-tools">
             <div className="member-admin-heading">
               <Crown size={18} />
