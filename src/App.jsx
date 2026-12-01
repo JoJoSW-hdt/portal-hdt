@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Clock3 } from "lucide-react";
 import { hasSupabaseConfig, supabase } from "./lib/supabase";
 import { usePortalSession } from "./hooks/usePortalSession";
@@ -15,7 +15,7 @@ import PublicPortalContent from "./components/PublicPortalContent";
 
 
 export default function App(){
- const [profile,setProfile]=useState(null),[members,setMembers]=useState([]),[badges,setBadges]=useState([]),[awards,setAwards]=useState([]),[ranks,setRanks]=useState([]),[newsPosts,setNewsPosts]=useState([]),[events,setEvents]=useState([]),[staffPermissions,setStaffPermissions]=useState({approve_members:false,grant_badges:false,grant_exp:false,publish_news:false}),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[showAuth,setShowAuth]=useState(false);
+ const [themeSettings,setThemeSettings]=useState({theme_key:"default",enabled:false,activation_mode:"manual",starts_at:null,ends_at:null});\n const [profile,setProfile]=useState(null),[members,setMembers]=useState([]),[badges,setBadges]=useState([]),[awards,setAwards]=useState([]),[ranks,setRanks]=useState([]),[newsPosts,setNewsPosts]=useState([]),[events,setEvents]=useState([]),[staffPermissions,setStaffPermissions]=useState({approve_members:false,grant_badges:false,grant_exp:false,publish_news:false}),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[showAuth,setShowAuth]=useState(false);
  const {
   authMode,setAuthMode,email,setEmail,password,setPassword,username,setUsername,
   displayName,setDisplayName,discord,setDiscord,tagline,setTagline,avatarFile,setAvatarFile,
@@ -96,7 +96,7 @@ export default function App(){
    grantBadge={grantBadge} setGrantMember={setGrantMember} setGrantBadge={setGrantBadge}
    grant={grant} revoke={revoke} supabase={supabase} loadPublic={loadPublic}
    setMessage={setMessage} canManageEvents={canManageEvents} isFounder={isFounder}
-   staffPermissions={staffPermissions} onFeaturedBadgesSaved={ids=>setProfile(current=>({...current,featured_badge_ids:ids}))}
+   staffPermissions={staffPermissions} themeSettings={themeSettings} onThemeSaved={setThemeSettings} onFeaturedBadgesSaved={ids=>setProfile(current=>({...current,featured_badge_ids:ids}))}
   />
 </AdminPortalLayout>;
 }
