@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Pencil, Trash2, Crown } from "lucide-react";
 import { fetchMemberExpHistory } from "../lib/founderAdminData";
-import { saveCommunityRank, deleteCommunityRank, updateStaffRole } from "../lib/founderAdminActions";
+import { saveCommunityRank, deleteCommunityRank, updateModeratorRole } from "../lib/founderAdminActions";
 
 const emptyRank={name:"",description:"",color:"#22C55E",sort_order:1,min_exp:0,active:true};
 
