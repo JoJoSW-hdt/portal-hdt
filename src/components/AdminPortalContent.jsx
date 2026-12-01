@@ -1,5 +1,6 @@
 import React from "react";
-import FounderAdminPanel from "./FounderAdminPanel";\nimport PortalThemeAdmin from "./PortalThemeAdmin";
+import FounderAdminPanel from "./FounderAdminPanel";
+import PortalThemeAdmin from "./PortalThemeAdmin";
 import DailyBattlePassAdmin from "./DailyBattlePassAdmin";
 import MemberApprovals from "./MemberApprovals";
 import DashboardOverview from "./DashboardOverview";
@@ -36,7 +37,8 @@ export default function AdminPortalContent({
       {view === "newsadmin" && canPublish && <NewsAdminPanel supabase={supabase} profile={profile} newsPosts={newsPosts} onRefresh={loadPublic} onMessage={setMessage}/>}
       {view === "eventsadmin" && canManageEvents && <EventAdminPanel supabase={supabase} profile={profile} events={events} badges={badges} onRefresh={loadPublic} onMessage={setMessage}/>}
       {view === "ranks" && isFounder && <FounderAdminPanel supabase={supabase} members={members} ranks={ranks} staffPermissions={staffPermissions} onRefresh={loadPublic} onMessage={setMessage}/>}
-      {view === "themeadmin" && isFounder && <PortalThemeAdmin supabase={supabase} settings={themeSettings} onSaved={onThemeSaved} onMessage={setMessage}/>}\n      {view === "battlepass" && isFounder && <DailyBattlePassAdmin supabase={supabase} badges={badges} onRefresh={loadPublic} onMessage={setMessage}/>}
+      {view === "themeadmin" && isFounder && <PortalThemeAdmin supabase={supabase} settings={themeSettings} onSaved={onThemeSaved} onMessage={setMessage}/>}
+      {view === "battlepass" && isFounder && <DailyBattlePassAdmin supabase={supabase} badges={badges} onRefresh={loadPublic} onMessage={setMessage}/>}
     </>
   );
 }
