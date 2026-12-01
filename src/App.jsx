@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Clock3 } from "lucide-react";
 import { hasSupabaseConfig, supabase } from "./lib/supabase";
 import { usePortalSession } from "./hooks/usePortalSession";
@@ -15,6 +15,12 @@ import PublicPortalContent from "./components/PublicPortalContent";
 
 
 export default function App(){
+ const [themeSettings,setThemeSettings]=useState({theme_key:"default",enabled:false,activation_mode:"manual",starts_at:null,ends_at:null});
+ useEffect(()=>{if(!supabase)return;let alive=true;const loadTheme=async()=>{const {data}=await supabase.from("portal_theme_settings").select("*").eq("id",true).maybeSingle();if(alive&&data)setThemeSettings(data)};loadTheme();const timer=setInterval(loadTheme,60000);return()=>{alive=false;clearInterval(timer)}},[]);
+ const themeActive=themeSettings.enabled&&themeSettings.theme_key==="christmas"&&(themeSettings.activation_mode==="manual"||(themeSettings.starts_at&&themeSettings.ends_at&&Date.now()>=new Date(themeSettings.starts_at).getTime()&&Date.now()<=new Date(themeSettings.ends_at).getTime()));
+ const themeClass=themeActive?"theme-christmas":"";
+
+
  const [profile,setProfile]=useState(null),[members,setMembers]=useState([]),[badges,setBadges]=useState([]),[awards,setAwards]=useState([]),[ranks,setRanks]=useState([]),[newsPosts,setNewsPosts]=useState([]),[events,setEvents]=useState([]),[staffPermissions,setStaffPermissions]=useState({approve_members:false,grant_badges:false,grant_exp:false,publish_news:false}),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[showAuth,setShowAuth]=useState(false);
  const {
   authMode,setAuthMode,email,setEmail,password,setPassword,username,setUsername,
@@ -47,7 +53,7 @@ export default function App(){
  if(session&&!profile)return <main className="auth-wrap"><section className="auth-card pending-card"><Brand/><h1>Não foi possível carregar seu perfil</h1><p>{message||"Não encontramos os dados desta conta no portal."}</p><button className="primary-btn" onClick={loadProfile}>Tentar novamente</button><button className="outline-btn" onClick={()=>supabase.auth.signOut()}>Sair da conta</button></section></main>;
  if(session&&profile.status!=="approved")return <main className="auth-wrap"><section className="auth-card pending-card"><Brand/><div className="pending-icon"><Clock3 size={34}/></div><h1>{profile.status==="suspended"?"Acesso ao portal revogado":"Seu cadastro está em análise"}</h1><p>{profile.status==="suspended"?"O acesso desta conta foi revogado pela administração. Se acredita que isso aconteceu por engano, entre em contato com a equipe.":"A administração precisa aprovar sua entrada antes de liberar o acesso."}</p><button className="outline-btn" onClick={()=>supabase.auth.signOut()}>Sair da conta</button></section></main>;
  if(!adminMode)return <PublicPortalLayout
-  profile={profile} session={session} roleNames={roleNames} canEnterAdmin={canEnterAdmin}
+  themeClass={themeClass} profile={profile} session={session} roleNames={roleNames} canEnterAdmin={canEnterAdmin}
   view={view} setView={setView} setAdminMode={setAdminMode} setDiscord={setDiscord}
   setTagline={setTagline} supabase={supabase} setShowAuth={setShowAuth} setAuthMode={setAuthMode}
   showAuth={showAuth} message={message} setMessage={setMessage}
@@ -69,7 +75,7 @@ export default function App(){
 </PublicPortalLayout>;
  const myAwards=awards.filter(a=>a.member_id===profile.id);
  return <AdminPortalLayout
-  profile={profile} roleNames={roleNames} view={view} setView={setView} setAdminMode={setAdminMode}
+  themeClass={themeClass} profile={profile} roleNames={roleNames} view={view} setView={setView} setAdminMode={setAdminMode}
   setDiscord={setDiscord} setTagline={setTagline} supabase={supabase}
   canApprove={canApprove} canGrant={canGrant} canGrantExp={canGrantExp} canPublish={canPublish}
   canManageEvents={canManageEvents} isAdmin={isAdmin} isFounder={isFounder}
@@ -96,7 +102,7 @@ export default function App(){
    grantBadge={grantBadge} setGrantMember={setGrantMember} setGrantBadge={setGrantBadge}
    grant={grant} revoke={revoke} supabase={supabase} loadPublic={loadPublic}
    setMessage={setMessage} canManageEvents={canManageEvents} isFounder={isFounder}
-   staffPermissions={staffPermissions} onFeaturedBadgesSaved={ids=>setProfile(current=>({...current,featured_badge_ids:ids}))}
+   staffPermissions={staffPermissions} themeSettings={themeSettings} onThemeSaved={setThemeSettings} onFeaturedBadgesSaved={ids=>setProfile(current=>({...current,featured_badge_ids:ids}))}
   />
 </AdminPortalLayout>;
 }

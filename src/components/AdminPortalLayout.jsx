@@ -1,17 +1,17 @@
 import React from "react";
-import { ShieldCheck, Users, UserRound, LogOut, X, Clock3, Crown, AlertCircle, Award, CalendarDays, Eye, Pencil, Sparkles, Gift } from "lucide-react";
+import { ShieldCheck, Users, UserRound, LogOut, X, Clock3, Crown, AlertCircle, Award, CalendarDays, Eye, Pencil, Sparkles, Gift, Palette } from "lucide-react";
 import { Brand, BadgeModal } from "./PortalShared";
 import MemberModal from "./MemberModal";
 
 export default function AdminPortalLayout({
-  profile, roleNames, view, setView, setAdminMode, setDiscord, setTagline,
+  profile, roleNames, view, setView, setAdminMode, setDiscord, setTagline, themeClass="",
   supabase, canApprove, canGrant, canGrantExp, canPublish, canManageEvents,
   isAdmin, isFounder, message, setMessage, selectedBadge, setSelectedBadge,
   selectedMember, setSelectedMember, awards, ranks, manageMember, revokeMemberAccess,
   onExpGranted, children
 }) {
-  const titles={dashboard:"Visão geral",members:"Membros",myprofile:"Meu perfil",badges:"Catálogo de badges",approvals:"Aprovações",badgeadmin:"Gerenciar badges",grant:"Conceder badges",newsadmin:"Gerenciar notícias",eventsadmin:"Gerenciar eventos",ranks:"Configurar patentes",battlepass:"Passe de Presença",community:"Comunidade"};
-  return <div className="app-shell">
+  const titles={dashboard:"Visão geral",members:"Membros",myprofile:"Meu perfil",badges:"Catálogo de badges",approvals:"Aprovações",badgeadmin:"Gerenciar badges",grant:"Conceder badges",newsadmin:"Gerenciar notícias",eventsadmin:"Gerenciar eventos",ranks:"Configurar patentes",battlepass:"Passe de Presença",themeadmin:"Aparência do Portal",community:"Comunidade"};
+  return <div className={`app-shell ${themeClass}`}>
     <aside className="sidebar">
       <Brand/>
       <button className="back-to-public" onClick={()=>{setAdminMode(false);setView("home")}}>← Voltar ao portal</button>
@@ -29,6 +29,7 @@ export default function AdminPortalLayout({
         {canManageEvents&&<button className={`nav-item ${view==="eventsadmin"?"active":""}`} onClick={()=>setView("eventsadmin")}><CalendarDays/>Gerenciar eventos</button>}
         {isFounder&&<button className={`nav-item ${view==="ranks"?"active":""}`} onClick={()=>setView("ranks")}><Crown/>Configurar patentes</button>}
         {isFounder&&<button className={`nav-item ${view==="battlepass"?"active":""}`} onClick={()=>setView("battlepass")}><Gift/>Passe de Presença</button>}
+        {isFounder&&<button className={`nav-item ${view==="themeadmin"?"active":""}`} onClick={()=>setView("themeadmin")}><Palette/>Aparência do Portal</button>}
       </>}
       <div className="sidebar-bottom"><div className="online-dot"/>Portal conectado</div>
     </aside>
