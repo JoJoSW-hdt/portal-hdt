@@ -16,6 +16,11 @@ import PublicPortalContent from "./components/PublicPortalContent";
 
 export default function App(){
  const [themeSettings,setThemeSettings]=useState({theme_key:"default",enabled:false,activation_mode:"manual",starts_at:null,ends_at:null});
+ useEffect(()=>{let alive=true;const loadTheme=async()=>{const {data}=await supabase.from("portal_theme_settings").select("*").eq("id",true).maybeSingle();if(alive&&data)setThemeSettings(data)};loadTheme();const timer=setInterval(loadTheme,60000);return()=>{alive=false;clearInterval(timer)}},[]);
+ const themeActive=themeSettings.enabled&&themeSettings.theme_key==="christmas"&&(themeSettings.activation_mode==="manual"||(themeSettings.starts_at&&themeSettings.ends_at&&Date.now()>=new Date(themeSettings.starts_at).getTime()&&Date.now()<=new Date(themeSettings.ends_at).getTime()));
+ const themeClass=themeActive?"theme-christmas":"";
+
+ const [themeSettings,setThemeSettings]=useState({theme_key:"default",enabled:false,activation_mode:"manual",starts_at:null,ends_at:null});
  const [profile,setProfile]=useState(null),[members,setMembers]=useState([]),[badges,setBadges]=useState([]),[awards,setAwards]=useState([]),[ranks,setRanks]=useState([]),[newsPosts,setNewsPosts]=useState([]),[events,setEvents]=useState([]),[staffPermissions,setStaffPermissions]=useState({approve_members:false,grant_badges:false,grant_exp:false,publish_news:false}),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[showAuth,setShowAuth]=useState(false);
  const {
   authMode,setAuthMode,email,setEmail,password,setPassword,username,setUsername,
