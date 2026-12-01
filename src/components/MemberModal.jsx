@@ -82,13 +82,15 @@ function MemberModal({
     setError("");
     try {
       await onAdminChange(type, member.id, type === "role" ? role : rankId);
-      const { data } = await supabase
-        .from("member_admin_audit")
-        .select("action,old_value,new_value,created_at")
-        .eq("member_id", member.id)
-        .order("created_at", { ascending: false })
-        .limit(10);
-      setHistory(data || []);
+      if (isFounder) {
+        const { data } = await supabase
+          .from("member_admin_audit")
+          .select("action,old_value,new_value,created_at")
+          .eq("member_id", member.id)
+          .order("created_at", { ascending: false })
+          .limit(10);
+        setHistory(data || []);
+      }
       if (type === "role") {
         member.role = role;
       } else {
