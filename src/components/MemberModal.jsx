@@ -188,10 +188,7 @@ function MemberModal({
                   Cargo administrativo
                   <select value={role} onChange={(event) => setRole(event.target.value)}>
                     <option value="member">Membro</option>
-                    <option value="staff">Staff</option>
-                    <option value="admin">Administrador</option>
                     <option value="moderator">Moderador</option>
-                    <option value="organizer">Organizador</option>
                   </select>
                 </label>
                 <button className="subtle-btn" disabled={busy || role === member.role} onClick={() => save("role")}>
