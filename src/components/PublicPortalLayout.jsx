@@ -5,13 +5,13 @@ import AuthModal from "./AuthModal";
 import MemberModal from "./MemberModal";
 
 export default function PublicPortalLayout({
-  profile, session, roleNames, canEnterAdmin, view, setView, setAdminMode,
+  profile, session, roleNames, canEnterAdmin, view, setView, setAdminMode, themeClass="",
   setDiscord, setTagline, supabase, setShowAuth, setAuthMode, showAuth,
   authModalProps, selectedBadge, setSelectedBadge, selectedMember, awards,
   message, setMessage,
   ranks, manageMember, revokeMemberAccess, children
 }) {
-  return <div className="public-site">
+  return <div className={`public-site ${themeClass}`}>
     <header className="public-header">
       <Brand/>
       <nav>
