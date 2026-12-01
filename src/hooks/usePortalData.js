@@ -12,7 +12,6 @@ export function usePortalData({
   setRanks,
   setNewsPosts,
   setEvents,
-  setStaffPermissions,
   setProfile,
   setLoading,
   setMessage,
@@ -45,7 +44,6 @@ export function usePortalData({
     const requestId = ++profileRequest.current;
     if (!session?.user?.id) {
       setProfile(null);
-      setStaffPermissions({ approve_members: false, grant_badges: false, grant_exp: false, publish_news: false });
       setLoading(false);
       return;
     }
@@ -55,7 +53,6 @@ export function usePortalData({
       const result = await fetchAuthenticatedProfile(supabase, session.user.id);
       if (requestId !== profileRequest.current) return;
       if (result.error) setMessage(result.error.message);
-      setStaffPermissions(result.staffPermissions || { approve_members: false, grant_badges: false, grant_exp: false, publish_news: false });
       setProfile(result.profile);
     } catch (error) {
       if (requestId !== profileRequest.current) return;
@@ -64,7 +61,7 @@ export function usePortalData({
     } finally {
       if (requestId === profileRequest.current) setLoading(false);
     }
-  }, [supabase, session?.user?.id, setLoading, setMessage, setStaffPermissions, setProfile]);
+  }, [supabase, session?.user?.id, setLoading, setMessage, setProfile]);
 
   useEffect(() => {
     if (!hasSupabaseConfig) return;

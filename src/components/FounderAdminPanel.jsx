@@ -1,27 +1,19 @@
 import React, { useEffect, useState } from "react";
-import { Pencil, Trash2, ShieldCheck, Crown } from "lucide-react";
+import { Pencil, Trash2, Crown } from "lucide-react";
 import { fetchMemberExpHistory } from "../lib/founderAdminData";
-import { saveStaffPermissions, saveCommunityRank, deleteCommunityRank, updateStaffRole } from "../lib/founderAdminActions";
+import { saveCommunityRank, deleteCommunityRank, updateModeratorRole } from "../lib/founderAdminActions";
 
 const emptyRank={name:"",description:"",color:"#22C55E",sort_order:1,min_exp:0,active:true};
-const defaultPermissions={approve_members:true,grant_badges:true,grant_exp:true,publish_news:true};
 
-export default function FounderAdminPanel({supabase,members,ranks,staffPermissions,onRefresh,onMessage}) {
- const [permissions,setPermissions]=useState({...defaultPermissions,...(staffPermissions||{})});
+export default function FounderAdminPanel({supabase,members,ranks,onRefresh,onMessage}) {
  const [rank,setRank]=useState(emptyRank),[editingRank,setEditingRank]=useState(null);
  const [expHistory,setExpHistory]=useState([]),[busy,setBusy]=useState(false);
- useEffect(()=>setPermissions({...defaultPermissions,...(staffPermissions||{})}),[staffPermissions]);
  async function loadExpHistory(){try{setExpHistory(await fetchMemberExpHistory(supabase));}catch(error){onMessage(error.message);}}
  useEffect(()=>{loadExpHistory();},[]);
- async function savePermissions(){setBusy(true);try{await saveStaffPermissions(supabase,permissions);onMessage("Permissões da Staff atualizadas.");onRefresh();}catch(error){onMessage(error.message);}finally{setBusy(false);}}
  async function saveRank(e){e.preventDefault();setBusy(true);try{await saveCommunityRank(supabase,editingRank,rank);onMessage("Patente salva. Os membros elegíveis foram atualizados automaticamente pela EXP.");setRank(emptyRank);setEditingRank(null);onRefresh();}catch(error){onMessage(error.message);}finally{setBusy(false);}}
  async function deleteRank(id){if(!confirm("Excluir esta patente?"))return;try{await deleteCommunityRank(supabase,id);onMessage("Patente excluída.");onRefresh();}catch(error){onMessage(error.message);}}
- async function assignStaff(memberId,role){try{await updateStaffRole(supabase,memberId,role);onMessage(role==="staff"?"Cargo Staff atribuído.":"Cargo Staff removido.");onRefresh();}catch(error){onMessage(error.message);}}
+ async function assignModerator(memberId,role){try{await updateModeratorRole(supabase,memberId,role);onMessage(role==="moderator"?"Cargo Moderador atribuído.":"Cargo Moderador removido.");onRefresh();}catch(error){onMessage(error.message);}}
  return <section className="content">
-  <div className="panel"><div className="panel-heading"><div><h3>Permissões da Staff</h3><p>O Fundador escolhe exatamente o que a equipe pode fazer.</p></div><ShieldCheck/></div>
-   {Object.entries({approve_members:"Aprovar e recusar novos membros",grant_badges:"Conceder e retirar badges",grant_exp:"Conceder EXP aos membros",publish_news:"Criar, editar e publicar notícias"}).map(([key,label])=><label className="permission-option" key={key}><input type="checkbox" checked={!!permissions[key]} onChange={e=>setPermissions({...permissions,[key]:e.target.checked})}/><span>{label}</span></label>)}
-   <button className="primary-btn" disabled={busy} onClick={savePermissions}>Salvar permissões</button>
-  </div>
   <div className="panel"><div className="panel-heading"><div><h3>{editingRank?"Editar patente":"Criar patente"}</h3><p>Progressão exclusivamente por EXP acumulada. Ao atingir o limite, a patente é atualizada automaticamente.</p></div><Crown/></div>
    <form className="badge-form" onSubmit={saveRank}>
     <label>Nome<input required minLength="2" maxLength="40" value={rank.name} onChange={e=>setRank({...rank,name:e.target.value})}/></label>
@@ -35,6 +27,6 @@ export default function FounderAdminPanel({supabase,members,ranks,staffPermissio
   <div className="panel"><div className="panel-heading"><div><h3>Histórico de EXP</h3><p>Últimos 40 lançamentos, incluindo EXP de badges e concessões manuais.</p></div><button className="subtle-btn" onClick={loadExpHistory}>Atualizar</button></div>
    {expHistory.length?expHistory.map(item=><div className="admin-badge-row" key={item.id}><div><strong>{item.profiles?.display_name||"Membro"} · {item.amount>0?"+":""}{item.amount} EXP</strong><span>{item.reason} · {new Date(item.created_at).toLocaleString("pt-BR")}</span></div></div>):<p className="empty-copy">Nenhum lançamento de EXP ainda.</p>}
   </div>
-  <div className="panel"><div className="panel-heading"><div><h3>Equipe Staff</h3><p>Escolha membros aprovados para receber o cargo administrativo Staff.</p></div></div>{members.filter(m=>m.status==="approved"&&m.role!=="founder").map(m=><div className="approval-row" key={m.id}><div className="member-info"><strong>{m.display_name}</strong><span>@{m.username} · {m.role==="staff"?"Staff":m.role}</span></div>{m.role==="staff"?<button className="reject-btn" onClick={()=>assignStaff(m.id,"member")}>Remover Staff</button>:<button className="approve-btn" onClick={()=>assignStaff(m.id,"staff")}>Tornar Staff</button>}</div>)}</div>
+  <div className="panel"><div className="panel-heading"><div><h3>Equipe de Moderadores</h3><p>Moderadores têm acesso às ferramentas administrativas do dia a dia. O Founder mantém as configurações estruturais do portal.</p></div></div>{members.filter(m=>m.status==="approved"&&m.role!=="founder").map(m=><div className="approval-row" key={m.id}><div className="member-info"><strong>{m.display_name}</strong><span>@{m.username} · {m.role==="moderator"?"Moderador":"Membro"}</span></div>{m.role==="moderator"?<button className="reject-btn" onClick={()=>assignModerator(m.id,"member")}>Remover Moderador</button>:<button className="approve-btn" onClick={()=>assignModerator(m.id,"moderator")}>Tornar Moderador</button>}</div>)}</div>
  </section>;
 }

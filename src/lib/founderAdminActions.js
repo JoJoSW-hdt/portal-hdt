@@ -1,8 +1,3 @@
-export async function saveStaffPermissions(supabase, permissions) {
-  const { error } = await supabase.rpc("admin_update_staff_permissions", { p_permissions: permissions });
-  if (error) throw error;
-}
-
 export async function saveCommunityRank(supabase, editingRank, rank) {
   const { error } = await supabase.rpc("admin_save_community_rank", {
     p_rank_id: editingRank?.id || null,
@@ -31,7 +26,7 @@ export async function adjustMemberExp(supabase, memberId, amount, reason) {
   if (error) throw error;
 }
 
-export async function updateStaffRole(supabase, memberId, role) {
+export async function updateModeratorRole(supabase, memberId, role) {
   const { error } = await supabase.rpc("admin_update_member", {
     p_member_id: memberId,
     p_status: null,

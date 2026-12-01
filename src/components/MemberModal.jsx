@@ -9,6 +9,7 @@ function MemberModal({
   onBadge,
   ranks = [],
   isFounder = false,
+  isModerator = false,
   canGrantExp = false,
   onExpGranted,
   onAdminChange,
@@ -81,13 +82,15 @@ function MemberModal({
     setError("");
     try {
       await onAdminChange(type, member.id, type === "role" ? role : rankId);
-      const { data } = await supabase
-        .from("member_admin_audit")
-        .select("action,old_value,new_value,created_at")
-        .eq("member_id", member.id)
-        .order("created_at", { ascending: false })
-        .limit(10);
-      setHistory(data || []);
+      if (isFounder) {
+        const { data } = await supabase
+          .from("member_admin_audit")
+          .select("action,old_value,new_value,created_at")
+          .eq("member_id", member.id)
+          .order("created_at", { ascending: false })
+          .limit(10);
+        setHistory(data || []);
+      }
       if (type === "role") {
         member.role = role;
       } else {
@@ -169,16 +172,16 @@ function MemberModal({
           </section>
         )}
 
-        {isFounder && (
+        {(isModerator || isFounder) && (
           <section className="member-admin-tools">
             <div className="member-admin-heading">
               <Crown size={18} />
               <div>
-                <h3>Administração do membro</h3>
-                <p>Alterações restritas ao Fundador e registradas no histórico.</p>
+                <h3>Ferramentas de moderação</h3>
+                <p>Gerencie a patente e o acesso deste membro. A atribuição de cargos administrativos continua exclusiva do Founder.</p>
               </div>
             </div>
-            {member.role === "founder" ? (
+            {isFounder && (member.role === "founder" ? (
               <p className="member-admin-error">O cargo Founder é protegido e não pode ser alterado por esta tela.</p>
             ) : member.status !== "approved" ? (
               <p className="member-admin-error">Atribuição de cargo disponível apenas para membros aprovados.</p>
@@ -188,17 +191,14 @@ function MemberModal({
                   Cargo administrativo
                   <select value={role} onChange={(event) => setRole(event.target.value)}>
                     <option value="member">Membro</option>
-                    <option value="staff">Staff</option>
-                    <option value="admin">Administrador</option>
                     <option value="moderator">Moderador</option>
-                    <option value="organizer">Organizador</option>
                   </select>
                 </label>
                 <button className="subtle-btn" disabled={busy || role === member.role} onClick={() => save("role")}>
                   {busy ? "Salvando..." : "Salvar cargo"}
                 </button>
               </>
-            )}
+            ))}
             {member.status === "approved" ? (
               <>
                 <label>
@@ -216,7 +216,7 @@ function MemberModal({
               <p className="empty-copy">A patente pode ser administrada após a aprovação do membro.</p>
             )}
             {error && <p className="member-admin-error">{error}</p>}
-            <div className="member-admin-history">
+            {isFounder && <div className="member-admin-history">
               <strong>Histórico de alterações</strong>
               {history.length ? history.map((item, index) => (
                 <div key={index}>
@@ -224,7 +224,7 @@ function MemberModal({
                   <small>{new Date(item.created_at).toLocaleString("pt-BR")}</small>
                 </div>
               )) : <p>Nenhuma alteração administrativa registrada.</p>}
-            </div>
+            </div>}
             {member.status === "approved" && member.role !== "founder" && (
               <div className="member-revoke-access">
                 <strong>Controle de acesso</strong>

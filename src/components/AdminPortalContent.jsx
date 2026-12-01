@@ -23,7 +23,7 @@ export default function AdminPortalContent({
   setBadgeExp, setBadgeFile, setEditingBadge, deleteBadge,
   canGrant, canPublish, grantMember, grantBadge, setGrantMember, setGrantBadge,
   grant, revoke, supabase, loadPublic, setMessage, canManageEvents,
-  isFounder, staffPermissions, themeSettings, onThemeSaved, onFeaturedBadgesSaved,
+  isFounder, themeSettings, onThemeSaved, onFeaturedBadgesSaved,
 }) {
   return (
     <>
@@ -36,7 +36,7 @@ export default function AdminPortalContent({
       {view === "grant" && canGrant && <BadgeGrantPanel members={members} badges={badges} awards={awards} rarityNames={rarityNames} grantMember={grantMember} grantBadge={grantBadge} onMemberChange={setGrantMember} onBadgeChange={setGrantBadge} onGrant={grant} onRevoke={revoke}/>}
       {view === "newsadmin" && canPublish && <NewsAdminPanel supabase={supabase} profile={profile} newsPosts={newsPosts} onRefresh={loadPublic} onMessage={setMessage}/>}
       {view === "eventsadmin" && canManageEvents && <EventAdminPanel supabase={supabase} profile={profile} events={events} badges={badges} onRefresh={loadPublic} onMessage={setMessage}/>}
-      {view === "ranks" && isFounder && <FounderAdminPanel supabase={supabase} members={members} ranks={ranks} staffPermissions={staffPermissions} onRefresh={loadPublic} onMessage={setMessage}/>}
+      {view === "ranks" && isFounder && <FounderAdminPanel supabase={supabase} members={members} ranks={ranks} onRefresh={loadPublic} onMessage={setMessage}/>}
       {view === "themeadmin" && isFounder && <PortalThemeAdmin supabase={supabase} settings={themeSettings} onSaved={onThemeSaved} onMessage={setMessage}/>}
       {view === "battlepass" && isFounder && <DailyBattlePassAdmin supabase={supabase} badges={badges} onRefresh={loadPublic} onMessage={setMessage}/>}
     </>

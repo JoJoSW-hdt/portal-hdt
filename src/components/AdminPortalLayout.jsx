@@ -6,7 +6,7 @@ import MemberModal from "./MemberModal";
 export default function AdminPortalLayout({
   profile, roleNames, view, setView, setAdminMode, setDiscord, setTagline, themeClass="",
   supabase, canApprove, canGrant, canGrantExp, canPublish, canManageEvents,
-  isAdmin, isFounder, message, setMessage, selectedBadge, setSelectedBadge,
+  isAdmin, isFounder, isModerator, message, setMessage, selectedBadge, setSelectedBadge,
   selectedMember, setSelectedMember, awards, ranks, manageMember, revokeMemberAccess,
   onExpGranted, children
 }) {
@@ -39,6 +39,6 @@ export default function AdminPortalLayout({
       {children}
     </main>
     <BadgeModal award={selectedBadge} onClose={()=>setSelectedBadge(null)}/>
-    <MemberModal member={selectedMember} awards={awards.filter(a=>a.member_id===selectedMember?.id)} ranks={ranks} isFounder={isFounder} onAdminChange={manageMember} onRevokeAccess={revokeMemberAccess} supabase={supabase} canGrantExp={canGrantExp} onExpGranted={onExpGranted} onClose={()=>setSelectedMember(null)} onBadge={setSelectedBadge}/>
+    <MemberModal member={selectedMember} awards={awards.filter(a=>a.member_id===selectedMember?.id)} ranks={ranks} isFounder={isFounder} isModerator={isModerator} onAdminChange={manageMember} onRevokeAccess={revokeMemberAccess} supabase={supabase} canGrantExp={canGrantExp} onExpGranted={onExpGranted} onClose={()=>setSelectedMember(null)} onBadge={setSelectedBadge}/>
   </div>;
 }
