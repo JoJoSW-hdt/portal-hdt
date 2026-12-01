@@ -211,3 +211,26 @@
 .featured-badge-option.selected{border-color:#6b9560;background:#f0f6ec;box-shadow:inset 0 0 0 1px #6b9560;color:#355c35}
 .featured-badge-preview{min-height:12px}
 @media(max-width:620px){.featured-badge-options{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-badge-option{padding:7px}.featured-badge-option img{width:30px;height:30px;flex-basis:30px}}
+
+/* Tema sazonal: Natal — aplicado ao portal público e ao painel administrativo */
+.theme-christmas{--forest:#173b32;--green:#28734e;--light:#edf3ec;--paper:#fffdf8;--line:#d9e5d9;--gold:#d9b96d}
+.theme-christmas.public-site{background:#eaf0e9}
+.theme-christmas .public-header,.theme-christmas .sidebar{background:linear-gradient(115deg,#173b32 0%,#1e4c3c 58%,#6b2732 100%)}
+.theme-christmas .brand-mark{background:#8b2f3d;color:#f5dfaa}
+.theme-christmas .hero-public{background:linear-gradient(120deg,#173b32 0%,#245b43 62%,#7b2938 100%);border-color:#b99a5c;box-shadow:0 14px 36px #183c2d24}
+.theme-christmas .hero-public:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.42;background-image:radial-gradient(circle at 12% 22%,#fff 0 1px,transparent 2px),radial-gradient(circle at 78% 18%,#fff 0 1px,transparent 2px),radial-gradient(circle at 88% 72%,#fff 0 1px,transparent 2px),radial-gradient(circle at 35% 82%,#fff 0 1px,transparent 2px);background-size:145px 125px}
+.theme-christmas .primary-btn,.theme-christmas .approve-btn{background:#28734e}
+.theme-christmas .public-section-head h2,.theme-christmas .panel-heading h3{color:#28533c}
+.theme-christmas .public-footer{background:#173b32;border-top:3px solid #9d3945}
+.theme-christmas .stat-icon,.theme-christmas .event-card-date{background:#e7f0e5;color:#28734e}
+.theme-christmas .event-reward{background:#fff7e8;border-color:#e8d5a7}
+.theme-christmas .theme-snowflake{display:block}
+.themeadmin-preview{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid #dce4d7;border-radius:10px;background:linear-gradient(115deg,#173b32,#245b43 65%,#7b2938);color:#fff}
+.themeadmin-preview strong{font-size:14px}.themeadmin-preview span{font-size:11px;opacity:.85}
+.themeadmin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.themeadmin-grid label{display:grid;gap:7px;color:#53664f;font-size:11px;font-weight:800}
+.themeadmin-grid input,.themeadmin-grid select{width:100%;min-width:0;border:1px solid #d8e1d3;border-radius:8px;padding:11px;background:#fffefa;color:#26382c}
+.themeadmin-toggle{display:flex;align-items:center;gap:10px;padding:13px;border:1px solid #dce4d7;border-radius:9px;background:#f7f9f4;color:#40583e;font-size:12px;font-weight:800}
+.themeadmin-toggle input{width:17px;height:17px;accent-color:#28734e}
+.themeadmin-help{font-size:11px;line-height:1.6;color:#788575}
+@media(max-width:620px){.themeadmin-grid{grid-template-columns:1fr}}
