@@ -28,7 +28,8 @@ export default function AdminPortalLayout({
         {canPublish&&<button className={`nav-item ${view==="newsadmin"?"active":""}`} onClick={()=>setView("newsadmin")}><Pencil/>Gerenciar notícias</button>}
         {canManageEvents&&<button className={`nav-item ${view==="eventsadmin"?"active":""}`} onClick={()=>setView("eventsadmin")}><CalendarDays/>Gerenciar eventos</button>}
         {isFounder&&<button className={`nav-item ${view==="ranks"?"active":""}`} onClick={()=>setView("ranks")}><Crown/>Configurar patentes</button>}
-        {isFounder&&<button className={`nav-item ${view==="battlepass"?"active":""}`} onClick={()=>setView("battlepass")}><Gift/>Passe de Presença</button>}\n        {isFounder&&<button className={`nav-item ${view==="themeadmin"?"active":""}`} onClick={()=>setView("themeadmin")}><Palette/>Aparência do Portal</button>}
+        {isFounder&&<button className={`nav-item ${view==="battlepass"?"active":""}`} onClick={()=>setView("battlepass")}><Gift/>Passe de Presença</button>}
+        {isFounder&&<button className={`nav-item ${view==="themeadmin"?"active":""}`} onClick={()=>setView("themeadmin")}><Palette/>Aparência do Portal</button>}
       </>}
       <div className="sidebar-bottom"><div className="online-dot"/>Portal conectado</div>
     </aside>
