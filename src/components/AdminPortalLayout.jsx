@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { ShieldCheck, Users, UserRound, LogOut, X, Clock3, Crown, AlertCircle, Award, CalendarDays, Eye, Pencil, Sparkles, Gift, Palette } from "lucide-react";
 import { Brand, BadgeModal } from "./PortalShared";
 import MemberModal from "./MemberModal";
@@ -10,6 +10,12 @@ export default function AdminPortalLayout({
   selectedMember, setSelectedMember, awards, ranks, manageMember, revokeMemberAccess,
   onExpGranted, children
 }) {
+  useEffect(() => {
+    if (!message) return undefined;
+    const timeout = window.setTimeout(() => setMessage(""), 5000);
+    return () => window.clearTimeout(timeout);
+  }, [message, setMessage]);
+
   const titles={dashboard:"Visão geral",members:"Membros",myprofile:"Meu perfil",badges:"Catálogo de badges",approvals:"Aprovações",badgeadmin:"Gerenciar badges",grant:"Conceder badges",newsadmin:"Gerenciar notícias",eventsadmin:"Gerenciar eventos",ranks:"Configurar patentes",battlepass:"Passe de Presença",themeadmin:"Aparência do Portal",community:"Comunidade"};
   return <div className={`app-shell ${themeClass}`}>
     <aside className="sidebar">
