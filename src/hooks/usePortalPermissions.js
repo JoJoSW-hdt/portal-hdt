@@ -9,5 +9,5 @@ export function usePortalPermissions(profile) {
   const canPublish = isAdmin;
   const canGrantExp = isAdmin;
   const canEnterAdmin = isAdmin;
-  return { isAdmin, isFounder, isStaff: isModerator, isModerator, canManageEvents, canApprove, canGrant, canPublish, canGrantExp, canEnterAdmin };
+  return { isAdmin, isFounder, isModerator, canManageEvents, canApprove, canGrant, canPublish, canGrantExp, canEnterAdmin };
 }
