@@ -198,7 +198,7 @@ function MemberModal({
                   {busy ? "Salvando..." : "Salvar cargo"}
                 </button>
               </>
-            )}
+            ))}
             {member.status === "approved" ? (
               <>
                 <label>
