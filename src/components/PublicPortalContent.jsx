@@ -26,7 +26,8 @@ export default function PublicPortalContent({
         <CommunityPosts supabase={supabase} profile={session ? profile : null} canModerate={canPublish} onMessage={setMessage}/>
         <PublicHomeSections newsPosts={newsPosts} events={events} members={members} awards={awards} badges={badges} onNews={() => setView("news")} onEvents={() => setView("events")} onMembers={() => setView("members")} onBadge={setSelectedBadge} onProfile={setSelectedMember}/>
       </>}
-      {view === "raid" && <RaidPage supabase={supabase} profile={session ? profile : null} onJoin={() => { setShowAuth(true); setAuthMode("signup"); }}/>}\n      {view === "raid-test" && <RaidBattleDemo onBack={() => setView("raid")}/>}
+      {view === "raid" && <RaidPage supabase={supabase} profile={session ? profile : null} onJoin={() => { setShowAuth(true); setAuthMode("signup"); }}/>}
+      {view === "raid-test" && <RaidBattleDemo onBack={() => setView("raid")}/>}
       {view === "community" && <CommunityPosts supabase={supabase} profile={session ? profile : null} canModerate={canPublish} onMessage={setMessage}/>}
       {view === "news" && <PublicNewsPage newsPosts={newsPosts}/>}
       {view === "events" && <PublicEventsPage events={events}/>}
