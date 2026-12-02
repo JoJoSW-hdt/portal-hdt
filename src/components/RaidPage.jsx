@@ -1,5 +1,5 @@
-import React from "react";
-import { Clock3, Gift, LockKeyhole, Sparkles } from "lucide-react";
+import React, { useCallback, useEffect, useState } from "react";
+import { Clock3, Gift, LockKeyhole, Sparkles, Users, CheckCircle2 } from "lucide-react";
 import "./raidPage.css";
 
 function SantaSilhouette() {
@@ -22,18 +22,66 @@ function SantaSilhouette() {
   </svg>;
 }
 
-export default function RaidPage() {
+export default function RaidPage({ supabase, profile, onJoin }) {
+  const [count, setCount] = useState(0);
+  const [registered, setRegistered] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const refresh = useCallback(async () => {
+    if (!supabase) return;
+    const [{ data: total }, { data: joined }] = await Promise.all([
+      supabase.rpc("raid_registration_count"),
+      profile ? supabase.rpc("raid_is_registered") : Promise.resolve({ data: false }),
+    ]);
+    if (typeof total === "number") setCount(total);
+    if (typeof joined === "boolean") setRegistered(joined);
+  }, [supabase, profile]);
+
+  useEffect(() => { refresh(); }, [refresh]);
+
+  const toggleRegistration = async () => {
+    if (!profile) { onJoin?.(); return; }
+    setBusy(true);
+    setError("");
+    const { data, error: actionError } = await supabase.rpc(registered ? "raid_unregister" : "raid_register");
+    if (actionError) setError(actionError.message || "Não foi possível atualizar sua inscrição.");
+    else {
+      if (typeof data === "number") setCount(data);
+      setRegistered(!registered);
+    }
+    setBusy(false);
+  };
+
+  const goalReached = count >= 10;
+  const progress = Math.min(count, 10);
+
   return <main className="raid-coming-soon">
     <div className="raid-snow raid-snow-one"/>
     <div className="raid-snow raid-snow-two"/>
     <div className="raid-coming-card">
       <div className="raid-kicker"><Sparkles size={14}/> EVENTO ESPECIAL · NATAL 2026</div>
       <div className="raid-santa-stage"><div className="raid-moon"/><SantaSilhouette/><span className="raid-stage-snow">✦　❄　✧　❄　✦</span></div>
-      <div className="raid-lockline"><LockKeyhole size={14}/> PREPARANDO A EXPEDIÇÃO</div>
+      <div className="raid-lockline"><LockKeyhole size={14}/> FASE DE RECRUTAMENTO</div>
       <h1>A Raid de Natal<br/><span>está chegando!</span></h1>
-      <p>Algo terrível aconteceu com os presentes do Heróis do Tempo. Reúna sua coragem… em breve, a comunidade terá uma missão para cumprir.</p>
+      <p>Algo terrível aconteceu com os presentes do Heróis do Tempo. Reúna sua coragem e junte-se à expedição! Estamos formando o grupo antes de enfrentar os guardiões do Natal.</p>
+
+      <section className="raid-registration">
+        <div className="raid-registration-heading">
+          <div><Users size={17}/><strong>EXPEDIÇÃO EM FORMAÇÃO</strong></div>
+          <strong className="raid-registration-count">{count}/10</strong>
+        </div>
+        <div className="raid-progress-track"><span style={{ width: `${progress * 10}%` }}/></div>
+        <p>{goalReached ? "Grupo mínimo formado! Em breve anunciaremos o início da missão." : `Precisamos de pelo menos 10 heróis para iniciar. Faltam ${10 - count}!`}</p>
+        <button className={registered ? "raid-register-btn is-joined" : "raid-register-btn"} onClick={toggleRegistration} disabled={busy || goalReached && !registered}>
+          {busy ? "Atualizando..." : registered ? <><CheckCircle2 size={16}/> INSCRIÇÃO CONFIRMADA · CANCELAR</> : profile ? "QUERO PARTICIPAR DA RAID" : "ENTRAR NO PORTAL E PARTICIPAR"}
+        </button>
+        {error && <small className="raid-registration-error">{error}</small>}
+        {!profile && <small className="raid-registration-hint">Entre na sua conta para confirmar sua participação.</small>}
+      </section>
+
       <div className="raid-coming-meta">
-        <div><Clock3 size={17}/><span><strong>EM BREVE</strong><small>A data será anunciada</small></span></div>
+        <div><Clock3 size={17}/><span><strong>COMBATE BLOQUEADO</strong><small>Começa após 10 inscrições</small></span></div>
         <div><Gift size={18}/><span><strong>UMA MISSÃO COLETIVA</strong><small>O Natal depende de todos nós</small></span></div>
       </div>
       <div className="raid-seal">HERÓIS DO TEMPO <span>✦</span> NATAL 2026</div>
