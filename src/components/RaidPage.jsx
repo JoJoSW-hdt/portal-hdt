@@ -3,13 +3,22 @@ import { Clock3, Gift, LockKeyhole, Sparkles } from "lucide-react";
 import "./raidPage.css";
 
 function SantaSilhouette() {
-  return <svg className="raid-santa-silhouette" viewBox="0 0 300 340" role="img" aria-label="Silhueta do Papai Noel">
-    <path fill="currentColor" d="M78 113c-4-19 2-42 18-61 17-20 39-29 60-28-7 11-11 23-9 34 2 12 12 18 25 14 12-4 17-16 13-30 22 9 39 28 47 51 7 19 8 39 3 56l-27 5-10-20-26 13-22-16-29 19-22-15-13 20-20-8c-1-12 3-23 12-34z"/>
-    <path fill="currentColor" d="M87 118c-20-5-38 5-47 22-8 15-7 31 4 41 12 11 29 9 43-2l20-19-20-42zM103 148c-27 7-47 27-51 53-4 22 6 43 24 55-12 22-17 45-15 69h157c3-27-3-52-18-74 22-17 31-42 24-65-7-25-29-42-56-44l-65 6z"/>
-    <path fill="currentColor" d="M103 111c13-11 28-16 45-15 23 1 41 13 52 33l-15 20c-15-10-32-13-49-8-14 4-26 12-36 25l-18-19c4-14 11-26 21-36z"/>
-    <path fill="currentColor" d="M65 248c-16-10-28-9-39 2-8 9-10 21-4 31 6 11 18 15 33 12l21-6-11-39zM224 249c16-11 29-10 40 1 9 9 11 21 5 32-6 11-18 15-33 12l-22-6 10-39z"/>
-    <path fill="currentColor" d="M83 314h60l-3 18H75l8-18zm75 0h60l8 18h-65l-3-18z"/>
-    <path fill="currentColor" d="M45 72c8-18 23-31 43-38 10-4 21-6 31-5-15 11-23 25-25 41-2 15 4 27 17 35-29 0-53-11-66-33z"/>
+  return <svg className="raid-santa-silhouette" viewBox="0 0 360 380" role="img" aria-label="Papai Noel em uma paisagem nevada">
+    <path d="M216 112c-22-20-23-48-7-65 19-20 55-15 65 9 8 18 1 40-14 55l-5 29-36-2z" fill="#8d342d" stroke="#f4d58a" strokeWidth="5"/>
+    <path d="M210 75c15 9 36 11 57 2M229 52l18 9-7 17" fill="none" stroke="#f4d58a" strokeWidth="5" strokeLinecap="round"/>
+    <path d="M139 154c-23 8-39 28-44 57l-12 91c-2 17 8 29 24 29h119c17 0 26-13 22-30l-21-92c-7-29-25-48-52-55z" fill="#8d342d" stroke="#f4d58a" strokeWidth="6"/>
+    <path d="M153 157l22 3 20 52-23 28-30-29z" fill="#f4d58a"/>
+    <path d="M173 238l-1 90M105 286h138" stroke="#f4d58a" strokeWidth="8" strokeLinecap="round"/>
+    <path d="M125 326l-12 25h-47c-8 0-10-10-3-15l29-17zM221 326l15 25h47c8 0 10-10 3-15l-31-17z" fill="#263d32" stroke="#f4d58a" strokeWidth="5"/>
+    <path d="M143 88c-1-28 17-48 43-48 25 0 42 19 42 43 0 12-5 23-14 31l-8 29c-5 18-19 30-36 29-15-1-25-13-27-29l-9-17c-11-3-18-11-18-20 0-10 9-17 27-18z" fill="#f0dfc2" stroke="#f4d58a" strokeWidth="5"/>
+    <path d="M133 78c-3-30 13-56 40-63 25-7 52 4 62 27-19-8-35-4-48 8-12 12-23 21-54 28z" fill="#8d342d" stroke="#f4d58a" strokeWidth="5"/>
+    <path d="M128 74c29-1 51-12 67-31 10-12 22-16 37-12" fill="none" stroke="#f4d58a" strokeWidth="9" strokeLinecap="round"/>
+    <circle cx="230" cy="25" r="10" fill="#f4d58a"/>
+    <path d="M160 108c10 12 24 15 38 8 4 15-1 31-13 39-14-4-23-18-25-47z" fill="#fff4df"/>
+    <path d="M111 185c-17 12-26 34-25 59l3 24c1 12 12 18 22 12 7-4 9-12 7-20l-2-17 24-29z" fill="#8d342d" stroke="#f4d58a" strokeWidth="5"/>
+    <path d="M92 264c-12 2-18 11-15 22 3 10 13 14 23 9l13-8-2-22z" fill="#263d32" stroke="#f4d58a" strokeWidth="4"/>
+    <path d="M35 301l24-47 24 47H67l20 35H29l20-35zM275 294l23-47 24 47h-16l19 34h-54l19-34z" fill="#263d32" stroke="#a9c7b4" strokeWidth="4" strokeLinejoin="round"/>
+    <path d="M18 354c53-17 96-12 143-2 55 12 103 12 163-4" fill="none" stroke="#e9f3e9" strokeWidth="7" strokeLinecap="round"/>
   </svg>;
 }
 
