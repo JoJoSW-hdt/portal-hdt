@@ -21,6 +21,7 @@ export default function PublicPortalLayout({
         <button onClick={()=>setView("community")}>Comunidade</button>
         <button onClick={()=>setView("members")}>Membros</button>
         <button className={view==="raid"?"active":""} onClick={()=>setView("raid")}>Raid</button>
+        <button className={view==="raid-test"?"active":""} onClick={()=>setView("raid-test")}>Raid Teste</button>
       </nav>
       {session&&profile ? <details className="account-menu">
         <summary>
