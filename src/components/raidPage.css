@@ -18,3 +18,19 @@
 .raid-snow{position:absolute;z-index:-1;width:8px;height:8px;border-radius:50%;background:#fff9e8;box-shadow:90px 120px #fff9e8,210px 30px #fff9e8,340px 190px #fff9e8,510px 80px #fff9e8,680px 160px #fff9e8,820px 40px #fff9e8;opacity:.35}
 .raid-snow-one{top:9%;left:8%}.raid-snow-two{bottom:17%;right:8%;transform:scale(.7)}
 @media(max-width:560px){.raid-coming-soon{min-height:calc(100vh - 150px);padding:20px 12px}.raid-coming-card{padding:22px 16px}.raid-santa-stage{height:205px}.raid-santa-silhouette{height:190px;width:160px}.raid-moon{width:150px;height:150px}.raid-coming-meta{grid-template-columns:1fr}.raid-coming-card>p{font-size:12px}}
+
+.raid-registration{margin:24px 0 8px;padding:17px;border:1px solid #e5c77d66;border-radius:12px;background:#081d16a8;text-align:left}
+.raid-registration-heading,.raid-registration-heading>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.raid-registration-heading>div{justify-content:flex-start;color:#e5c77d}
+.raid-registration-heading strong{font-size:10px;letter-spacing:1px;color:#f5ecd6}
+.raid-registration-count{font-size:20px!important;color:#e5c77d!important;font-variant-numeric:tabular-nums}
+.raid-progress-track{height:9px;margin:13px 0 9px;border-radius:20px;background:#ffffff18;overflow:hidden}
+.raid-progress-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#a77d3e,#f1d58c);transition:width .25s ease}
+.raid-registration>p{margin:0 0 14px;color:#c6d4c3;font-size:11px;line-height:1.5}
+.raid-register-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 12px;border:1px solid #e5c77d;border-radius:8px;background:#d6b86e;color:#1b2d22;font-size:10px;font-weight:900;letter-spacing:.8px;cursor:pointer}
+.raid-register-btn:hover:not(:disabled){filter:brightness(1.08)}
+.raid-register-btn:disabled{opacity:.65;cursor:wait}
+.raid-register-btn.is-joined{background:#254c3d;color:#f5ecd6;border-color:#76977e}
+.raid-registration-hint,.raid-registration-error{display:block;margin-top:9px;text-align:center;font-size:10px;color:#b8c8b7}
+.raid-registration-error{color:#ffb6a8}
+@media(max-width:560px){.raid-registration{padding:14px}.raid-registration-heading strong{font-size:9px}}
