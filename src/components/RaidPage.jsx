@@ -53,8 +53,8 @@ export default function RaidPage({ supabase, profile, onJoin }) {
     setBusy(false);
   };
 
-  const goalReached = count >= 10;
-  const progress = Math.min(count, 10);
+  const goalReached = count >= 5;
+  const progress = Math.min(count, 5);
 
   return <main className="raid-coming-soon">
     <div className="raid-snow raid-snow-one"/>
@@ -68,10 +68,10 @@ export default function RaidPage({ supabase, profile, onJoin }) {
       <section className="raid-registration">
         <div className="raid-registration-heading">
           <div><Users size={17}/><strong>EXPEDIÇÃO EM FORMAÇÃO</strong></div>
-          <strong className="raid-registration-count">{count}/10</strong>
+          <strong className="raid-registration-count">{count}/5</strong>
         </div>
-        <div className="raid-progress-track"><span style={{ width: `${progress * 10}%` }}/></div>
-        <p>{goalReached ? "Grupo mínimo formado! Em breve anunciaremos o início da missão." : `Precisamos de pelo menos 10 heróis para iniciar. Faltam ${10 - count}!`}</p>
+        <div className="raid-progress-track"><span style={{ width: `${progress * 20}%` }}/></div>
+        <p>{goalReached ? "Grupo mínimo formado! Em breve anunciaremos o início da missão." : `Precisamos de pelo menos 5 heróis para iniciar. Faltam ${5 - count}!`}</p>
         <button className={registered ? "raid-register-btn is-joined" : "raid-register-btn"} onClick={toggleRegistration} disabled={busy || goalReached && !registered}>
           {busy ? "Atualizando..." : registered ? <><CheckCircle2 size={16}/> INSCRIÇÃO CONFIRMADA · CANCELAR</> : profile ? "QUERO PARTICIPAR DA RAID" : "ENTRAR NO PORTAL E PARTICIPAR"}
         </button>
@@ -80,7 +80,7 @@ export default function RaidPage({ supabase, profile, onJoin }) {
       </section>
 
       <div className="raid-coming-meta">
-        <div><Clock3 size={17}/><span><strong>COMBATE BLOQUEADO</strong><small>Começa após 10 inscrições</small></span></div>
+        <div><Clock3 size={17}/><span><strong>COMBATE BLOQUEADO</strong><small>Começa após 5 inscrições</small></span></div>
         <div><Gift size={18}/><span><strong>UMA MISSÃO COLETIVA</strong><small>O Natal depende de todos nós</small></span></div>
       </div>
       <div className="raid-seal">HERÓIS DO TEMPO <span>✦</span> NATAL 2026</div>
