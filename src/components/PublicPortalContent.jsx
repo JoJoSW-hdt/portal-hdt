@@ -3,12 +3,12 @@ import CommunityPosts from "../CommunityPosts";
 import PublicMemberDirectory from "./PublicMemberDirectory";
 import PublicNewsPage from "./PublicNewsPage";
 import PublicEventsPage from "./PublicEventsPage";
-import PublicBadgesPage from "./PublicBadgesPage";
 import PublicHomeHero from "./PublicHomeHero";
 import PublicHomeSections from "./PublicHomeSections";
 import DailyBattlePass from "./DailyBattlePass";
 import ProfileEditForm from "./ProfileEditForm";
 import MyBadges from "./MyBadges";
+import RaidPage from "./RaidPage";
 
 export default function PublicPortalContent({
   view, session, profile, setShowAuth, setAuthMode, supabase, setMessage,
@@ -23,13 +23,13 @@ export default function PublicPortalContent({
         <PublicHomeHero onJoin={!session ? () => { setShowAuth(true); setAuthMode("signup"); } : null}/>
         <DailyBattlePass supabase={supabase} profile={session ? profile : null} setShowAuth={setShowAuth} setAuthMode={setAuthMode} onMessage={setMessage}/>
         <CommunityPosts supabase={supabase} profile={session ? profile : null} canModerate={canPublish} onMessage={setMessage}/>
-        <PublicHomeSections newsPosts={newsPosts} events={events} members={members} awards={awards} badges={badges} onNews={() => setView("news")} onEvents={() => setView("events")} onMembers={() => setView("members")} onBadges={() => setView("badges")} onBadge={setSelectedBadge} onProfile={setSelectedMember}/>
+        <PublicHomeSections newsPosts={newsPosts} events={events} members={members} awards={awards} badges={badges} onNews={() => setView("news")} onEvents={() => setView("events")} onMembers={() => setView("members")} onBadge={setSelectedBadge} onProfile={setSelectedMember}/>
       </>}
+      {view === "raid" && <RaidPage/>}
       {view === "community" && <CommunityPosts supabase={supabase} profile={session ? profile : null} canModerate={canPublish} onMessage={setMessage}/>}
       {view === "news" && <PublicNewsPage newsPosts={newsPosts}/>}
       {view === "events" && <PublicEventsPage events={events}/>}
       {view === "members" && <PublicMemberDirectory members={filtered.filter(member => member.status === "approved")} awards={awards} search={search} onSearchChange={setSearch} onBadge={setSelectedBadge} onProfile={setSelectedMember}/>}
-      {view === "badges" && <PublicBadgesPage badges={badges}/>}
       {view === "myprofile" && session && profile && <section className="public-profile-view">
         <div className="public-section-head"><div><span className="eyebrow">SUA JORNADA</span><h2>Meu perfil</h2><p>Suas informações, patente e conquistas no portal.</p></div></div>
         <div className="panel profile-panel"><div className="panel-heading"><div><h3>Personalizar meu perfil</h3><p>Somente você pode alterar estas informações.</p></div></div><ProfileEditForm profile={profile} discord={discord} tagline={tagline} avatarFile={avatarFile} busy={busy} onDiscordChange={setDiscord} onTaglineChange={setTagline} onAvatarChange={setAvatarFile} onSubmit={updateProfile}/></div>
