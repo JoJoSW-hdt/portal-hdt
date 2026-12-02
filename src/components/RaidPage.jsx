@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Clock3, Gift, LockKeyhole, Sparkles, Users, CheckCircle2 } from "lucide-react";
 import "./raidPage.css";
-import RaidBattleDemo from "./RaidBattleDemo";
 
 function SantaSilhouette() {
   return <svg className="raid-santa-silhouette" viewBox="0 0 360 380" role="img" aria-label="Papai Noel em uma paisagem nevada">
@@ -28,7 +27,6 @@ export default function RaidPage({ supabase, profile, onJoin }) {
   const [registered, setRegistered] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [showBattleDemo, setShowBattleDemo] = useState(false);
 
   const refresh = useCallback(async () => {
     if (!supabase) return;
@@ -55,8 +53,6 @@ export default function RaidPage({ supabase, profile, onJoin }) {
     setBusy(false);
   };
 
-  if (showBattleDemo) return <RaidBattleDemo onBack={() => setShowBattleDemo(false)} />;
-
   const goalReached = count >= 10;
   const progress = Math.min(count, 10);
 
@@ -69,8 +65,6 @@ export default function RaidPage({ supabase, profile, onJoin }) {
       <div className="raid-lockline"><LockKeyhole size={14}/> FASE DE RECRUTAMENTO</div>
       <h1>A Raid de Natal<br/><span>está chegando!</span></h1>
       <p>Algo terrível aconteceu com os presentes do Heróis do Tempo. Reúna sua coragem e junte-se à expedição! Estamos formando o grupo antes de enfrentar os guardiões do Natal.</p>
-      <button className="raid-demo-launch" onClick={() => setShowBattleDemo(true)}>⚔ TESTAR A BATALHA · MODO DEMONSTRAÇÃO</button>
-
       <section className="raid-registration">
         <div className="raid-registration-heading">
           <div><Users size={17}/><strong>EXPEDIÇÃO EM FORMAÇÃO</strong></div>
