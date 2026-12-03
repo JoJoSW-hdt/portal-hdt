@@ -39,7 +39,11 @@ export default function RaidPage({ supabase, profile, onJoin }) {
     if (typeof joined === "boolean") setRegistered(joined);
   }, [supabase, profile]);
 
-  useEffect(() => {\n    refresh();\n    const interval = window.setInterval(refresh, 10000);\n    return () => window.clearInterval(interval);\n  }, [refresh]);
+  useEffect(() => {
+    refresh();
+    const interval = window.setInterval(refresh, 10000);
+    return () => window.clearInterval(interval);
+  }, [refresh]);
 
   const toggleRegistration = async () => {
     if (!profile) { onJoin?.(); return; }
@@ -53,9 +57,6 @@ export default function RaidPage({ supabase, profile, onJoin }) {
     }
     setBusy(false);
   };
-
-  const goalReached = count >= 5;
-  const progress = Math.min(count, 5);
 
   return <main className="raid-coming-soon">
     <div className="raid-snow raid-snow-one"/>
