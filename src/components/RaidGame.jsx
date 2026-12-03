@@ -33,7 +33,7 @@ const CLASSES = {
     icon: HeartPulse, hp: 1150, actions: 3,
     description: "Mantém a expedição viva. Tem ataque básico e Luz Sagrada como habilidade ofensiva.",
     stats: "1.150 HP · Suporte · 3 ações por dia",
-    actionsText: "Ataque básico, Luz Sagrada (2 ações), Cura em Grupo, Bênção, Proteção Divina e Ressurreição (3 ações)."
+    actionsText: "Ataque básico, Luz Sagrada (2 ações), Cura em Grupo (2 ações), Bênção (1 ação), Proteção Divina (1 ação) e Ressurreição (3 ações)."
   }
 };
 
@@ -317,9 +317,9 @@ export default function RaidGame({ supabase }) {
                   <div className="raid-action-grid">
                     <button onClick={() => run("attack")} disabled={busy || exhausted}><Swords size={17}/> Ataque básico <small>60 dano</small></button>
                     <button onClick={() => run("light")} disabled={busy || remaining < 2}><Sparkles size={17}/> Luz Sagrada <small>65 dano · 2 ações · 3,2x na fraqueza</small></button>
-                    <button className="is-support" onClick={() => run("heal")} disabled={busy || exhausted}><HeartPulse size={17}/> Cura em Grupo <small>Recupera 25% do HP máximo de cada herói</small></button>
-                    <button className="is-support" onClick={() => run("buff")} disabled={busy || remaining < 3 || game.group_buff_active}><Sparkles size={17}/> Bênção <small>+25% dano · consome as 3 ações do dia</small></button>
-                    <button className="is-support" onClick={() => run("defense_buff")} disabled={busy || remaining < 3 || game.group_defense_active}><ShieldCheck size={17}/> Proteção Divina <small>+25% defesa do grupo · consome as 3 ações do dia</small></button>
+                    <button className="is-support" onClick={() => run("heal")} disabled={busy || remaining < 2}><HeartPulse size={17}/> Cura em Grupo <small>2 ações · Recupera 25% do HP máximo de cada herói</small></button>
+                    <button className="is-support" onClick={() => run("buff")} disabled={busy || remaining < 1 || game.group_buff_active}><Sparkles size={17}/> Bênção <small>+25% dano · 1 ação</small></button>
+                    <button className="is-support" onClick={() => run("defense_buff")} disabled={busy || remaining < 1 || game.group_defense_active}><ShieldCheck size={17}/> Proteção Divina <small>+25% defesa do grupo · 1 ação</small></button>
                     <button className="is-support" onClick={() => run("resurrect")} disabled={busy || remaining < 3 || !bossProgress.some(hero => hero.defeated)}><HeartPulse size={17}/> Ressurreição <small>3 ações · revive com 40% HP</small></button>
                   </div>
                 )}
