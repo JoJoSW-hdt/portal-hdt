@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ScrollText, Swords, Sparkles, HeartPulse, Shield, Zap, Clock3, Skull } from "lucide-react";
+import { ScrollText, Swords, Sparkles, HeartPulse, Shield, Zap, Clock3, Skull, Crosshair } from "lucide-react";
 import "./raidBattleLog.css";
 
 const EVENT_ICONS = {
   attack: Swords,
+  weakness_found: Crosshair,
   boss_attack: Swords,
   defeat: Skull,
   skill: Sparkles,
