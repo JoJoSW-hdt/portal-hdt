@@ -37,3 +37,8 @@
 
 .raid-demo-launch{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:390px;margin:18px auto 0;padding:13px 15px;border:1px solid #e8c77d;border-radius:9px;background:linear-gradient(180deg,#f0d58d,#c59e53);color:#1a3024;font-size:10px;font-weight:950;letter-spacing:1px;cursor:pointer;box-shadow:0 5px 18px #050f0a66;transition:transform .15s,filter .15s}
 .raid-demo-launch:hover{transform:translateY(-2px);filter:brightness(1.08)}
+
+
+.raid-communication-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;width:min(100%,1080px);margin:20px auto 24px;align-items:stretch;text-align:left}.raid-communication-grid>.raid-chat,.raid-communication-grid>.raid-battle-log{width:100%;max-width:none;margin:0;min-width:0}@media(max-width:760px){.raid-communication-grid{grid-template-columns:minmax(0,1fr);gap:14px}.raid-communication-grid>.raid-chat{order:0}.raid-communication-grid>.raid-battle-log{order:1}}
+
+.raid-coming-card.has-raid-panels{width:min(100%,1120px)}
