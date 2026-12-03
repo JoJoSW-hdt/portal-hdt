@@ -10,30 +10,30 @@ const CLASSES = {
   knight: {
     name: "Cavaleiro", role: "Linha de frente",
     icon: Shield, hp: 1600, actions: 2,
-    description: "Muito HP e defesa. Recebe metade do dano dos contra-ataques e tem 30% de chance de interceptar golpes contra aliados, recebendo metade do dano no lugar deles.",
-    stats: "1.600 HP · 50% menos dano · 30% de chance de proteger aliados · 2 ações por dia",
-    actionsText: "Ataque físico, Golpe Poderoso e postura defensiva."
+    description: "Defesa automática: sempre recebe apenas 50% do dano dos contra-ataques imediatos e do golpe especial diário. Além disso, tem 30% de chance de interceptar um golpe destinado a um aliado; quando protege, recebe metade do dano no lugar dele.",
+    stats: "1.600 HP · Sempre reduz 50% do dano recebido · 30% de chance de interceptar aliados · 2 ações/dia",
+    actionsText: "Ataque físico (115), Golpe Poderoso (175) e postura Defensiva, que reduz o próximo golpe recebido."
   },
   wizard: {
     name: "Bruxo", role: "Dano elemental",
     icon: WandSparkles, hp: 760, actions: 4,
-    description: "Frágil, mas domina os elementos e prepara magias devastadoras. Recebe no máximo 2 contra-ataques imediatos do chefe por dia.",
-    stats: "760 HP · Defesa baixa · 4 ações/dia · Máx. 2 contra-ataques recebidos/dia",
-    actionsText: "Gelo, Raio, Fogo e Terra. Carga de 1x, 1,5x ou 2x."
+    description: "Especialista em dano elemental. Pode canalizar magias de 1, 2 ou 3 cargas. A liberação da magia não gasta ação extra. O chefe pode contra-atacar imediatamente no máximo 2 vezes por dia contra o Bruxo.",
+    stats: "760 HP · 4 ações/dia · Liberação grátis · Máx. 2 contra-ataques imediatos recebidos/dia",
+    actionsText: "Gelo, Raio, Fogo e Terra: 1 carga = 1x; 2 = 1,5x; 3 = 2x. Cada carga consome 1 ação."
   },
   hunter: {
     name: "Caçador", role: "Ataque e esquiva",
     icon: Crosshair, hp: 1050, actions: 3,
-    description: "Ataca com precisão e tem 30% de chance de esquivar completamente dos contra-ataques.",
-    stats: "1.050 HP · 30% de chance de esquiva · 3 ações por dia",
-    actionsText: "Ataque físico e Tiro Preciso."
+    description: "Passiva de esquiva: tem 30% de chance de evitar completamente cada contra-ataque imediato e o golpe especial diário. Quando a esquiva ativa, não recebe dano algum; se falhar, recebe o dano normal.",
+    stats: "1.050 HP · 30% de chance de esquiva total · 3 ações/dia",
+    actionsText: "Ataque físico (80) e Tiro Preciso (130). A esquiva é probabilística: pode ativar ou não em cada golpe."
   },
   cleric: {
     name: "Clérigo", role: "Suporte do grupo",
     icon: HeartPulse, hp: 1150, actions: 3,
-    description: "Mantém a expedição viva. Tem ataque básico e Luz Sagrada como habilidade ofensiva.",
-    stats: "1.150 HP · Suporte · 3 ações por dia",
-    actionsText: "Ataque básico, Luz Sagrada (2 ações), Cura em Grupo (2 ações), Bênção (1 ação), Proteção Divina (1 ação) e Ressurreição (3 ações)."
+    description: "Suporte da equipe: cura todos os heróis vivos, fortalece o dano do grupo, reduz o dano recebido pela equipe e pode ressuscitar aliados derrotados.",
+    stats: "1.150 HP · Suporte e dano de Luz · 3 ações/dia",
+    actionsText: "Ataque básico (60); Luz Sagrada (2 ações); Cura em Grupo (2); Bênção +25% dano (1); Proteção Divina +25% defesa (1); Ressurreição (3)."
   }
 };
 
