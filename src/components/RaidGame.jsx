@@ -197,7 +197,6 @@ export default function RaidGame({ supabase }) {
               ) : (
                 <div className="raid-boss-art-rune"><Swords size={46}/></div>
               )}
-              <span>GUARDIÃO {boss?.index || 1} / 4</span>
             </div>
             <div className="raid-boss-info">
               <div className="raid-boss-kicker">CHEFE ATUAL</div>
