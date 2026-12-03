@@ -61,9 +61,9 @@ function percent(value, max) {
 
 function HPBar({ value, max, tone = "hero" }) {
   return (
-    <div className={\`raid-game-hp-track is-\${tone}\`} role="progressbar"
+    <div className={`raid-game-hp-track is-${tone}`} role="progressbar"
       aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}>
-      <span style={{ width: \`\${percent(value, max)}%\` }}/>
+      <span style={{ width: `${percent(value, max)}%` }}/>
     </div>
   );
 }
