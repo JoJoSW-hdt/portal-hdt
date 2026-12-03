@@ -62,7 +62,7 @@ export default function RaidPage({ supabase, profile, onJoin }) {
   return <main className="raid-coming-soon">
     <div className="raid-snow raid-snow-one"/>
     <div className="raid-snow raid-snow-two"/>
-    <div className="raid-coming-card">
+    <div className={registered ? "raid-coming-card has-raid-panels" : "raid-coming-card"}>
       <div className="raid-kicker"><Sparkles size={14}/> EVENTO ESPECIAL · NATAL 2026</div>
       <div className="raid-santa-stage"><div className="raid-moon"/><SantaSilhouette/><span className="raid-stage-snow">✦　❄　✧　❄　✦</span></div>
       <div className="raid-lockline raid-active-status"><Swords size={14}/> RAID ATIVA · 03 DE DEZEMBRO DE 2026</div>
