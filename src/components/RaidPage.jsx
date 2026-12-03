@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Clock3, Gift, Sparkles, Users, CheckCircle2, Swords } from "lucide-react";
 import RaidChat from "./RaidChat";
+import RaidBattleLog from "./RaidBattleLog";
 import "./raidPage.css";
 
 function SantaSilhouette() {
@@ -80,7 +81,7 @@ export default function RaidPage({ supabase, profile, onJoin }) {
         {error && <small className="raid-registration-error">{error}</small>}
         {!profile && <small className="raid-registration-hint">Entre na sua conta para confirmar sua participação.</small>}
       </section>
-      {registered && <RaidChat supabase={supabase} profile={profile}/>}
+      {registered && <div className="raid-communication-grid"><RaidChat supabase={supabase} profile={profile}/><RaidBattleLog supabase={supabase}/></div>}
       <div className="raid-coming-meta">
         <div><Clock3 size={17}/><span><strong>EXPEDIÇÃO ABERTA</strong><small>Iniciada em 03/12/2026</small></span></div>
         <div><Gift size={18}/><span><strong>INSCRIÇÕES CONTÍNUAS</strong><small>Sem limite mínimo ou máximo de heróis</small></span></div>
