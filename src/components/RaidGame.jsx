@@ -10,15 +10,15 @@ const CLASSES = {
   knight: {
     name: "Cavaleiro", role: "Linha de frente",
     icon: Shield, hp: 1600, actions: 2,
-    description: "Muito HP e defesa. Recebe metade do dano dos contra-ataques do chefe.",
-    stats: "1.600 HP · Metade do dano reativo · 2 ações por dia",
+    description: "Muito HP e defesa. Recebe metade do dano dos contra-ataques e tem 30% de chance de interceptar golpes contra aliados, recebendo metade do dano no lugar deles.",
+    stats: "1.600 HP · 50% menos dano · 30% de chance de proteger aliados · 2 ações por dia",
     actionsText: "Ataque físico, Golpe Poderoso e postura defensiva."
   },
   wizard: {
     name: "Bruxo", role: "Dano elemental",
     icon: WandSparkles, hp: 760, actions: 4,
-    description: "Frágil, mas domina os elementos e prepara magias devastadoras.",
-    stats: "760 HP · Defesa baixa · 4 ações por dia",
+    description: "Frágil, mas domina os elementos e prepara magias devastadoras. Recebe no máximo 2 contra-ataques imediatos do chefe por dia.",
+    stats: "760 HP · Defesa baixa · 4 ações/dia · Máx. 2 contra-ataques recebidos/dia",
     actionsText: "Gelo, Raio, Fogo e Terra. Carga de 1x, 1,5x ou 2x."
   },
   hunter: {
@@ -33,7 +33,7 @@ const CLASSES = {
     icon: HeartPulse, hp: 1150, actions: 3,
     description: "Mantém a expedição viva. Tem ataque básico e Luz Sagrada como habilidade ofensiva.",
     stats: "1.150 HP · Suporte · 3 ações por dia",
-    actionsText: "Ataque básico, Luz Sagrada (2 ações), Cura em Grupo, Bênção, Proteção Divina e Ressurreição (3 ações)."
+    actionsText: "Ataque básico, Luz Sagrada (2 ações), Cura em Grupo (2 ações), Bênção (1 ação), Proteção Divina (1 ação) e Ressurreição (3 ações)."
   }
 };
 
@@ -317,9 +317,9 @@ export default function RaidGame({ supabase }) {
                   <div className="raid-action-grid">
                     <button onClick={() => run("attack")} disabled={busy || exhausted}><Swords size={17}/> Ataque básico <small>60 dano</small></button>
                     <button onClick={() => run("light")} disabled={busy || remaining < 2}><Sparkles size={17}/> Luz Sagrada <small>65 dano · 2 ações · 3,2x na fraqueza</small></button>
-                    <button className="is-support" onClick={() => run("heal")} disabled={busy || exhausted}><HeartPulse size={17}/> Cura em Grupo <small>Recupera 25% do HP máximo de cada herói</small></button>
-                    <button className="is-support" onClick={() => run("buff")} disabled={busy || remaining < 3 || game.group_buff_active}><Sparkles size={17}/> Bênção <small>+25% dano · consome as 3 ações do dia</small></button>
-                    <button className="is-support" onClick={() => run("defense_buff")} disabled={busy || remaining < 3 || game.group_defense_active}><ShieldCheck size={17}/> Proteção Divina <small>+25% defesa do grupo · consome as 3 ações do dia</small></button>
+                    <button className="is-support" onClick={() => run("heal")} disabled={busy || remaining < 2}><HeartPulse size={17}/> Cura em Grupo <small>2 ações · Recupera 25% do HP máximo de cada herói</small></button>
+                    <button className="is-support" onClick={() => run("buff")} disabled={busy || remaining < 1 || game.group_buff_active}><Sparkles size={17}/> Bênção <small>+25% dano · 1 ação</small></button>
+                    <button className="is-support" onClick={() => run("defense_buff")} disabled={busy || remaining < 1 || game.group_defense_active}><ShieldCheck size={17}/> Proteção Divina <small>+25% defesa do grupo · 1 ação</small></button>
                     <button className="is-support" onClick={() => run("resurrect")} disabled={busy || remaining < 3 || !bossProgress.some(hero => hero.defeated)}><HeartPulse size={17}/> Ressurreição <small>3 ações · revive com 40% HP</small></button>
                   </div>
                 )}
