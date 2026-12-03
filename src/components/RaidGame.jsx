@@ -24,8 +24,8 @@ const CLASSES = {
   hunter: {
     name: "Caçador", role: "Ataque e esquiva",
     icon: Crosshair, hp: 1050, actions: 3,
-    description: "Passiva de esquiva: tem 30% de chance de evitar completamente cada contra-ataque imediato e o golpe especial diário. Quando a esquiva ativa, não recebe dano algum; se falhar, recebe o dano normal.",
-    stats: "1.050 HP · 30% de chance de esquiva total · 3 ações/dia",
+    description: "Passivas de esquiva e percepção: tem 30% de chance de evitar completamente cada contra-ataque imediato e o golpe especial diário. Além disso, cada ataque básico tem 20% de chance de descobrir o ponto fraco físico do chefe. Quando descoberto, todos os ataques básicos de todas as classes causam 3x de dano até o fim do dia.",
+    stats: "1.050 HP · 30% de esquiva total · 20% de chance de descobrir fraqueza física por ataque básico · 3 ações/dia",
     actionsText: "Ataque físico (80) e Tiro Preciso (130). A esquiva é probabilística: pode ativar ou não em cada golpe."
   },
   cleric: {
