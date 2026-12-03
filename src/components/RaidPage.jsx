@@ -28,6 +28,7 @@ function SantaSilhouette() {
 export default function RaidPage({ supabase, profile, onJoin }) {
   const [count, setCount] = useState(0);
   const [registered, setRegistered] = useState(false);
+  const [hasCharacter, setHasCharacter] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -38,7 +39,15 @@ export default function RaidPage({ supabase, profile, onJoin }) {
       profile ? supabase.rpc("raid_is_registered") : Promise.resolve({ data: false }),
     ]);
     if (typeof total === "number") setCount(total);
-    if (typeof joined === "boolean") setRegistered(joined);
+    if (typeof joined === "boolean") {
+      setRegistered(joined);
+      if (joined) {
+        const { data: gameState } = await supabase.rpc("raid_game_state");
+        setHasCharacter(Boolean(gameState?.has_character));
+      } else {
+        setHasCharacter(false);
+      }
+    }
   }, [supabase, profile]);
 
   useEffect(() => {
@@ -49,6 +58,7 @@ export default function RaidPage({ supabase, profile, onJoin }) {
 
   const toggleRegistration = async () => {
     if (!profile) { onJoin?.(); return; }
+    if (registered && hasCharacter) return;
     setBusy(true);
     setError("");
     const { data, error: actionError } = await supabase.rpc(registered ? "raid_unregister" : "raid_register");
@@ -56,6 +66,7 @@ export default function RaidPage({ supabase, profile, onJoin }) {
     else {
       if (typeof data === "number") setCount(data);
       setRegistered(!registered);
+      setHasCharacter(false);
     }
     setBusy(false);
   };
@@ -76,8 +87,8 @@ export default function RaidPage({ supabase, profile, onJoin }) {
         </div>
         
         <p>A Raid já está aberta. Você pode entrar agora ou se juntar à expedição mais tarde — novos participantes serão aceitos durante todo o evento.</p>
-        <button className={registered ? "raid-register-btn is-joined" : "raid-register-btn"} onClick={toggleRegistration} disabled={busy}>
-          {busy ? "Atualizando..." : registered ? <><CheckCircle2 size={16}/> INSCRIÇÃO CONFIRMADA · CANCELAR</> : profile ? "QUERO PARTICIPAR DA RAID" : "ENTRAR NO PORTAL E PARTICIPAR"}
+        <button className={registered ? "raid-register-btn is-joined" : "raid-register-btn"} onClick={toggleRegistration} disabled={busy || (registered && hasCharacter)}>
+          {busy ? "Atualizando..." : registered && hasCharacter ? <><CheckCircle2 size={16}/> HERÓI CONFIRMADO · CLASSE DEFINIDA</> : registered ? <><CheckCircle2 size={16}/> INSCRIÇÃO CONFIRMADA · CANCELAR</> : profile ? "QUERO PARTICIPAR DA RAID" : "ENTRAR NO PORTAL E PARTICIPAR"}
         </button>
         {error && <small className="raid-registration-error">{error}</small>}
         {!profile && <small className="raid-registration-hint">Entre na sua conta para confirmar sua participação.</small>}
