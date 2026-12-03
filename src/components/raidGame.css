@@ -113,3 +113,14 @@
 @media(max-width:800px){.raid-game-body{grid-template-columns:1fr}.raid-party-panel{order:2}}
 @media(max-width:620px){.raid-game{padding:13px}.raid-boss-card{grid-template-columns:1fr;gap:12px;padding:12px}.raid-boss-art{min-height:105px}.raid-boss-art-rune{width:56px;height:56px}.raid-boss-art-rune svg{width:30px}.raid-boss-sequence{grid-template-columns:1fr 1fr}.raid-boss-step{padding:7px}.raid-boss-step strong{font-size:8px}.raid-class-grid{grid-template-columns:1fr}.raid-class-card{padding:12px}.raid-class-description{min-height:0}.raid-game-topline{align-items:flex-start;flex-direction:column}.raid-game-status{font-size:7px}.raid-action-grid{grid-template-columns:1fr 1fr}.raid-hero-resource-row{font-size:8px}}
 @media(max-width:390px){.raid-action-grid{grid-template-columns:1fr}.raid-wizard-controls{grid-template-columns:1fr}}
+
+
+.raid-class-modal-backdrop{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:18px;background:#020906d9;backdrop-filter:blur(7px)}
+.raid-class-modal{width:min(100%,820px);max-height:min(92vh,900px);overflow-y:auto;padding:clamp(18px,3vw,30px);border:1px solid #e5c77d99;border-radius:15px;background:linear-gradient(160deg,#1b382b,#0d2119);box-shadow:0 25px 90px #000b;text-align:center}
+.raid-class-modal-kicker{display:flex;align-items:center;justify-content:center;gap:8px;color:#e5c77d;font-size:9px;font-weight:900;letter-spacing:1.4px}
+.raid-class-modal h3{margin:10px 0 6px;color:#fff2d4;font:700 clamp(25px,4vw,34px) Georgia,serif}
+.raid-class-modal>p{margin:0 auto 17px;color:#b9cbb9;font-size:11px;line-height:1.6}
+.raid-class-modal .raid-class-grid{grid-template-columns:repeat(2,minmax(0,1fr));text-align:left}
+.raid-class-modal .raid-class-card{min-height:210px}
+.raid-class-modal-busy{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;color:#e5c77d;font-size:10px}
+@media(max-width:620px){.raid-class-modal-backdrop{padding:9px}.raid-class-modal{max-height:95vh;padding:15px}.raid-class-modal .raid-class-grid{grid-template-columns:1fr}.raid-class-modal .raid-class-card{min-height:0}}

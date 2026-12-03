@@ -80,7 +80,7 @@ export default function RaidPage({ supabase, profile, onJoin }) {
       <div className="raid-lockline raid-active-status"><Swords size={14}/> RAID ATIVA · 03 DE DEZEMBRO DE 2026</div>
       <h1>A Raid de Natal<br/><span>começou!</span></h1>
       <p>Algo terrível aconteceu com os presentes do Heróis do Tempo. A expedição está aberta a partir de hoje: entre, escolha seu lugar entre os heróis e prepare-se para enfrentar os guardiões. Não existe quantidade mínima para começar, e as inscrições continuam abertas.</p>
-      <section className="raid-registration">
+      {!registered && <section className="raid-registration">
         <div className="raid-registration-heading">
           <div><Users size={17}/><strong>EXPEDIÇÃO EM FORMAÇÃO</strong></div>
           <strong className="raid-registration-count">{count} {count === 1 ? "HERÓI" : "HERÓIS"}</strong>
@@ -92,7 +92,7 @@ export default function RaidPage({ supabase, profile, onJoin }) {
         </button>
         {error && <small className="raid-registration-error">{error}</small>}
         {!profile && <small className="raid-registration-hint">Entre na sua conta para confirmar sua participação.</small>}
-      </section>
+      </section>}
       {registered && <RaidGame supabase={supabase}/>}
       {registered && <div className="raid-communication-grid"><RaidChat supabase={supabase} profile={profile}/><RaidBattleLog supabase={supabase}/></div>}
       <div className="raid-coming-meta">

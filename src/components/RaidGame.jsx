@@ -212,7 +212,7 @@ export default function RaidGame({ supabase }) {
                 <span>{Number(boss?.hp || 0).toLocaleString("pt-BR")} / {Number(boss?.max_hp || 0).toLocaleString("pt-BR")} HP</span>
               </div>
               <HPBar value={boss?.hp || 0} max={boss?.max_hp || 1} tone="boss"/>
-              <div className="raid-boss-cycle"><Clock3 size={13}/> O chefe reage a cada golpe que recebe. Também ataca todos os heróis no início de cada novo dia (horário de Brasília).</div>
+              <div className="raid-boss-cycle"><Clock3 size={13}/> O chefe reage a cada golpe que recebe. No início de cada novo dia, escolhe um herói aleatório para receber um golpe especial.</div>
             </div>
           </div>
 
@@ -220,15 +220,17 @@ export default function RaidGame({ supabase }) {
       )}
 
       {!player && game.status === "active" && (
-        <div className="raid-class-selection">
-          <div className="raid-game-section-heading">
-            <div><Users size={17}/><strong>Escolha sua classe</strong></div>
-            <p>Essa escolha é permanente durante toda a Raid. Pense no papel que deseja cumprir na expedição.</p>
-          </div>
-          <div className="raid-class-grid">
-            {Object.keys(CLASSES).map((key) => (
-              <ClassCard key={key} classKey={key} onChoose={chooseClass} disabled={busy}/>
-            ))}
+        <div className="raid-class-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="raid-class-modal-title">
+          <div className="raid-class-modal">
+            <div className="raid-class-modal-kicker"><Users size={16}/> INSCRIÇÃO CONFIRMADA</div>
+            <h3 id="raid-class-modal-title">Escolha sua classe</h3>
+            <p>Sua jornada começa agora. A escolha é permanente durante toda a Raid.</p>
+            <div className="raid-class-grid">
+              {Object.keys(CLASSES).map((key) => (
+                <ClassCard key={key} classKey={key} onChoose={chooseClass} disabled={busy}/>
+              ))}
+            </div>
+            {busy && <div className="raid-class-modal-busy"><LoaderCircle className="raid-spin" size={16}/> Confirmando sua classe...</div>}
           </div>
         </div>
       )}

@@ -42,3 +42,5 @@
 .raid-communication-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;width:min(100%,1080px);margin:20px auto 24px;align-items:stretch;text-align:left}.raid-communication-grid>.raid-chat,.raid-communication-grid>.raid-battle-log{width:100%;max-width:none;margin:0;min-width:0}@media(max-width:760px){.raid-communication-grid{grid-template-columns:minmax(0,1fr);gap:14px}.raid-communication-grid>.raid-chat{order:0}.raid-communication-grid>.raid-battle-log{order:1}}
 
 .raid-coming-card.has-raid-panels{width:min(100%,1120px)}
+
+.raid-registration{transition:opacity .2s ease}
