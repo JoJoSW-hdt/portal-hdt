@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Clock3, Gift, LockKeyhole, Sparkles, Users, CheckCircle2 } from "lucide-react";
+import { Clock3, Gift, Sparkles, Users, CheckCircle2, Swords } from "lucide-react";
 import RaidChat from "./RaidChat";
 import "./raidPage.css";
 
@@ -39,7 +39,7 @@ export default function RaidPage({ supabase, profile, onJoin }) {
     if (typeof joined === "boolean") setRegistered(joined);
   }, [supabase, profile]);
 
-  useEffect(() => { refresh(); }, [refresh]);
+  useEffect(() => {\n    refresh();\n    const interval = window.setInterval(refresh, 10000);\n    return () => window.clearInterval(interval);\n  }, [refresh]);
 
   const toggleRegistration = async () => {
     if (!profile) { onJoin?.(); return; }
@@ -63,17 +63,17 @@ export default function RaidPage({ supabase, profile, onJoin }) {
     <div className="raid-coming-card">
       <div className="raid-kicker"><Sparkles size={14}/> EVENTO ESPECIAL · NATAL 2026</div>
       <div className="raid-santa-stage"><div className="raid-moon"/><SantaSilhouette/><span className="raid-stage-snow">✦　❄　✧　❄　✦</span></div>
-      <div className="raid-lockline"><LockKeyhole size={14}/> FASE DE RECRUTAMENTO</div>
-      <h1>A Raid de Natal<br/><span>está chegando!</span></h1>
-      <p>Algo terrível aconteceu com os presentes do Heróis do Tempo. Reúna sua coragem e junte-se à expedição! Estamos formando o grupo antes de enfrentar os guardiões do Natal.</p>
+      <div className="raid-lockline raid-active-status"><Swords size={14}/> RAID ATIVA · 03 DE DEZEMBRO DE 2026</div>
+      <h1>A Raid de Natal<br/><span>começou!</span></h1>
+      <p>Algo terrível aconteceu com os presentes do Heróis do Tempo. A expedição está aberta a partir de hoje: entre, escolha seu lugar entre os heróis e prepare-se para enfrentar os guardiões. Não existe quantidade mínima para começar, e as inscrições continuam abertas.</p>
       <section className="raid-registration">
         <div className="raid-registration-heading">
           <div><Users size={17}/><strong>EXPEDIÇÃO EM FORMAÇÃO</strong></div>
-          <strong className="raid-registration-count">{count}/5</strong>
+          <strong className="raid-registration-count">{count} {count === 1 ? "HERÓI" : "HERÓIS"}</strong>
         </div>
-        <div className="raid-progress-track"><span style={{ width: `${progress * 20}%` }}/></div>
-        <p>{goalReached ? "Grupo mínimo formado! Em breve anunciaremos o início da missão." : `Precisamos de pelo menos 5 heróis para iniciar. Faltam ${5 - count}!`}</p>
-        <button className={registered ? "raid-register-btn is-joined" : "raid-register-btn"} onClick={toggleRegistration} disabled={busy || goalReached && !registered}>
+        
+        <p>A Raid já está aberta. Você pode entrar agora ou se juntar à expedição mais tarde — novos participantes serão aceitos durante todo o evento.</p>
+        <button className={registered ? "raid-register-btn is-joined" : "raid-register-btn"} onClick={toggleRegistration} disabled={busy}>
           {busy ? "Atualizando..." : registered ? <><CheckCircle2 size={16}/> INSCRIÇÃO CONFIRMADA · CANCELAR</> : profile ? "QUERO PARTICIPAR DA RAID" : "ENTRAR NO PORTAL E PARTICIPAR"}
         </button>
         {error && <small className="raid-registration-error">{error}</small>}
@@ -81,8 +81,8 @@ export default function RaidPage({ supabase, profile, onJoin }) {
       </section>
       {registered && <RaidChat supabase={supabase} profile={profile}/>}
       <div className="raid-coming-meta">
-        <div><Clock3 size={17}/><span><strong>COMBATE BLOQUEADO</strong><small>Começa após 5 inscrições</small></span></div>
-        <div><Gift size={18}/><span><strong>UMA MISSÃO COLETIVA</strong><small>O Natal depende de todos nós</small></span></div>
+        <div><Clock3 size={17}/><span><strong>EXPEDIÇÃO ABERTA</strong><small>Iniciada em 03/12/2026</small></span></div>
+        <div><Gift size={18}/><span><strong>INSCRIÇÕES CONTÍNUAS</strong><small>Sem limite mínimo ou máximo de heróis</small></span></div>
       </div>
       <div className="raid-seal">HERÓIS DO TEMPO <span>✦</span> NATAL 2026</div>
     </div>
