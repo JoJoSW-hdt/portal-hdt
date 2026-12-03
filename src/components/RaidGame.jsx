@@ -300,7 +300,7 @@ export default function RaidGame({ supabase }) {
                           </button>
                         ) : (
                           <button className="raid-special-action" onClick={() => run("release")} disabled={busy || exhausted}>
-                            <Sparkles size={17}/> Liberar magia <small>Multiplicador {player.wizard_charge_target === 1 ? "1x" : player.wizard_charge_target === 2 ? "1,5x" : "2x"}</small>
+                            <Sparkles size={17}/> Liberar magia <small>Sem custo adicional de ação · Multiplicador {player.wizard_charge_target === 1 ? "1x" : player.wizard_charge_target === 2 ? "1,5x" : "2x"}</small>
                           </button>
                         )}
                       </div>
