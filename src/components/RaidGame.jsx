@@ -87,6 +87,7 @@ export default function RaidGame({ supabase }) {
   const [notice, setNotice] = useState("");
   const [element, setElement] = useState("ice");
   const [chargeCount, setChargeCount] = useState("1");
+  const [target, setTarget] = useState("rathalos");
 
   const refresh = useCallback(async () => {
     if (!supabase) return;
@@ -120,7 +121,8 @@ export default function RaidGame({ supabase }) {
     const { data, error: rpcError } = await supabase.rpc("raid_perform_action", {
       p_action: action,
       p_element: options.element ?? null,
-      p_charge_count: options.chargeCount ?? null
+      p_charge_count: options.chargeCount ?? null,
+      p_target: options.target ?? target
     });
     if (rpcError) {
       setError(rpcError.message || "Não foi possível realizar essa ação.");
@@ -156,6 +158,10 @@ export default function RaidGame({ supabase }) {
   const bossProgress = useMemo(() => game?.roster || [], [game?.roster]);
   const partyCount = Object.values(game?.party || {}).reduce((sum, count) => sum + Number(count || 0), 0);
 
+  useEffect(() => {
+    if (!game?.rathian) setTarget("rathalos");
+  }, [!!game?.rathian, game?.boss?.index]);
+
   if (loading) {
     return <section className="raid-game"><div className="raid-game-loading"><LoaderCircle className="raid-spin" size={24}/> Carregando o campo de batalha...</div></section>;
   }
@@ -190,6 +196,44 @@ export default function RaidGame({ supabase }) {
         </div>
       ) : (
         <>
+          {game.resting ? (
+            <div className="raid-boss-rest">
+              <Clock3 size={30}/>
+              <h3>Dia de descanso da expedição</h3>
+              <p>Todos recuperaram 100% do HP. O próximo guardião aparecerá amanhã. Aproveitem para descansar: hoje não há combate.</p>
+            </div>
+          ) : game.rathian && game.boss ? (
+            <div className="raid-boss-target-grid" aria-label="Escolha o alvo do próximo ataque">
+              <button type="button" className={target === "rathalos" ? "raid-boss-target is-selected" : "raid-boss-target"}
+                onClick={() => setTarget("rathalos")} aria-pressed={target === "rathalos"}>
+                <div className="raid-target-art">
+                  <img src={game.boss.art_url} alt={game.boss.name} onError={event => { event.currentTarget.style.display = "none"; }}/>
+                  <span className="raid-target-art-fallback">RATHALOS</span>
+                </div>
+                <div className="raid-target-info">
+                  <span className="raid-target-selection">{target === "rathalos" ? "ALVO SELECIONADO" : "CLIQUE NA IMAGEM PARA SELECIONAR"}</span>
+                  <h3>{game.boss.name}</h3>
+                  <p>Se derrotarem o Rathalos primeiro, a Rathian será ignorada e a fase termina.</p>
+                  <div className="raid-target-hp"><strong>HP</strong><span>{Number(game.boss.hp || 0).toLocaleString("pt-BR")} / {Number(game.boss.max_hp || 0).toLocaleString("pt-BR")}</span></div>
+                  <HPBar value={game.boss.hp || 0} max={game.boss.max_hp || 1} tone="boss"/>
+                </div>
+              </button>
+              <button type="button" className={target === "rathian" ? "raid-boss-target is-selected" : "raid-boss-target"}
+                onClick={() => setTarget("rathian")} aria-pressed={target === "rathian"}>
+                <div className="raid-target-art">
+                  <img src={game.rathian.art_url} alt="Rathian" onError={event => { event.currentTarget.style.display = "none"; }}/>
+                  <span className="raid-target-art-fallback">RATHIAN</span>
+                </div>
+                <div className="raid-target-info">
+                  <span className="raid-target-selection">{target === "rathian" ? "ALVO SELECIONADO" : "CLIQUE NA IMAGEM PARA SELECIONAR"}</span>
+                  <h3>Rathian</h3>
+                  <p>Derrotá-la concede 150 EXP a todos que causaram dano, mas fortalece o Rathalos em 1,5x.</p>
+                  <div className="raid-target-hp"><strong>HP</strong><span>{Number(game.rathian.hp || 0).toLocaleString("pt-BR")} / {Number(game.rathian.max_hp || 0).toLocaleString("pt-BR")}</span></div>
+                  <HPBar value={game.rathian.hp || 0} max={game.rathian.max_hp || 1} tone="boss"/>
+                </div>
+              </button>
+            </div>
+          ) : game.boss ? (
           <div className="raid-boss-card">
             <div className={boss?.art_url ? "raid-boss-art has-boss-image" : "raid-boss-art"} aria-label={boss?.art_url ? `Arte oficial de ${boss.name}` : undefined}>
               {boss?.art_url ? (
@@ -217,6 +261,12 @@ export default function RaidGame({ supabase }) {
               <div className="raid-boss-cycle"><Clock3 size={13}/> O chefe reage a cada golpe que recebe. No início de cada novo dia, escolhe um herói aleatório para receber um golpe especial.</div>
             </div>
           </div>
+          ) : null}
+          {game.rathian_defeated && game.boss?.index === 1 && (
+            <div className="raid-rathian-buff-notice">
+              <Flame size={17}/> Rathian derrotada! Os heróis que causaram dano receberam 150 EXP e o Rathalos agora causa 1,5x de dano.
+            </div>
+          )}
 
         </>
       )}
@@ -254,7 +304,7 @@ export default function RaidGame({ supabase }) {
             {player.defeated && <div className="raid-defeated-notice"><Skull size={17}/> Seu herói foi derrotado. Aguarde a Ressurreição de um Clérigo.</div>}
             {game.group_buff_active && <div className="raid-buff-notice"><Sparkles size={15}/> Bênção ativa: +25% de dano para a expedição.</div>}
             {game.group_defense_active && <div className="raid-buff-notice is-defense"><ShieldCheck size={15}/> Proteção ativa: -25% de dano recebido pela expedição.</div>}
-            {alive && game.status === "active" && (
+            {alive && game.status === "active" && !game.resting && (
               <div className="raid-action-area">
                 <div className="raid-game-section-heading"><strong>Suas ações</strong><small>As ações não utilizadas não acumulam para amanhã.</small></div>
                 {player.class_key === "knight" && (
