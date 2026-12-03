@@ -191,9 +191,9 @@ export default function RaidGame({ supabase }) {
       ) : (
         <>
           <div className="raid-boss-card">
-            <div className={boss?.index === 1 ? "raid-boss-art has-boss-image" : "raid-boss-art"} aria-label={boss?.index === 1 ? "Arte oficial de Rathalos" : undefined}>
-              {boss?.index === 1 ? (
-                <img src="/assets/raid/bosses/MH4U-Rathalos_Render.png" alt="Rathalos" />
+            <div className={boss?.art_url ? "raid-boss-art has-boss-image" : "raid-boss-art"} aria-label={boss?.art_url ? `Arte oficial de ${boss.name}` : undefined}>
+              {boss?.art_url ? (
+                <img src={boss.art_url} alt={boss.name || "Chefe da Raid"} />
               ) : (
                 <div className="raid-boss-art-rune"><Swords size={46}/></div>
               )}
@@ -201,7 +201,6 @@ export default function RaidGame({ supabase }) {
             <div className="raid-boss-info">
               <div className="raid-boss-kicker">CHEFE ATUAL</div>
               <h3>{boss?.name || "Guardião"}</h3>
-              {boss?.index === 4 && <p className="raid-final-boss-note">A identidade e a arte oficial deste guardião serão aplicadas quando forem enviadas.</p>}
               <div className="raid-boss-weakness">
                 <span>FRAQUEZA</span>
                 {(boss?.weaknesses || []).map((weakness) => (
