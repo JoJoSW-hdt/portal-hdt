@@ -1,0 +1,380 @@
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  Shield, WandSparkles, Crosshair, HeartPulse, Swords, Flame, Snowflake,
+  Zap, Mountain, Sparkles, Droplet, Users, Clock3, Skull, ShieldCheck,
+  CheckCircle2, LoaderCircle
+} from "lucide-react";
+import "./raidGame.css";
+
+const CLASSES = {
+  knight: {
+    name: "Cavaleiro", role: "Linha de frente",
+    icon: Shield, hp: 1600, actions: 2,
+    description: "Muito HP e defesa. Aguenta melhor os contra-ataques.",
+    stats: "1.600 HP · Defesa alta · 2 ações por dia",
+    actionsText: "Ataque físico, Golpe Poderoso e postura defensiva."
+  },
+  wizard: {
+    name: "Bruxo", role: "Dano elemental",
+    icon: WandSparkles, hp: 760, actions: 4,
+    description: "Frágil, mas domina os elementos e prepara magias devastadoras.",
+    stats: "760 HP · Defesa baixa · 4 ações por dia",
+    actionsText: "Gelo, Raio, Fogo e Terra. Carga de 1x, 1,5x ou 2x."
+  },
+  hunter: {
+    name: "Caçador", role: "Ataque e esquiva",
+    icon: Crosshair, hp: 1050, actions: 3,
+    description: "Ataca com precisão e tem 30% de chance de esquivar completamente.",
+    stats: "1.050 HP · 30% de esquiva · 3 ações por dia",
+    actionsText: "Ataque físico e Tiro Preciso."
+  },
+  cleric: {
+    name: "Clérigo", role: "Suporte do grupo",
+    icon: HeartPulse, hp: 1150, actions: 3,
+    description: "Mantém a expedição viva. Sua única habilidade de dano é Luz Sagrada.",
+    stats: "1.150 HP · Suporte · 3 ações por dia",
+    actionsText: "Cura em Grupo, Bênção, Ressurreição e Luz Sagrada."
+  }
+};
+
+const ELEMENTS = [
+  { key: "ice", label: "Gelo", icon: Snowflake },
+  { key: "lightning", label: "Raio", icon: Zap },
+  { key: "fire", label: "Fogo", icon: Flame },
+  { key: "earth", label: "Terra", icon: Mountain }
+];
+
+const WEAKNESS_NAMES = {
+  ice: "Gelo", lightning: "Raio", fire: "Fogo", light: "Luz", earth: "Terra"
+};
+
+const BOSSES = [
+  { index: 1, name: "Rathalos", weakness: "Gelo" },
+  { index: 2, name: "Grendel", weakness: "Raio" },
+  { index: 3, name: "Ganon", weakness: "Fogo e Luz" },
+  { index: 4, name: "Guardião Final", weakness: "Terra" }
+];
+
+function percent(value, max) {
+  return max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
+}
+
+function HPBar({ value, max, tone = "hero" }) {
+  return (
+    <div className={`raid-game-hp-track is-${tone}`} role="progressbar"
+      aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}>
+      <span style={{ width: `${percent(value, max)}%` }}/>
+    </div>
+  );
+}
+
+function ClassCard({ classKey, selected, onChoose, disabled }) {
+  const item = CLASSES[classKey];
+  const Icon = item.icon;
+  return (
+    <button type="button" className={selected ? "raid-class-card is-selected" : "raid-class-card"}
+      onClick={() => onChoose(classKey)} disabled={disabled}>
+      <span className="raid-class-icon"><Icon size={25}/></span>
+      <span className="raid-class-heading">
+        <strong>{item.name}</strong><small>{item.role}</small>
+      </span>
+      <span className="raid-class-description">{item.description}</span>
+      <span className="raid-class-stats">{item.stats}</span>
+      <span className="raid-class-actions">{item.actionsText}</span>
+      <span className="raid-class-select">{selected ? "SELECIONADA" : "ESCOLHER CLASSE"}</span>
+    </button>
+  );
+}
+
+export default function RaidGame({ supabase }) {
+  const [game, setGame] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [element, setElement] = useState("ice");
+  const [chargeCount, setChargeCount] = useState("1");
+
+  const refresh = useCallback(async () => {
+    if (!supabase) return;
+    const { data, error: rpcError } = await supabase.rpc("raid_game_state");
+    if (rpcError) {
+      setError(rpcError.message || "Não foi possível carregar a expedição.");
+    } else {
+      setGame(data);
+      setError("");
+    }
+    setLoading(false);
+  }, [supabase]);
+
+  useEffect(() => {
+    refresh();
+    const interval = window.setInterval(refresh, 12000);
+    const channel = supabase?.channel("raid-game-live")
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "raid_battle_events" }, refresh)
+      .subscribe();
+    return () => {
+      window.clearInterval(interval);
+      if (channel) supabase.removeChannel(channel);
+    };
+  }, [refresh, supabase]);
+
+  const run = async (action, options = {}) => {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    setNotice("");
+    const { data, error: rpcError } = await supabase.rpc("raid_perform_action", {
+      p_action: action,
+      p_element: options.element ?? null,
+      p_charge_count: options.chargeCount ?? null
+    });
+    if (rpcError) {
+      setError(rpcError.message || "Não foi possível realizar essa ação.");
+    } else {
+      setNotice(data?.message || "Ação registrada na expedição.");
+      await refresh();
+    }
+    setBusy(false);
+  };
+
+  const chooseClass = async (classKey) => {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    const { data, error: rpcError } = await supabase.rpc("raid_choose_class", { p_class: classKey });
+    if (rpcError) setError(rpcError.message || "Não foi possível escolher sua classe.");
+    else {
+      setNotice(data?.message || "Classe escolhida!");
+      await refresh();
+    }
+    setBusy(false);
+  };
+
+  const player = game?.player;
+  const boss = game?.boss;
+  const selectedClass = player ? CLASSES[player.class_key] : null;
+  const ClassIcon = selectedClass?.icon || Shield;
+  const remaining = player?.actions_remaining ?? 0;
+  const exhausted = remaining <= 0;
+  const alive = player && !player.defeated;
+  const wizardCharging = player?.class_key === "wizard" && !!player.wizard_charge_element;
+  const wizardReady = wizardCharging && player.wizard_charge_progress >= player.wizard_charge_target;
+  const bossProgress = useMemo(() => game?.roster || [], [game?.roster]);
+  const partyCount = Object.values(game?.party || {}).reduce((sum, count) => sum + Number(count || 0), 0);
+
+  if (loading) {
+    return <section className="raid-game"><div className="raid-game-loading"><LoaderCircle className="raid-spin" size={24}/> Carregando o campo de batalha...</div></section>;
+  }
+
+  if (!game) {
+    return <section className="raid-game"><div className="raid-game-error">{error || "Não foi possível abrir a Raid."}</div></section>;
+  }
+
+  return (
+    <section className="raid-game" aria-label="Jogo da Raid de Natal">
+      <div className="raid-game-topline">
+        <div>
+          <span className="raid-game-eyebrow"><Swords size={13}/> SISTEMA DE COMBATE · RAID DE NATAL</span>
+          <h2>Campo de Batalha</h2>
+        </div>
+        <span className={game.status === "active" ? "raid-game-status is-active" : "raid-game-status"}>
+          {game.status === "active" ? "EXPEDIÇÃO ATIVA" : game.status === "victory" ? "VITÓRIA DA EXPEDIÇÃO" : "PRAZO ENCERRADO"}
+        </span>
+      </div>
+
+      {game.status === "victory" ? (
+        <div className="raid-game-victory">
+          <Sparkles size={36}/>
+          <h3>Os Heróis do Tempo venceram!</h3>
+          <p>Todos os guardiões foram derrotados. A expedição concluiu a Raid de Natal.</p>
+        </div>
+      ) : game.status === "expired" ? (
+        <div className="raid-game-expired">
+          <Skull size={32}/>
+          <h3>A expedição chegou ao fim</h3>
+          <p>O prazo de 31 de dezembro terminou antes da derrota de todos os guardiões.</p>
+        </div>
+      ) : (
+        <>
+          <div className="raid-boss-card">
+            <div className="raid-boss-art" aria-hidden="true">
+              <div className="raid-boss-art-rune"><Swords size={46}/></div>
+              <span>GUARDIÃO {boss?.index || 1} / 4</span>
+            </div>
+            <div className="raid-boss-info">
+              <div className="raid-boss-kicker">CHEFE ATUAL</div>
+              <h3>{boss?.name || "Guardião"}</h3>
+              {boss?.index === 4 && <p className="raid-final-boss-note">A identidade e a arte oficial deste guardião serão aplicadas quando forem enviadas.</p>}
+              <div className="raid-boss-weakness">
+                <span>FRAQUEZA</span>
+                {(boss?.weaknesses || []).map((weakness) => (
+                  <strong key={weakness}>{WEAKNESS_NAMES[weakness] || weakness}</strong>
+                ))}
+                {boss?.weaknesses?.includes("light") && <small>Luz causa 3,2x de dano</small>}
+                {boss?.weaknesses?.some(value => value !== "light") && <small>Elemento correto causa 2x de dano</small>}
+              </div>
+              <div className="raid-boss-hp-label">
+                <strong>VIDA DO GUARDIÃO</strong>
+                <span>{Number(boss?.hp || 0).toLocaleString("pt-BR")} / {Number(boss?.max_hp || 0).toLocaleString("pt-BR")} HP</span>
+              </div>
+              <HPBar value={boss?.hp || 0} max={boss?.max_hp || 1} tone="boss"/>
+              <div className="raid-boss-cycle"><Clock3 size={13}/> O chefe contra-ataca no início de cada novo dia (horário de Brasília).</div>
+            </div>
+          </div>
+
+          <div className="raid-boss-sequence">
+            {BOSSES.map((item) => {
+              const current = item.index === boss?.index;
+              const defeated = item.index < (boss?.index || 1) || (item.index === 4 && game.status === "victory");
+              return <div key={item.index} className={defeated ? "raid-boss-step is-defeated" : current ? "raid-boss-step is-current" : "raid-boss-step"}>
+                <span>{defeated ? <CheckCircle2 size={14}/> : item.index}</span>
+                <div><strong>{item.name}</strong><small>{defeated ? "DERROTADO" : current ? "EM COMBATE" : "BLOQUEADO"}</small></div>
+              </div>;
+            })}
+          </div>
+        </>
+      )}
+
+      {!player && game.status === "active" && (
+        <div className="raid-class-selection">
+          <div className="raid-game-section-heading">
+            <div><Users size={17}/><strong>Escolha sua classe</strong></div>
+            <p>Essa escolha é permanente durante toda a Raid. Pense no papel que deseja cumprir na expedição.</p>
+          </div>
+          <div className="raid-class-grid">
+            {Object.keys(CLASSES).map((key) => (
+              <ClassCard key={key} classKey={key} onChoose={chooseClass} disabled={busy}/>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {player && (
+        <div className="raid-game-body">
+          <div className="raid-hero-panel">
+            <div className="raid-hero-heading">
+              <span className="raid-hero-class-icon"><ClassIcon size={24}/></span>
+              <div><small>SEU HERÓI</small><h3>{selectedClass.name}</h3></div>
+              <span className="raid-hero-actions"><strong>{remaining}</strong><small>ações<br/>restantes</small></span>
+            </div>
+            <div className="raid-hero-hp-label"><strong>HP</strong><span>{player.hp.toLocaleString("pt-BR")} / {player.max_hp.toLocaleString("pt-BR")}</span></div>
+            <HPBar value={player.hp} max={player.max_hp}/>
+            <div className="raid-hero-resource-row">
+              <span><Droplet size={14}/> {player.potions_remaining}/3 poções</span>
+              <span><Clock3 size={14}/> {player.actions_per_day} ações/dia</span>
+            </div>
+            {player.defeated && <div className="raid-defeated-notice"><Skull size={17}/> Seu herói foi derrotado. Aguarde a Ressurreição de um Clérigo.</div>}
+            {game.group_buff_active && <div className="raid-buff-notice"><Sparkles size={15}/> Bênção ativa: +25% de dano para a expedição.</div>}
+            {alive && game.status === "active" && (
+              <div className="raid-action-area">
+                <div className="raid-game-section-heading"><strong>Suas ações</strong><small>As ações não utilizadas não acumulam para amanhã.</small></div>
+                {player.class_key === "knight" && (
+                  <div className="raid-action-grid">
+                    <button onClick={() => run("attack")} disabled={busy || exhausted}><Swords size={17}/> Ataque físico <small>115 dano</small></button>
+                    <button onClick={() => run("heavy")} disabled={busy || exhausted}><Flame size={17}/> Golpe Poderoso <small>175 dano</small></button>
+                    <button className="is-defend" onClick={() => run("defend")} disabled={busy || exhausted}><ShieldCheck size={17}/> Defender <small>Reduz próximo golpe</small></button>
+                  </div>
+                )}
+                {player.class_key === "wizard" && (
+                  <>
+                    <div className="raid-action-grid">
+                      <button onClick={() => run("attack")} disabled={busy || exhausted}><Swords size={17}/> Ataque básico <small>35 dano</small></button>
+                    </div>
+                    {!wizardCharging ? (
+                      <div className="raid-wizard-cast">
+                        <strong>Canalizar magia elemental</strong>
+                        <div className="raid-wizard-controls">
+                          <label>Elemento
+                            <select value={element} onChange={event => setElement(event.target.value)}>
+                              {ELEMENTS.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}
+                            </select>
+                          </label>
+                          <label>Cargas
+                            <select value={chargeCount} onChange={event => setChargeCount(event.target.value)}>
+                              <option value="1">1 carga · 1x</option>
+                              <option value="2">2 cargas · 1,5x</option>
+                              <option value="3">3 cargas · 2x</option>
+                            </select>
+                          </label>
+                        </div>
+                        <button className="raid-special-action" onClick={() => run("cast",{element,chargeCount:Number(chargeCount)})} disabled={busy || exhausted}>
+                          <WandSparkles size={17}/> Iniciar canalização <small>Consome 1 ação</small>
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="raid-wizard-cast is-charging">
+                        <strong>Magia em canalização: {WEAKNESS_NAMES[player.wizard_charge_element]}</strong>
+                        <p>{player.wizard_charge_progress}/{player.wizard_charge_target} cargas acumuladas. O progresso fica salvo entre os dias.</p>
+                        {!wizardReady ? (
+                          <button className="raid-special-action" onClick={() => run("charge")} disabled={busy || exhausted}>
+                            <Zap size={17}/> Carregar magia <small>+1 carga · 1 ação</small>
+                          </button>
+                        ) : (
+                          <button className="raid-special-action" onClick={() => run("release")} disabled={busy || exhausted}>
+                            <Sparkles size={17}/> Liberar magia <small>Multiplicador {player.wizard_charge_target === 1 ? "1x" : player.wizard_charge_target === 2 ? "1,5x" : "2x"}</small>
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </>
+                )}
+                {player.class_key === "hunter" && (
+                  <div className="raid-action-grid">
+                    <button onClick={() => run("attack")} disabled={busy || exhausted}><Swords size={17}/> Ataque <small>80 dano</small></button>
+                    <button onClick={() => run("precision")} disabled={busy || exhausted}><Crosshair size={17}/> Tiro Preciso <small>130 dano</small></button>
+                  </div>
+                )}
+                {player.class_key === "cleric" && (
+                  <div className="raid-action-grid">
+                    <button onClick={() => run("light")} disabled={busy || exhausted}><Sparkles size={17}/> Luz Sagrada <small>65 dano · 3,2x na fraqueza</small></button>
+                    <button className="is-support" onClick={() => run("heal")} disabled={busy || exhausted}><HeartPulse size={17}/> Cura em Grupo <small>+65 HP para todos</small></button>
+                    <button className="is-support" onClick={() => run("buff")} disabled={busy || exhausted || game.group_buff_active}><Sparkles size={17}/> Bênção <small>+25% dano do grupo</small></button>
+                    <button className="is-support" onClick={() => run("resurrect")} disabled={busy || exhausted || !bossProgress.some(hero => hero.defeated)}><HeartPulse size={17}/> Ressurreição <small>Revive com 40% HP</small></button>
+                  </div>
+                )}
+                <div className="raid-potion-row">
+                  <button onClick={() => run("potion")} disabled={busy || exhausted || player.potions_remaining <= 0 || player.hp >= player.max_hp}>
+                    <Droplet size={16}/> Usar poção <small>Recupera 35% do HP · restam {player.potions_remaining}</small>
+                  </button>
+                </div>
+                {exhausted && <p className="raid-actions-exhausted">Você usou todas as ações de hoje. O próximo ciclo começa amanhã.</p>}
+              </div>
+            )}
+          </div>
+
+          <aside className="raid-party-panel">
+            <div className="raid-party-heading"><Users size={17}/><strong>Heróis da expedição</strong><span>{partyCount}</span></div>
+            <div className="raid-party-composition">
+              {Object.entries(CLASSES).map(([key, item]) => {
+                const Icon = item.icon;
+                return <div key={key}><Icon size={14}/><span>{item.name}</span><strong>{game.party?.[key] || 0}</strong></div>;
+              })}
+            </div>
+            <div className="raid-party-roster">
+              {bossProgress.length === 0 ? <p>Nenhum herói escolheu uma classe ainda.</p> : bossProgress.map(hero => {
+                const heroClass = CLASSES[hero.class_key];
+                const Icon = heroClass?.icon || Shield;
+                return <div className={hero.defeated ? "raid-party-member is-defeated" : "raid-party-member"} key={hero.user_id}>
+                  <span className="raid-party-member-icon"><Icon size={14}/></span>
+                  <div className="raid-party-member-main">
+                    <strong>{hero.name}</strong>
+                    <small>{heroClass?.name || hero.class_key} · {hero.hp}/{hero.max_hp} HP</small>
+                    <HPBar value={hero.hp} max={hero.max_hp}/>
+                  </div>
+                  {hero.defeated && <Skull size={15}/>}
+                </div>;
+              })}
+            </div>
+            <div className="raid-party-note"><ShieldCheck size={14}/> O progresso é compartilhado. Todos os heróis lutam pela mesma expedição, mesmo offline.</div>
+          </aside>
+        </div>
+      )}
+
+      {notice && <div className="raid-game-notice is-success"><CheckCircle2 size={15}/>{notice}</div>}
+      {error && <div className="raid-game-notice is-error">{error}</div>}
+      {busy && <div className="raid-game-busy"><LoaderCircle className="raid-spin" size={16}/> Registrando ação no campo de batalha...</div>}
+      <div className="raid-game-deadline"><Clock3 size={13}/> Derrotem todos os guardiões até 31/12/2026 para concluir a Raid.</div>
+    </section>
+  );
+}
