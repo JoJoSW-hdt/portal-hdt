@@ -15,6 +15,10 @@ O número define a ordem de aparição na Raid. O nome do arquivo identifica o c
 
 Se enviar versões alternativas, acrescente uma indicação ao final, por exemplo `01-rathalos-animacao.png`.
 
+## Alvo adicional do Rathalos
+
+Quando a Rathian aparecer na fase do Rathalos, a interface procura a imagem `MH4U_Rathian.png` nesta pasta. Envie a sprite com esse nome para que a imagem real apareça no seletor de alvos; até lá, o portal mostra um fallback clicável.
+
 ## Observações
 
 - Não coloque spritesheets diferentes no mesmo arquivo, a menos que sejam animações do mesmo chefe.
