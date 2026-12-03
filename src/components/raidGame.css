@@ -126,3 +126,9 @@
 @media(max-width:620px){.raid-class-modal-backdrop{padding:9px}.raid-class-modal{max-height:95vh;padding:15px}.raid-class-modal .raid-class-grid{grid-template-columns:1fr}.raid-class-modal .raid-class-card{min-height:0}}
 
 .raid-buff-notice.is-defense{border-color:#8bb6d855;background:#8bb6d811;color:#b9d8f0}
+
+/* Official boss artwork */
+.raid-boss-art.has-boss-image{padding:8px;background:radial-gradient(circle at 50% 45%,#9b784b55,#1b3026 72%)}
+.raid-boss-art.has-boss-image img{display:block;width:100%;height:100%;max-height:230px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 8px 12px #0008)}
+.raid-boss-art.has-boss-image>span{position:relative;z-index:2}
+@media(max-width:620px){.raid-boss-art.has-boss-image{min-height:150px}.raid-boss-art.has-boss-image img{max-height:190px}}
