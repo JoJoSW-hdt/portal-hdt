@@ -313,10 +313,10 @@ begin
     v_event_type := 'skill';
 
   elsif p_action = 'cast' and v_player.class_key='wizard' then
-    if p_element not in ('ice','lightning','fire','earth') then
+    if p_element is null or p_element not in ('ice','lightning','fire','earth') then
       raise exception 'Escolha um elemento válido para sua magia.';
     end if;
-    if p_charge_count not between 1 and 3 then
+    if p_charge_count is null or p_charge_count not between 1 and 3 then
       raise exception 'Escolha carregar a magia entre 1 e 3 vezes.';
     end if;
     if v_player.wizard_charge_element is not null then
@@ -420,6 +420,7 @@ begin
 
   elsif p_action = 'potion' then
     if v_player.potions_remaining <= 0 then raise exception 'Você já usou suas 3 poções desta Raid.'; end if;
+    if v_player.hp >= v_player.max_hp then raise exception 'Seu HP já está completo. Guarde a poção para quando precisar.'; end if;
     v_heal := greatest(1,round(v_player.max_hp*0.35)::integer);
     update public.raid_players
       set hp=least(max_hp,hp+v_heal),potions_remaining=potions_remaining-1,
