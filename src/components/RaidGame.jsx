@@ -191,8 +191,12 @@ export default function RaidGame({ supabase }) {
       ) : (
         <>
           <div className="raid-boss-card">
-            <div className="raid-boss-art" aria-hidden="true">
-              <div className="raid-boss-art-rune"><Swords size={46}/></div>
+            <div className={boss?.index === 1 ? "raid-boss-art has-boss-image" : "raid-boss-art"} aria-label={boss?.index === 1 ? "Arte oficial de Rathalos" : undefined}>
+              {boss?.index === 1 ? (
+                <img src="/assets/raid/bosses/MH4U-Rathalos_Render.png" alt="Rathalos" />
+              ) : (
+                <div className="raid-boss-art-rune"><Swords size={46}/></div>
+              )}
               <span>GUARDIÃO {boss?.index || 1} / 4</span>
             </div>
             <div className="raid-boss-info">
