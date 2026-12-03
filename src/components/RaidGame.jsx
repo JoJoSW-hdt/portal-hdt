@@ -10,15 +10,15 @@ const CLASSES = {
   knight: {
     name: "Cavaleiro", role: "Linha de frente",
     icon: Shield, hp: 1600, actions: 2,
-    description: "Muito HP e defesa. Recebe metade do dano dos contra-ataques do chefe.",
-    stats: "1.600 HP · Metade do dano reativo · 2 ações por dia",
+    description: "Muito HP e defesa. Recebe metade do dano dos contra-ataques e tem 30% de chance de interceptar golpes contra aliados, recebendo metade do dano no lugar deles.",
+    stats: "1.600 HP · 50% menos dano · 30% de chance de proteger aliados · 2 ações por dia",
     actionsText: "Ataque físico, Golpe Poderoso e postura defensiva."
   },
   wizard: {
     name: "Bruxo", role: "Dano elemental",
     icon: WandSparkles, hp: 760, actions: 4,
-    description: "Frágil, mas domina os elementos e prepara magias devastadoras.",
-    stats: "760 HP · Defesa baixa · 4 ações por dia",
+    description: "Frágil, mas domina os elementos e prepara magias devastadoras. Recebe no máximo 2 contra-ataques imediatos do chefe por dia.",
+    stats: "760 HP · Defesa baixa · 4 ações/dia · Máx. 2 contra-ataques recebidos/dia",
     actionsText: "Gelo, Raio, Fogo e Terra. Carga de 1x, 1,5x ou 2x."
   },
   hunter: {
