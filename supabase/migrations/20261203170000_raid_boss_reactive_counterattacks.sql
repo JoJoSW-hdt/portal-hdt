@@ -18,13 +18,6 @@ begin
   end if;
   v_definition := replace(v_definition, v_old, v_new);
 
-  v_old := 'round(v_damage * 0.55)';
-  v_new := 'round(v_damage * 0.50)';
-  if position(v_old in v_definition) = 0 then
-    raise exception 'Could not find Knight daily mitigation formula.';
-  end if;
-  v_definition := replace(v_definition, v_old, v_new);
-
   v_old := $anchor$      jsonb_build_object('damage',v_damage,'boss',v_boss.boss_name,'boss_hp',v_next_hp,
         'weakness_multiplier',v_weakness,'charge_multiplier',v_multiplier));
 
@@ -71,5 +64,15 @@ begin
   v_definition := replace(v_definition, v_old, v_new);
 
   execute v_definition;
+
+  -- Align the daily boss strike with the Knight's 50% damage reduction.
+  select pg_get_functiondef('private.advance_raid_day(date)'::regprocedure)
+    into v_definition;
+  v_old := 'round(v_damage * 0.55)::integer';
+  v_new := 'round(v_damage * 0.50)::integer';
+  if position(v_old in v_definition) = 0 then
+    raise exception 'Could not find Knight daily counterattack formula.';
+  end if;
+  execute replace(v_definition, v_old, v_new);
 end;
 $migration$;
