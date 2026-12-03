@@ -227,6 +227,7 @@ export default function RaidGame({ supabase }) {
                 <div className="raid-target-info">
                   <span className="raid-target-selection">{target === "rathian" ? "ALVO SELECIONADO" : "CLIQUE NA IMAGEM PARA SELECIONAR"}</span>
                   <h3>Rathian</h3>
+                  <p className="raid-target-weakness">Fraqueza elemental: <strong>Fogo</strong></p>
                   <p>Derrotá-la concede 150 EXP a todos que causaram dano, mas fortalece o Rathalos em 1,5x.</p>
                   <div className="raid-target-hp"><strong>HP</strong><span>{Number(game.rathian.hp || 0).toLocaleString("pt-BR")} / {Number(game.rathian.max_hp || 0).toLocaleString("pt-BR")}</span></div>
                   <HPBar value={game.rathian.hp || 0} max={game.rathian.max_hp || 1} tone="boss"/>
