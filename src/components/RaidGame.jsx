@@ -251,6 +251,7 @@ export default function RaidGame({ supabase }) {
             </div>
             {player.defeated && <div className="raid-defeated-notice"><Skull size={17}/> Seu herói foi derrotado. Aguarde a Ressurreição de um Clérigo.</div>}
             {game.group_buff_active && <div className="raid-buff-notice"><Sparkles size={15}/> Bênção ativa: +25% de dano para a expedição.</div>}
+            {game.group_defense_active && <div className="raid-buff-notice is-defense"><ShieldCheck size={15}/> Proteção ativa: -25% de dano recebido pela expedição.</div>}
             {alive && game.status === "active" && (
               <div className="raid-action-area">
                 <div className="raid-game-section-heading"><strong>Suas ações</strong><small>As ações não utilizadas não acumulam para amanhã.</small></div>
@@ -314,8 +315,9 @@ export default function RaidGame({ supabase }) {
                   <div className="raid-action-grid">
                     <button onClick={() => run("attack")} disabled={busy || exhausted}><Swords size={17}/> Ataque básico <small>60 dano</small></button>
                     <button onClick={() => run("light")} disabled={busy || exhausted}><Sparkles size={17}/> Luz Sagrada <small>65 dano · 3,2x na fraqueza</small></button>
-                    <button className="is-support" onClick={() => run("heal")} disabled={busy || exhausted}><HeartPulse size={17}/> Cura em Grupo <small>+65 HP para todos</small></button>
-                    <button className="is-support" onClick={() => run("buff")} disabled={busy || exhausted || game.group_buff_active}><Sparkles size={17}/> Bênção <small>+25% dano do grupo</small></button>
+                    <button className="is-support" onClick={() => run("heal")} disabled={busy || exhausted}><HeartPulse size={17}/> Cura em Grupo <small>Recupera 25% do HP máximo de cada herói</small></button>
+                    <button className="is-support" onClick={() => run("buff")} disabled={busy || remaining < 3 || game.group_buff_active}><Sparkles size={17}/> Bênção <small>+25% dano · consome as 3 ações do dia</small></button>
+                    <button className="is-support" onClick={() => run("defense_buff")} disabled={busy || remaining < 3 || game.group_defense_active}><ShieldCheck size={17}/> Proteção Divina <small>+25% defesa do grupo · consome as 3 ações do dia</small></button>
                     <button className="is-support" onClick={() => run("resurrect")} disabled={busy || exhausted || !bossProgress.some(hero => hero.defeated)}><HeartPulse size={17}/> Ressurreição <small>Revive com 40% HP</small></button>
                   </div>
                 )}
