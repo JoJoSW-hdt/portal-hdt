@@ -44,3 +44,35 @@
 .raid-coming-card.has-raid-panels{width:min(100%,1120px)}
 
 .raid-registration{transition:opacity .2s ease}
+
+
+/* Chat e Registro da Batalha ficam com altura fixa e rolagem independente. */
+.raid-communication-grid>.raid-chat,
+.raid-communication-grid>.raid-battle-log{
+  height:480px;
+  min-height:0;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+}
+.raid-communication-grid>.raid-chat .raid-chat-messages,
+.raid-communication-grid>.raid-battle-log .raid-battle-log-events{
+  height:auto;
+  min-height:0;
+  flex:1 1 0;
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:#8d9c7a #10291f;
+}
+.raid-communication-grid .raid-chat-messages::-webkit-scrollbar,
+.raid-communication-grid .raid-battle-log-events::-webkit-scrollbar{width:8px}
+.raid-communication-grid .raid-chat-messages::-webkit-scrollbar-track,
+.raid-communication-grid .raid-battle-log-events::-webkit-scrollbar-track{background:#10291f;border-radius:8px}
+.raid-communication-grid .raid-chat-messages::-webkit-scrollbar-thumb,
+.raid-communication-grid .raid-battle-log-events::-webkit-scrollbar-thumb{background:#8d9c7a;border:2px solid #10291f;border-radius:8px}
+@media(max-width:760px){
+  .raid-communication-grid>.raid-chat,
+  .raid-communication-grid>.raid-battle-log{height:480px}
+}
