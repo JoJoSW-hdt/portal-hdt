@@ -31,9 +31,9 @@ const CLASSES = {
   cleric: {
     name: "Clérigo", role: "Suporte do grupo",
     icon: HeartPulse, hp: 1150, actions: 3,
-    description: "Mantém a expedição viva. Sua única habilidade de dano é Luz Sagrada.",
+    description: "Mantém a expedição viva. Tem ataque básico e Luz Sagrada como habilidade ofensiva.",
     stats: "1.150 HP · Suporte · 3 ações por dia",
-    actionsText: "Cura em Grupo, Bênção, Ressurreição e Luz Sagrada."
+    actionsText: "Ataque básico, Cura em Grupo, Bênção, Ressurreição e Luz Sagrada."
   }
 };
 
@@ -47,13 +47,6 @@ const ELEMENTS = [
 const WEAKNESS_NAMES = {
   ice: "Gelo", lightning: "Raio", fire: "Fogo", light: "Luz", earth: "Terra"
 };
-
-const BOSSES = [
-  { index: 1, name: "Rathalos", weakness: "Gelo" },
-  { index: 2, name: "Grendel", weakness: "Raio" },
-  { index: 3, name: "Ganon", weakness: "Fogo e Luz" },
-  { index: 4, name: "Guardião Final", weakness: "Terra" }
-];
 
 function percent(value, max) {
   return max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
@@ -223,16 +216,6 @@ export default function RaidGame({ supabase }) {
             </div>
           </div>
 
-          <div className="raid-boss-sequence">
-            {BOSSES.map((item) => {
-              const current = item.index === boss?.index;
-              const defeated = item.index < (boss?.index || 1) || (item.index === 4 && game.status === "victory");
-              return <div key={item.index} className={defeated ? "raid-boss-step is-defeated" : current ? "raid-boss-step is-current" : "raid-boss-step"}>
-                <span>{defeated ? <CheckCircle2 size={14}/> : item.index}</span>
-                <div><strong>{item.name}</strong><small>{defeated ? "DERROTADO" : current ? "EM COMBATE" : "BLOQUEADO"}</small></div>
-              </div>;
-            })}
-          </div>
         </>
       )}
 
@@ -327,6 +310,7 @@ export default function RaidGame({ supabase }) {
                 )}
                 {player.class_key === "cleric" && (
                   <div className="raid-action-grid">
+                    <button onClick={() => run("attack")} disabled={busy || exhausted}><Swords size={17}/> Ataque básico <small>25 dano</small></button>
                     <button onClick={() => run("light")} disabled={busy || exhausted}><Sparkles size={17}/> Luz Sagrada <small>65 dano · 3,2x na fraqueza</small></button>
                     <button className="is-support" onClick={() => run("heal")} disabled={busy || exhausted}><HeartPulse size={17}/> Cura em Grupo <small>+65 HP para todos</small></button>
                     <button className="is-support" onClick={() => run("buff")} disabled={busy || exhausted || game.group_buff_active}><Sparkles size={17}/> Bênção <small>+25% dano do grupo</small></button>
