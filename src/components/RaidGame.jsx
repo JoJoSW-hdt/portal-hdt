@@ -10,8 +10,8 @@ const CLASSES = {
   knight: {
     name: "Cavaleiro", role: "Linha de frente",
     icon: Shield, hp: 1600, actions: 2,
-    description: "Defesa automática: sempre recebe apenas 50% do dano dos contra-ataques imediatos e do golpe especial diário. Além disso, tem 30% de chance de interceptar um golpe destinado a um aliado; quando protege, recebe metade do dano no lugar dele.",
-    stats: "1.600 HP · Sempre reduz 50% do dano recebido · 30% de chance de interceptar aliados · 2 ações/dia",
+    description: "Tem bastante HP e pode proteger os aliados: há 30% de chance de interceptar um golpe destinado a outro herói, recebendo metade do dano no lugar dele. Também pode assumir postura defensiva para amortecer o próximo golpe especial diário.",
+    stats: "1.600 HP · 30% de chance de interceptar aliados · 2 ações/dia",
     actionsText: "Ataque físico (115), Golpe Poderoso (175) e postura Defensiva, que reduz o próximo golpe recebido."
   },
   wizard: {
