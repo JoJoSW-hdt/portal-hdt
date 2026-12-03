@@ -26,7 +26,7 @@ begin
 
   v_old := '  v_physical_multiplier numeric := 1;';
   v_new := '  v_physical_multiplier numeric := 1;
-  v_target_name text;
+  v_selected_target_name text;
   v_rathalos_damage_multiplier numeric := 1;';
   if position(v_old in v_def)=0 then raise exception 'Raid action declarations not found.'; end if;
   v_def := replace(v_def,v_old,v_new);
@@ -44,7 +44,7 @@ begin
       v_state.rathian_hp<=0 or v_state.rathian_defeated_at is not null) then
     raise exception ''A Rathian não está disponível como alvo.'';
   end if;
-  v_target_name := case when p_target=''rathian'' then ''Rathian'' else v_boss.boss_name end;
+  v_selected_target_name := case when p_target=''rathian'' then ''Rathian'' else v_boss.boss_name end;
   v_rathalos_damage_multiplier := case when v_boss.boss_index=1
     then coalesce(v_state.rathalos_damage_multiplier,1) else 1 end;';
   if position(v_old in v_def)=0 then raise exception 'Raid active boss validation block not found.'; end if;
@@ -58,7 +58,7 @@ begin
     if v_base=0 then raise exception ''Ação inválida para sua classe.''; end if;
     v_damage := round(v_base * v_multiplier * v_weakness * v_physical_multiplier)::integer;
   end if;
-  v_description := replace(v_description,v_boss.boss_name,v_target_name);';
+  v_description := replace(v_description,v_boss.boss_name,v_selected_target_name);';
   if position(v_old in v_def)=0 then raise exception 'Raid common damage calculation not found.'; end if;
   v_def := replace(v_def,v_old,v_new);
 
