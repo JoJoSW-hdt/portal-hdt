@@ -5,6 +5,8 @@ import "./raidBattleLog.css";
 const EVENT_ICONS = {
   attack: Swords,
   weakness_found: Crosshair,
+  rathian_spawned: Sparkles,
+  rathian_defeated: Skull,
   boss_attack: Swords,
   defeat: Skull,
   skill: Sparkles,
