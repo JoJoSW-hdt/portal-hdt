@@ -22,3 +22,5 @@
 .raid-battle-log-footer>span:first-child{display:flex;align-items:center;gap:6px}
 .raid-battle-live-dot{width:6px;height:6px;border-radius:50%;background:#8fd3a0;box-shadow:0 0 8px #8fd3a088}
 @media(max-width:560px){.raid-battle-log-header{align-items:flex-start;padding:13px}.raid-battle-log-title h2{font-size:15px}.raid-battle-log-readonly{font-size:7px}.raid-battle-log-events{height:290px;min-height:290px;padding:7px 12px}.raid-battle-event-meta strong{font-size:9px}.raid-battle-event-content p{font-size:10px}.raid-battle-log-footer{font-size:8px}}
+
+.raid-battle-event.is-defeat .raid-battle-event-icon{color:#e99b8d;border-color:#e99b8d66;background:#e99b8d18}.raid-battle-event.is-boss_attack .raid-battle-event-icon{color:#e99b8d;border-color:#e99b8d55;background:#e99b8d12}
