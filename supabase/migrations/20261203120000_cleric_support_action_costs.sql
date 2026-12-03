@@ -30,3 +30,22 @@ begin
   execute v_definition;
 end
 $migration$;
+
+-- Keep Resurrection at 3 actions after reducing the other Cleric support costs.
+do $migration$
+declare
+  v_definition text;
+begin
+  v_definition := pg_get_functiondef('public.raid_perform_action(text,text,integer)'::regprocedure);
+  v_definition := replace(v_definition,
+    'jsonb_build_object(''targets'',v_heal,''revive_percent'',40));' || chr(10) ||
+    '    update public.raid_players set actions_used=actions_used+1,updated_at=now() where user_id=v_uid;',
+    'jsonb_build_object(''targets'',v_heal,''revive_percent'',40));' || chr(10) ||
+    '    update public.raid_players set actions_used=actions_used+3,updated_at=now() where user_id=v_uid;');
+  if position('jsonb_build_object(''targets'',v_heal,''revive_percent'',40));' || chr(10) ||
+     '    update public.raid_players set actions_used=actions_used+3' in v_definition)=0 then
+    raise exception 'Não foi possível restaurar o custo de 3 ações da Ressurreição.';
+  end if;
+  execute v_definition;
+end
+$migration$;
