@@ -310,7 +310,7 @@ export default function RaidGame({ supabase }) {
                 )}
                 {player.class_key === "cleric" && (
                   <div className="raid-action-grid">
-                    <button onClick={() => run("attack")} disabled={busy || exhausted}><Swords size={17}/> Ataque básico <small>25 dano</small></button>
+                    <button onClick={() => run("attack")} disabled={busy || exhausted}><Swords size={17}/> Ataque básico <small>60 dano</small></button>
                     <button onClick={() => run("light")} disabled={busy || exhausted}><Sparkles size={17}/> Luz Sagrada <small>65 dano · 3,2x na fraqueza</small></button>
                     <button className="is-support" onClick={() => run("heal")} disabled={busy || exhausted}><HeartPulse size={17}/> Cura em Grupo <small>+65 HP para todos</small></button>
                     <button className="is-support" onClick={() => run("buff")} disabled={busy || exhausted || game.group_buff_active}><Sparkles size={17}/> Bênção <small>+25% dano do grupo</small></button>
