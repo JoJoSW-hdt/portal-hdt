@@ -21,7 +21,7 @@ begin
     select display_name into v_name from public.profiles where id=new.user_id;
     insert into public.raid_battle_events(actor_id,actor_name,event_type,description,details,created_at)
     values (new.user_id,coalesce(v_name,'Herói'),'defeat',
-      coalesce(v_name,'Herói') || ' foi derrotado e precisa da ajuda de um Clérigo para voltar à batalha.',
+      coalesce(v_name,'Herói') || ' caiu em batalha e precisa da ajuda de um Clérigo para voltar à batalha.',
       jsonb_build_object('hp',0),clock_timestamp());
   end if;
   return new;
