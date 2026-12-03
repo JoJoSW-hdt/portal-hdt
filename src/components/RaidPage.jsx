@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Clock3, Gift, LockKeyhole, Sparkles, Users, CheckCircle2 } from "lucide-react";
+import RaidChat from "./RaidChat";
 import "./raidPage.css";
 
 function SantaSilhouette() {
@@ -78,7 +79,7 @@ export default function RaidPage({ supabase, profile, onJoin }) {
         {error && <small className="raid-registration-error">{error}</small>}
         {!profile && <small className="raid-registration-hint">Entre na sua conta para confirmar sua participação.</small>}
       </section>
-
+      {registered && <RaidChat supabase={supabase} profile={profile}/>}
       <div className="raid-coming-meta">
         <div><Clock3 size={17}/><span><strong>COMBATE BLOQUEADO</strong><small>Começa após 5 inscrições</small></span></div>
         <div><Gift size={18}/><span><strong>UMA MISSÃO COLETIVA</strong><small>O Natal depende de todos nós</small></span></div>
