@@ -10,8 +10,8 @@ const CLASSES = {
   knight: {
     name: "Cavaleiro", role: "Linha de frente",
     icon: Shield, hp: 1600, actions: 2,
-    description: "Muito HP e defesa. Aguenta melhor os contra-ataques.",
-    stats: "1.600 HP · Defesa alta · 2 ações por dia",
+    description: "Muito HP e defesa. Recebe metade do dano dos contra-ataques do chefe.",
+    stats: "1.600 HP · Metade do dano reativo · 2 ações por dia",
     actionsText: "Ataque físico, Golpe Poderoso e postura defensiva."
   },
   wizard: {
@@ -24,8 +24,8 @@ const CLASSES = {
   hunter: {
     name: "Caçador", role: "Ataque e esquiva",
     icon: Crosshair, hp: 1050, actions: 3,
-    description: "Ataca com precisão e tem 30% de chance de esquivar completamente.",
-    stats: "1.050 HP · 30% de esquiva · 3 ações por dia",
+    description: "Ataca com precisão e tem 30% de chance de esquivar completamente dos contra-ataques.",
+    stats: "1.050 HP · 30% de chance de esquiva · 3 ações por dia",
     actionsText: "Ataque físico e Tiro Preciso."
   },
   cleric: {
@@ -212,7 +212,7 @@ export default function RaidGame({ supabase }) {
                 <span>{Number(boss?.hp || 0).toLocaleString("pt-BR")} / {Number(boss?.max_hp || 0).toLocaleString("pt-BR")} HP</span>
               </div>
               <HPBar value={boss?.hp || 0} max={boss?.max_hp || 1} tone="boss"/>
-              <div className="raid-boss-cycle"><Clock3 size={13}/> O chefe contra-ataca no início de cada novo dia (horário de Brasília).</div>
+              <div className="raid-boss-cycle"><Clock3 size={13}/> O chefe reage a cada golpe que recebe. Também ataca todos os heróis no início de cada novo dia (horário de Brasília).</div>
             </div>
           </div>
 
