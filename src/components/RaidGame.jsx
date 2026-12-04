@@ -285,7 +285,7 @@ export default function RaidGame({ supabase }) {
               <div className="raid-boss-cycle"><Clock3 size={13}/> {boss?.index === 2
                 ? "Ataque especial em área: Sephiroth atinge todos os heróis vivos no início de cada turno."
                 : boss?.index === 4
-                  ? "Ataque especial em área, rouba 1 ação de um herói aleatório para o turno seguinte e recebe +500 de escudo a cada 4 turnos. Apenas ataques físicos quebram o escudo."
+                  ? "Ataque especial em área, rouba 1 ação de um herói aleatório para o turno seguinte e recebe +500 de escudo a cada 4 turnos. Apenas ataques básicos quebram o escudo."
                   : "O chefe reage a cada golpe que recebe. No início de cada novo dia, escolhe um herói aleatório para receber um golpe especial."}</div>
             </div>
           </div>
