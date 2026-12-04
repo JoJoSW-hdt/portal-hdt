@@ -5,7 +5,7 @@
 .raid-chat-title h2{margin:0;color:#fff4dc;font-family:Georgia,serif;font-size:17px;line-height:1.2}
 .raid-chat-title p{margin:4px 0 0;color:#c0d0c0;font-size:10px;line-height:1.4}
 .raid-chat-private{display:flex;align-items:center;gap:5px;flex:0 0 auto;color:#e5c77d;font-size:8px;font-weight:900;letter-spacing:1px}
-.raid-chat-messages{display:flex;flex-direction:column;gap:13px;height:310px;overflow-y:auto;padding:17px;background:radial-gradient(ellipse at 50% 0,#1a382b88,transparent 75%)}
+.raid-chat-messages{display:flex;flex-direction:column;gap:13px;height:480px;overflow-y:auto;padding:17px;background:radial-gradient(ellipse at 50% 0,#1a382b88,transparent 75%)}
 .raid-chat-empty{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#aebfae;text-align:center;font-size:11px}
 .raid-chat-empty svg{color:#d9bd79}.raid-chat-empty strong{color:#f0e5ca;font-family:Georgia,serif;font-size:16px}
 .raid-chat-message{display:flex;align-items:flex-start;gap:9px;max-width:88%}
