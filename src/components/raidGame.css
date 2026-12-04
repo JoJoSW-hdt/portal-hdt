@@ -157,3 +157,19 @@
 .raid-rathian-buff-notice svg{flex:0 0 auto;color:#e5a07e}
 @media(max-width:760px){.raid-boss-target-grid{grid-template-columns:1fr}.raid-boss-target{grid-template-columns:minmax(95px,.55fr) minmax(0,1fr)}.raid-target-art{min-height:145px}.raid-target-art img{max-height:145px}}
 @media(max-width:420px){.raid-boss-target{grid-template-columns:1fr}.raid-target-art{min-height:130px}.raid-target-art img{max-height:130px}.raid-target-info p{min-height:0}}
+
+
+/* Wizard charge flow: clear daily budget, persistent progress and explicit confirmation */
+.raid-wizard-rules{display:grid;gap:6px;margin:10px 0;padding:10px;border:1px solid #a58bbd44;border-radius:8px;background:#120e1b55}
+.raid-wizard-rules p{margin:0;color:#c9bbd7;font-size:9px;line-height:1.55}
+.raid-wizard-rules strong{color:#ead8ff}
+.raid-wizard-progress-label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0 6px;color:#e4d4f4;font-size:10px}
+.raid-wizard-progress-label strong{color:#f0d58c;font-size:13px}
+.raid-wizard-progress{height:11px;overflow:hidden;border:1px solid #a58bbd77;border-radius:20px;background:#130f1b}
+.raid-wizard-progress span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#7656a4,#d6a8ff);transition:width .25s ease}
+.raid-wizard-confirm{display:grid;gap:8px;margin-top:9px;padding:10px;border:1px solid #e5c77d88;border-radius:8px;background:#d9bd7912}
+.raid-wizard-confirm p{margin:0;color:#f0e5ca;font-size:9px;line-height:1.55}
+.raid-wizard-confirm>div{display:flex;flex-wrap:wrap;gap:7px}
+.raid-wizard-confirm button{flex:1;min-width:130px;padding:9px 10px;border:1px solid #d9bd79;border-radius:7px;background:linear-gradient(180deg,#6b5730,#443820);color:#fff2d4;font-size:9px;font-weight:900;letter-spacing:.5px;cursor:pointer}
+.raid-wizard-confirm button.is-cancel{border-color:#9c8cae;background:#292332;color:#d9cde6}
+.raid-wizard-confirm button:disabled{opacity:.5;cursor:not-allowed}
