@@ -360,7 +360,7 @@ export default function RaidGame({ supabase }) {
                         </button>
                         {pendingWizardAction === "start" && (
                           <div className="raid-wizard-confirm" role="group" aria-label="Confirmar início da canalização">
-                            <p>Confirmar {chargeCount} carga(s) de {ELEMENTS.find(item => item.key === element)?.label}? A primeira carga será registrada agora; as demais poderão ser acumuladas em outros turnos, até o limite de 8.</p>
+                            <p>Confirmar meta de {chargeCount} cargas de {ELEMENTS.find(item => item.key === element)?.label}? Esta ação registra a 1ª carga. Você poderá adicionar até 3 neste turno e completar as 4 restantes no próximo.</p>
                             <div>
                               <button type="button" onClick={() => { setPendingWizardAction(null); run("cast",{element,chargeCount:Number(chargeCount)}); }} disabled={busy}>CONFIRMAR CARGA</button>
                               <button type="button" className="is-cancel" onClick={() => setPendingWizardAction(null)} disabled={busy}>CANCELAR</button>
