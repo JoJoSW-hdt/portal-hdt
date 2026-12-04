@@ -2,7 +2,7 @@ import React from "react";
 import { AlertTriangle, X } from "lucide-react";
 import { Brand } from "./PortalShared";
 
-export default function AuthModal({ authMode, setAuthMode, onClose, onSubmit, username, setUsername, displayName, setDisplayName, email, setEmail, password, setPassword, busy, message }) {
+export default function AuthModal({ authMode, setAuthMode, onClose, onSubmit, username, setUsername, displayName, setDisplayName, email, setEmail, password, setPassword, busy, message, onResendConfirmation }) {
   const signingUp = authMode === "signup";
   return <div className="modal-backdrop" onClick={onClose}>
     <form className="auth-modal" onSubmit={onSubmit} onClick={e=>e.stopPropagation()}>
@@ -22,6 +22,7 @@ export default function AuthModal({ authMode, setAuthMode, onClose, onSubmit, us
       <label>E-mail<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email"/></label>
       <label>Senha<input type="password" minLength="8" required value={password} onChange={e=>setPassword(e.target.value)} autoComplete={signingUp?"new-password":"current-password"}/></label>
       <button className="primary-btn" disabled={busy}>{busy?"Aguarde...":signingUp?"Enviar cadastro":"Entrar"}</button>
+      {!signingUp&&<button type="button" className="text-btn" onClick={onResendConfirmation} disabled={busy}>Reenviar e-mail de confirmação</button>}
       <button type="button" className="text-btn" onClick={()=>setAuthMode(signingUp?"login":"signup")}>{signingUp?"Já tem conta? Entrar":"Ainda não tem conta? Cadastre-se"}</button>
       {message&&<p className="notice" role="status">{message}</p>}
     </form>
