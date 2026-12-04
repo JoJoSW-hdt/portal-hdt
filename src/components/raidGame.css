@@ -185,3 +185,6 @@
 .raid-charge-options button.is-selected{border-color:#f0d58c;background:linear-gradient(180deg,#6b5730,#443820);color:#fff2d4;box-shadow:0 0 0 1px #f0d58c55}
 .raid-charge-options button.is-selected small{color:#ffe5a5}
 .raid-charge-picker p{margin:0;color:#c9bbd7;font-size:9px;line-height:1.5}
+
+.raid-boss-shield{display:grid;gap:6px;margin-top:11px;padding:9px 10px;border:1px solid #d9bd7944;border-radius:8px;background:#d9bd790a}
+.raid-boss-shield>small{color:#c9b98f;font-size:9px;line-height:1.45}
