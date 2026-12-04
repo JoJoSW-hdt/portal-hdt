@@ -438,7 +438,7 @@ begin
            '    if coalesce((v_boss_hit->>''blocked'')::boolean,false) then' || E'\n' ||
            '      v_description := v_description || '' teve o golpe bloqueado pela '' || case v_boss.boss_index when 3 then ''Defesa de Ganon'' else ''barreira de Abyss'' end;' || E'\n' ||
            '    elsif coalesce((v_boss_hit->>''shield_damage'')::integer,0)>0 then' || E'\n' ||
-           '      v_description := v_description || '' atingiu a '' || case v_boss.boss_index when 3 then ''Defesa de Ganon'' else ''barreira de Abyss'' end || '' (' || (v_boss_hit->>''shield_damage'') || '' de dano)' ;' || E'\n' ||
+           '      v_description := v_description || '' atingiu a '' || case v_boss.boss_index when 3 then ''Defesa de Ganon'' else ''barreira de Abyss'' end;' || E'\n' ||
            '    end if;' || E'\n' ||
            '  end if;';
   if position(v_old in v_def)=0 then raise exception 'Não foi possível localizar a atualização de HP do chefe.'; end if;
