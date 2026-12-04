@@ -173,3 +173,15 @@
 .raid-wizard-confirm button{flex:1;min-width:130px;padding:9px 10px;border:1px solid #d9bd79;border-radius:7px;background:linear-gradient(180deg,#6b5730,#443820);color:#fff2d4;font-size:9px;font-weight:900;letter-spacing:.5px;cursor:pointer}
 .raid-wizard-confirm button.is-cancel{border-color:#9c8cae;background:#292332;color:#d9cde6}
 .raid-wizard-confirm button:disabled{opacity:.5;cursor:not-allowed}
+
+
+/* Explicit Wizard skill charge choices (1 to 8) */
+.raid-charge-picker{display:grid;gap:7px;margin:8px 0}
+.raid-charge-picker>strong{color:#ead8ff;font-size:10px}
+.raid-charge-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.raid-charge-options button{display:grid;gap:2px;place-items:center;min-height:42px;padding:6px 3px;border:1px solid #8f78a8;border-radius:7px;background:#21192d;color:#d8c8e7;cursor:pointer}
+.raid-charge-options button strong{font-size:15px;line-height:1}
+.raid-charge-options button small{font-size:9px;color:#c4a9db}
+.raid-charge-options button.is-selected{border-color:#f0d58c;background:linear-gradient(180deg,#6b5730,#443820);color:#fff2d4;box-shadow:0 0 0 1px #f0d58c55}
+.raid-charge-options button.is-selected small{color:#ffe5a5}
+.raid-charge-picker p{margin:0;color:#c9bbd7;font-size:9px;line-height:1.5}

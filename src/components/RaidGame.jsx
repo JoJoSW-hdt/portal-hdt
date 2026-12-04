@@ -331,19 +331,24 @@ export default function RaidGame({ supabase }) {
                               {ELEMENTS.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}
                             </select>
                           </label>
-                          <label>Meta de cargas
-                            <select value={chargeCount} onChange={event => setChargeCount(event.target.value)}>
-                              <option value="" disabled>Selecione até 8 cargas</option>
-                              <option value="1">1 carga · 1,2x</option>
-                              <option value="2">2 cargas · 1,4x</option>
-                              <option value="3">3 cargas · 1,6x</option>
-                              <option value="4">4 cargas · 1,8x</option>
-                              <option value="5">5 cargas · 2,0x</option>
-                              <option value="6">6 cargas · 2,2x</option>
-                              <option value="7">7 cargas · 2,4x</option>
-                              <option value="8">8 cargas · 2,6x (dano máximo)</option>
-                            </select>
-                          </label>
+                          <div className="raid-charge-picker">
+                            <strong>Escolha quantas cargas sua habilidade vai acumular</strong>
+                            <div className="raid-charge-options" role="group" aria-label="Quantidade de cargas da habilidade">
+                              {Array.from({length:8},(_,index)=>index+1).map(count=>(
+                                <button
+                                  key={count}
+                                  type="button"
+                                  className={String(count)===chargeCount ? "is-selected" : ""}
+                                  aria-pressed={String(count)===chargeCount}
+                                  onClick={()=>setChargeCount(String(count))}
+                                >
+                                  <strong>{count}</strong>
+                                  <small>{(1+count*0.2).toFixed(1).replace(".",",")}x</small>
+                                </button>
+                              ))}
+                            </div>
+                            <p>8 cargas = dano máximo. Você acumula até 4 ações por turno e continua no próximo, sem perder o progresso.</p>
+                          </div>
                         </div>
                         <div className="raid-wizard-rules">
                           <p><strong>4 ações por turno:</strong> cada carga consome 1 ação. Você pode carregar até 4 vezes por turno e guardar o progresso para os próximos dias.</p>
@@ -351,11 +356,11 @@ export default function RaidGame({ supabase }) {
                           <p>Carregar magia não consome sua movimentação. A liberação da magia é gratuita.</p>
                         </div>
                         <button className="raid-special-action" onClick={() => setPendingWizardAction("start")} disabled={busy || exhausted || !chargeCount}>
-                          <WandSparkles size={17}/> Preparar canalização <small>Primeira carga · 1 ação</small>
+                          <WandSparkles size={17}/> Preparar canalização <small>1ª carga agora · até 4 ações por turno</small>
                         </button>
                         {pendingWizardAction === "start" && (
                           <div className="raid-wizard-confirm" role="group" aria-label="Confirmar início da canalização">
-                            <p>Confirmar {chargeCount} carga(s) de {ELEMENTS.find(item => item.key === element)?.label}? A primeira carga será registrada agora; as demais poderão ser acumuladas em outros turnos, até o limite de 8.</p>
+                            <p>Confirmar meta de {chargeCount} cargas de {ELEMENTS.find(item => item.key === element)?.label}? Esta ação registra a 1ª carga. Você poderá adicionar até 3 neste turno e completar as 4 restantes no próximo.</p>
                             <div>
                               <button type="button" onClick={() => { setPendingWizardAction(null); run("cast",{element,chargeCount:Number(chargeCount)}); }} disabled={busy}>CONFIRMAR CARGA</button>
                               <button type="button" className="is-cancel" onClick={() => setPendingWizardAction(null)} disabled={busy}>CANCELAR</button>
