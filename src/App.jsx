@@ -38,6 +38,18 @@ export default function App(){
   setProfile, setLoading, setMessage,
  });
  const { isAdmin, isFounder, isModerator, canManageEvents, canApprove, canGrant, canPublish, canGrantExp, canEnterAdmin } = usePortalPermissions(profile);
+ const resendConfirmation = async () => {
+  const targetEmail = email.trim();
+  if (!targetEmail) { setMessage("Informe seu e-mail para reenviar a confirmação."); return; }
+  setBusy(true); setMessage("");
+  try {
+   const { error } = await supabase.auth.resend({ type: "signup", email: targetEmail, options: { emailRedirectTo: window.location.origin } });
+   if (error) throw error;
+   setMessage("Se este cadastro ainda estiver aguardando confirmação, um novo e-mail foi solicitado. Confira também o spam.");
+  } catch (error) {
+   setMessage(error.message || "Não foi possível solicitar um novo e-mail agora. Tente novamente mais tarde.");
+  } finally { setBusy(false); }
+ };
  const {
   submitAuth, updateProfile, memberAction, saveBadge, deleteBadge,
   grant, revoke, manageMember, revokeMemberAccess,
@@ -57,7 +69,7 @@ export default function App(){
   view={view} setView={setView} setAdminMode={setAdminMode} setDiscord={setDiscord}
   setTagline={setTagline} supabase={supabase} setShowAuth={setShowAuth} setAuthMode={setAuthMode}
   showAuth={showAuth} message={message} setMessage={setMessage}
-  authModalProps={{authMode,setAuthMode,onClose:()=>setShowAuth(false),onSubmit:submitAuth,username,setUsername,displayName,setDisplayName,email,setEmail,password,setPassword,busy,message}}
+  authModalProps={{authMode,setAuthMode,onClose:()=>setShowAuth(false),onSubmit:submitAuth,onResendConfirmation:resendConfirmation,username,setUsername,displayName,setDisplayName,email,setEmail,password,setPassword,busy,message}}
   selectedBadge={selectedBadge} setSelectedBadge={setSelectedBadge} selectedMember={selectedMember}
   awards={awards} ranks={ranks} manageMember={manageMember} revokeMemberAccess={revokeMemberAccess}
 >
