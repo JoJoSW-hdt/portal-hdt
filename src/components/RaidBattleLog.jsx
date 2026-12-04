@@ -45,8 +45,7 @@ export default function RaidBattleLog({ supabase }) {
     const { data, error: queryError } = await supabase
       .from("raid_battle_events")
       .select("id, actor_id, actor_name, event_type, description, details, created_at")
-      .order("created_at", { ascending: false })
-      .limit(150);
+      .order("created_at", { ascending: false });
 
     if (queryError) {
       setError("Não foi possível carregar o registro da batalha.");
