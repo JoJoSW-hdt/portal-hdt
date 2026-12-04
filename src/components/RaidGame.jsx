@@ -17,9 +17,9 @@ const CLASSES = {
   wizard: {
     name: "Bruxo", role: "Dano elemental",
     icon: WandSparkles, hp: 760, actions: 4,
-    description: "Especialista em dano elemental. Pode canalizar magias de 1, 2 ou 3 cargas. A liberação da magia não gasta ação extra. O chefe pode contra-atacar imediatamente no máximo 2 vezes por dia contra o Bruxo.",
+    description: "Especialista em dano elemental. Pode canalizar magias de 1 a 6 cargas, inclusive mantendo o progresso entre dias. Liberar a magia não gasta ação extra. O chefe pode contra-atacar imediatamente no máximo 2 vezes por dia contra o Bruxo.",
     stats: "760 HP · 4 ações/dia · Liberação grátis · Máx. 2 contra-ataques imediatos recebidos/dia",
-    actionsText: "Gelo, Raio, Fogo e Terra: 1 carga = 1x; 2 = 1,5x; 3 = 2x. Cada carga consome 1 ação."
+    actionsText: "Gelo, Raio, Fogo e Terra: cada carga acrescenta 1x ao multiplicador (até 6x). Cada carga consome 1 ação; liberar a magia é grátis."
   },
   hunter: {
     name: "Caçador", role: "Ataque e esquiva",
@@ -86,7 +86,7 @@ export default function RaidGame({ supabase }) {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [element, setElement] = useState("ice");
-  const [chargeCount, setChargeCount] = useState("1");
+  const [chargeCount, setChargeCount] = useState("");
   const [target, setTarget] = useState("rathalos");
 
   const refresh = useCallback(async () => {
@@ -128,6 +128,7 @@ export default function RaidGame({ supabase }) {
       setError(rpcError.message || "Não foi possível realizar essa ação.");
     } else {
       setNotice(data?.message || "Ação registrada na expedição.");
+      if (action === "cast") setChargeCount("");
       await refresh();
     }
     setBusy(false);
@@ -331,13 +332,18 @@ export default function RaidGame({ supabase }) {
                           </label>
                           <label>Cargas
                             <select value={chargeCount} onChange={event => setChargeCount(event.target.value)}>
+                              <option value="" disabled>Selecione a quantidade</option>
                               <option value="1">1 carga · 1x</option>
-                              <option value="2">2 cargas · 1,5x</option>
-                              <option value="3">3 cargas · 2x</option>
+                              <option value="2">2 cargas · 2x</option>
+                              <option value="3">3 cargas · 3x</option>
+                              <option value="4">4 cargas · 4x</option>
+                              <option value="5">5 cargas · 5x</option>
+                              <option value="6">6 cargas · 6x</option>
                             </select>
                           </label>
                         </div>
-                        <button className="raid-special-action" onClick={() => run("cast",{element,chargeCount:Number(chargeCount)})} disabled={busy || exhausted}>
+                        <p>Escolha quantas cargas deseja acumular. Cada carga consome 1 ação. Depois de completar, você precisa liberar a magia para realmente atacar.</p>
+                        <button className="raid-special-action" onClick={() => run("cast",{element,chargeCount:Number(chargeCount)})} disabled={busy || exhausted || !chargeCount}>
                           <WandSparkles size={17}/> Iniciar canalização <small>Consome 1 ação</small>
                         </button>
                       </div>
@@ -345,13 +351,14 @@ export default function RaidGame({ supabase }) {
                       <div className="raid-wizard-cast is-charging">
                         <strong>Magia em canalização: {WEAKNESS_NAMES[player.wizard_charge_element]}</strong>
                         <p>{player.wizard_charge_progress}/{player.wizard_charge_target} cargas acumuladas. O progresso fica salvo entre os dias.</p>
+                        <p><strong>Lembrete:</strong> canalizar e carregar não causam dano. Quando completar as cargas, clique em “Liberar magia” para atacar o chefe.</p>
                         {!wizardReady ? (
                           <button className="raid-special-action" onClick={() => run("charge")} disabled={busy || exhausted}>
                             <Zap size={17}/> Carregar magia <small>+1 carga · 1 ação</small>
                           </button>
                         ) : (
-                          <button className="raid-special-action" onClick={() => run("release")} disabled={busy || exhausted}>
-                            <Sparkles size={17}/> Liberar magia <small>Sem custo adicional de ação · Multiplicador {player.wizard_charge_target === 1 ? "1x" : player.wizard_charge_target === 2 ? "1,5x" : "2x"}</small>
+                          <button className="raid-special-action" onClick={() => run("release")} disabled={busy}>
+                            <Sparkles size={17}/> Liberar magia <small>Ataca o chefe · Sem custo adicional de ação · Multiplicador {player.wizard_charge_target}x</small>
                           </button>
                         )}
                       </div>
