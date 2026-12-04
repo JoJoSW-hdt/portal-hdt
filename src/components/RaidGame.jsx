@@ -87,6 +87,7 @@ export default function RaidGame({ supabase }) {
   const [notice, setNotice] = useState("");
   const [element, setElement] = useState("ice");
   const [chargeCount, setChargeCount] = useState("");
+  const [pendingWizardAction, setPendingWizardAction] = useState(null);
   const [target, setTarget] = useState("rathalos");
 
   const refresh = useCallback(async () => {
@@ -330,9 +331,9 @@ export default function RaidGame({ supabase }) {
                               {ELEMENTS.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}
                             </select>
                           </label>
-                          <label>Cargas
+                          <label>Meta de cargas
                             <select value={chargeCount} onChange={event => setChargeCount(event.target.value)}>
-                              <option value="" disabled>Selecione a quantidade</option>
+                              <option value="" disabled>Selecione até 8 cargas</option>
                               <option value="1">1 carga · 1,2x</option>
                               <option value="2">2 cargas · 1,4x</option>
                               <option value="3">3 cargas · 1,6x</option>
@@ -340,27 +341,61 @@ export default function RaidGame({ supabase }) {
                               <option value="5">5 cargas · 2,0x</option>
                               <option value="6">6 cargas · 2,2x</option>
                               <option value="7">7 cargas · 2,4x</option>
-                              <option value="8">8 cargas · 2,6x</option>
+                              <option value="8">8 cargas · 2,6x (dano máximo)</option>
                             </select>
                           </label>
                         </div>
-                        <p>Escolha quantas cargas deseja acumular. Cada carga consome 1 ação. Depois de completar, você precisa liberar a magia para realmente atacar.</p>
-                        <button className="raid-special-action" onClick={() => run("cast",{element,chargeCount:Number(chargeCount)})} disabled={busy || exhausted || !chargeCount}>
-                          <WandSparkles size={17}/> Iniciar canalização <small>Consome 1 ação</small>
+                        <div className="raid-wizard-rules">
+                          <p><strong>4 ações por turno:</strong> cada carga consome 1 ação. Você pode carregar até 4 vezes por turno e guardar o progresso para os próximos dias.</p>
+                          <p><strong>Limite absoluto:</strong> 8 cargas acumuladas · multiplicador máximo de dano: 2,6x.</p>
+                          <p>Carregar magia não consome sua movimentação. A liberação da magia é gratuita.</p>
+                        </div>
+                        <button className="raid-special-action" onClick={() => setPendingWizardAction("start")} disabled={busy || exhausted || !chargeCount}>
+                          <WandSparkles size={17}/> Preparar canalização <small>Primeira carga · 1 ação</small>
                         </button>
+                        {pendingWizardAction === "start" && (
+                          <div className="raid-wizard-confirm" role="group" aria-label="Confirmar início da canalização">
+                            <p>Confirmar {chargeCount} carga(s) de {ELEMENTS.find(item => item.key === element)?.label}? A primeira carga será registrada agora; as demais poderão ser acumuladas em outros turnos, até o limite de 8.</p>
+                            <div>
+                              <button type="button" onClick={() => { setPendingWizardAction(null); run("cast",{element,chargeCount:Number(chargeCount)}); }} disabled={busy}>CONFIRMAR CARGA</button>
+                              <button type="button" className="is-cancel" onClick={() => setPendingWizardAction(null)} disabled={busy}>CANCELAR</button>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     ) : (
                       <div className="raid-wizard-cast is-charging">
-                        <strong>Magia em canalização: {WEAKNESS_NAMES[player.wizard_charge_element]}</strong>
-                        <p>{player.wizard_charge_progress}/{player.wizard_charge_target} cargas acumuladas. O progresso fica salvo entre os dias.</p>
-                        <p><strong>Lembrete:</strong> canalizar e carregar não causam dano. Quando completar as cargas, clique em “Liberar magia” para atacar o chefe.</p>
+                        <strong>Canalização em andamento: {WEAKNESS_NAMES[player.wizard_charge_element]}</strong>
+                        <div className="raid-wizard-progress-label">
+                          <span>{player.wizard_charge_progress}/{player.wizard_charge_target} cargas acumuladas</span>
+                          <strong>{(1 + player.wizard_charge_progress * 0.2).toFixed(1).replace(".", ",")}x</strong>
+                        </div>
+                        <div className="raid-wizard-progress" role="progressbar" aria-valuenow={player.wizard_charge_progress} aria-valuemin={0} aria-valuemax={player.wizard_charge_target}>
+                          <span style={{width: (Math.min(100,(player.wizard_charge_progress / player.wizard_charge_target) * 100) + "%")}}/>
+                        </div>
+                        <div className="raid-wizard-rules">
+                          <p><strong>Ações restantes neste turno:</strong> {remaining} de 4. Você pode adicionar até {Math.min(remaining, Math.max(0, player.wizard_charge_target - player.wizard_charge_progress))} carga(s) hoje.</p>
+                          <p><strong>Limite:</strong> no máximo 8 cargas acumuladas e 2,6x de dano. O progresso permanece salvo entre os dias.</p>
+                          <p>Carregar magia não consome sua movimentação. Liberar a magia não gasta ação adicional.</p>
+                        </div>
                         {!wizardReady ? (
-                          <button className="raid-special-action" onClick={() => run("charge")} disabled={busy || exhausted}>
-                            <Zap size={17}/> Carregar magia <small>+1 carga · 1 ação</small>
-                          </button>
+                          <>
+                            <button className="raid-special-action" onClick={() => setPendingWizardAction("charge")} disabled={busy || exhausted || player.wizard_charge_progress >= 8}>
+                              <Zap size={17}/> Preparar próxima carga <small>+1 carga · 1 ação</small>
+                            </button>
+                            {pendingWizardAction === "charge" && (
+                              <div className="raid-wizard-confirm" role="group" aria-label="Confirmar próxima carga">
+                                <p>Adicionar 1 carga à magia de {WEAKNESS_NAMES[player.wizard_charge_element]}? O progresso será salvo mesmo quando o turno terminar.</p>
+                                <div>
+                                  <button type="button" onClick={() => { setPendingWizardAction(null); run("charge"); }} disabled={busy}>CONFIRMAR CARGA</button>
+                                  <button type="button" className="is-cancel" onClick={() => setPendingWizardAction(null)} disabled={busy}>CANCELAR</button>
+                                </div>
+                              </div>
+                            )}
+                          </>
                         ) : (
                           <button className="raid-special-action" onClick={() => run("release")} disabled={busy}>
-                            <Sparkles size={17}/> Liberar magia <small>Ataca o chefe · Sem custo adicional de ação · Multiplicador {(1 + player.wizard_charge_target * 0.2).toFixed(1).replace(".", ",")}x</small>
+                            <Sparkles size={17}/> Liberar magia <small>Ataca o chefe · Sem custo de ação · Multiplicador {(1 + player.wizard_charge_target * 0.2).toFixed(1).replace(".", ",")}x</small>
                           </button>
                         )}
                       </div>
