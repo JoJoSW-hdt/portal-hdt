@@ -254,14 +254,39 @@ export default function RaidGame({ supabase }) {
                   <strong key={weakness}>{WEAKNESS_NAMES[weakness] || weakness}</strong>
                 ))}
                 {boss?.weaknesses?.includes("light") && <small>Luz causa 3,2x de dano</small>}
-                {boss?.weaknesses?.some(value => value !== "light") && <small>Elemento correto causa 2x de dano</small>}
+                {boss?.weaknesses?.some(value => value !== "light") && boss?.index !== 4 && <small>Elemento correto causa 2x de dano</small>}
+                {boss?.index === 3 && <small>Apenas Luz Sagrada do Clérigo quebra a Defesa de Ganon.</small>}
+                {boss?.index === 4 && <small>Terra recebe bônus variável de {Number(boss.weakness_multiplier || 1).toFixed(1).replace(".", ",")}x neste turno · Turno {boss.turn_count || 0}</small>}
               </div>
               <div className="raid-boss-hp-label">
                 <strong>VIDA DO GUARDIÃO</strong>
                 <span>{Number(boss?.hp || 0).toLocaleString("pt-BR")} / {Number(boss?.max_hp || 0).toLocaleString("pt-BR")} HP</span>
               </div>
               <HPBar value={boss?.hp || 0} max={boss?.max_hp || 1} tone="boss"/>
-              <div className="raid-boss-cycle"><Clock3 size={13}/> O chefe reage a cada golpe que recebe. No início de cada novo dia, escolhe um herói aleatório para receber um golpe especial.</div>
+              {boss?.index === 3 && (
+                <div className="raid-boss-shield">
+                  <div className="raid-boss-hp-label"><strong>DEFESA DE GANON</strong><span>{Number(boss.shield_hp || 0).toLocaleString("pt-BR")} / {Number(boss.shield_max_hp || 1500).toLocaleString("pt-BR")} HP</span></div>
+                  <HPBar value={boss.shield_hp || 0} max={boss.shield_max_hp || 1500} tone="boss"/>
+                  <small>{boss.shield_hp > 0 ? "Enquanto a Defesa existir, nenhum outro ataque reduz o HP de Ganon." : "Defesa destruída! Todos podem atacar Ganon normalmente."}</small>
+                </div>
+              )}
+              {boss?.index === 4 && (
+                <div className="raid-boss-shield">
+                  {Number(boss.shield_hp || 0) > 0 ? (
+                    <>
+                      <div className="raid-boss-hp-label"><strong>ESCUDO DE ABYSS</strong><span>{Number(boss.shield_hp || 0).toLocaleString("pt-BR")} / {Number(boss.shield_max_hp || 0).toLocaleString("pt-BR")} HP</span></div>
+                      <HPBar value={boss.shield_hp || 0} max={boss.shield_max_hp || 1} tone="boss"/>
+                    </>
+                  ) : (
+                    <div className="raid-boss-cycle"><ShieldCheck size={13}/> Sem escudo ativo. Abyss recebe um novo escudo de 500 HP a cada 4 turnos.</div>
+                  )}
+                </div>
+              )}
+              <div className="raid-boss-cycle"><Clock3 size={13}/> {boss?.index === 2
+                ? "Ataque especial em área: Sephiroth atinge todos os heróis vivos no início de cada turno."
+                : boss?.index === 4
+                  ? "Ataque especial em área, rouba 1 ação de um herói aleatório para o turno seguinte e recebe +500 de escudo a cada 4 turnos. Apenas ataques físicos quebram o escudo."
+                  : "O chefe reage a cada golpe que recebe. No início de cada novo dia, escolhe um herói aleatório para receber um golpe especial."}</div>
             </div>
           </div>
           ) : null}
