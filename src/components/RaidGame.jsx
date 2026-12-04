@@ -17,9 +17,9 @@ const CLASSES = {
   wizard: {
     name: "Bruxo", role: "Dano elemental",
     icon: WandSparkles, hp: 760, actions: 4,
-    description: "Especialista em dano elemental. Pode canalizar magias de 1 a 6 cargas, inclusive mantendo o progresso entre dias. Liberar a magia não gasta ação extra. O chefe pode contra-atacar imediatamente no máximo 2 vezes por dia contra o Bruxo.",
+    description: "Especialista em dano elemental. Pode canalizar magias de 1 a 8 cargas, inclusive mantendo o progresso entre dias. Liberar a magia não gasta ação extra. O chefe pode contra-atacar imediatamente no máximo 2 vezes por dia contra o Bruxo.",
     stats: "760 HP · 4 ações/dia · Liberação grátis · Máx. 2 contra-ataques imediatos recebidos/dia",
-    actionsText: "Gelo, Raio, Fogo e Terra: cada carga acrescenta 1x ao multiplicador (até 6x). Cada carga consome 1 ação; liberar a magia é grátis."
+    actionsText: "Gelo, Raio, Fogo e Terra: 1 carga = 1,2x; 2 = 1,4x; 3 = 1,6x; 4 = 1,8x; 5 = 2x; 6 = 2,2x; 7 = 2,4x; 8 = 2,6x. Cada carga consome 1 ação; liberar a magia é grátis."
   },
   hunter: {
     name: "Caçador", role: "Ataque e esquiva",
@@ -333,12 +333,14 @@ export default function RaidGame({ supabase }) {
                           <label>Cargas
                             <select value={chargeCount} onChange={event => setChargeCount(event.target.value)}>
                               <option value="" disabled>Selecione a quantidade</option>
-                              <option value="1">1 carga · 1x</option>
-                              <option value="2">2 cargas · 2x</option>
-                              <option value="3">3 cargas · 3x</option>
-                              <option value="4">4 cargas · 4x</option>
-                              <option value="5">5 cargas · 5x</option>
-                              <option value="6">6 cargas · 6x</option>
+                              <option value="1">1 carga · 1,2x</option>
+                              <option value="2">2 cargas · 1,4x</option>
+                              <option value="3">3 cargas · 1,6x</option>
+                              <option value="4">4 cargas · 1,8x</option>
+                              <option value="5">5 cargas · 2,0x</option>
+                              <option value="6">6 cargas · 2,2x</option>
+                              <option value="7">7 cargas · 2,4x</option>
+                              <option value="8">8 cargas · 2,6x</option>
                             </select>
                           </label>
                         </div>
@@ -358,7 +360,7 @@ export default function RaidGame({ supabase }) {
                           </button>
                         ) : (
                           <button className="raid-special-action" onClick={() => run("release")} disabled={busy}>
-                            <Sparkles size={17}/> Liberar magia <small>Ataca o chefe · Sem custo adicional de ação · Multiplicador {player.wizard_charge_target}x</small>
+                            <Sparkles size={17}/> Liberar magia <small>Ataca o chefe · Sem custo adicional de ação · Multiplicador {(1 + player.wizard_charge_target * 0.2).toFixed(1).replace(".", ",")}x</small>
                           </button>
                         )}
                       </div>
