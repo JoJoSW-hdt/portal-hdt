@@ -21,7 +21,7 @@ export default function PublicPortalContent({
       {view === "home" && <>
         <PublicHomeHero onJoin={!session ? () => { setShowAuth(true); setAuthMode("signup"); } : null}/>
         <DailyBattlePass supabase={supabase} profile={session ? profile : null} setShowAuth={setShowAuth} setAuthMode={setAuthMode} onMessage={setMessage}/>
-        <CommunityPosts supabase={supabase} profile={session ? profile : null} canModerate={canPublish} onMessage={setMessage}/>
+        <CommunityPosts supabase={supabase} profile={session ? profile : null} canModerate={canPublish} onMessage={setMessage} previewLimit={3}/>
         <PublicHomeSections newsPosts={newsPosts} events={events} members={members} awards={awards} badges={badges} onNews={() => setView("news")} onEvents={() => setView("events")} onMembers={() => setView("members")} onBadge={setSelectedBadge} onProfile={setSelectedMember}/>
       </>}
       {view === "community" && <CommunityPosts supabase={supabase} profile={session ? profile : null} canModerate={canPublish} onMessage={setMessage}/>}
