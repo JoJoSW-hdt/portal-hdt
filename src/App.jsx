@@ -55,7 +55,7 @@ export default function App(){
   grant, revoke, manageMember, revokeMemberAccess,
  } = usePortalActions({
   supabase, profile, authMode, setAuthMode, setShowAuth,
-  email, password, username, displayName, avatarFile, discord, tagline,
+  email, password, username, displayName, avatarFile, discord, tagline, socialLinks,
   editingBadge, badgeFile, badgeName, badgeDesc, badgeRarity, badgeExp,
   grantMember, grantBadge, setBusy, setMessage, setAvatarFile,
   setEditingBadge, setBadgeName, setBadgeDesc, setBadgeRarity, setBadgeExp, setBadgeFile,
