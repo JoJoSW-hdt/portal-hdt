@@ -67,7 +67,7 @@ export default function App(){
  if(!adminMode)return <PublicPortalLayout
   themeClass={themeClass} profile={profile} session={session} roleNames={roleNames} canEnterAdmin={canEnterAdmin}
   view={view} setView={setView} setAdminMode={setAdminMode} setDiscord={setDiscord}
-  setTagline={setTagline} setSocialLinks={setSocialLinks} setSocialLinks={setSocialLinks} supabase={supabase} setShowAuth={setShowAuth} setAuthMode={setAuthMode}
+  setTagline={setTagline} setSocialLinks={setSocialLinks} supabase={supabase} setShowAuth={setShowAuth} setAuthMode={setAuthMode}
   showAuth={showAuth} message={message} setMessage={setMessage}
   authModalProps={{authMode,setAuthMode,onClose:()=>setShowAuth(false),onSubmit:submitAuth,onResendConfirmation:resendConfirmation,username,setUsername,displayName,setDisplayName,email,setEmail,password,setPassword,busy,message}}
   selectedBadge={selectedBadge} setSelectedBadge={setSelectedBadge} selectedMember={selectedMember}
