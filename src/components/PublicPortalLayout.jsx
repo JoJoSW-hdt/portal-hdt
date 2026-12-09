@@ -6,7 +6,7 @@ import MemberModal from "./MemberModal";
 
 export default function PublicPortalLayout({
   profile, session, roleNames, canEnterAdmin, view, setView, setAdminMode, themeClass="",
-  setDiscord, setTagline, supabase, setShowAuth, setAuthMode, showAuth,
+  setDiscord, setTagline, setSocialLinks, supabase, setShowAuth, setAuthMode, showAuth,
   authModalProps, selectedBadge, setSelectedBadge, selectedMember, awards,
   message, setMessage,
   ranks, manageMember, revokeMemberAccess, children
@@ -27,7 +27,7 @@ export default function PublicPortalLayout({
           <span className="account-chevron">▾</span>
         </summary>
         <div className="account-dropdown">
-          <button onClick={e=>{e.currentTarget.closest("details")?.removeAttribute("open");setDiscord(profile.discord_handle||"");setTagline(profile.tagline||"");setView("myprofile")}}><UserRound size={16}/>Meu perfil</button>
+          <button onClick={e=>{e.currentTarget.closest("details")?.removeAttribute("open");setDiscord(profile.discord_handle||"");setTagline(profile.tagline||"");setSocialLinks(profile.social_links||{});setView("myprofile")}}><UserRound size={16}/>Meu perfil</button>
           {canEnterAdmin&&<button onClick={e=>{e.currentTarget.closest("details")?.removeAttribute("open");setView("dashboard");setAdminMode(true)}}><ShieldCheck size={16}/>Administração</button>}
           <button className="account-logout" onClick={()=>supabase.auth.signOut()}><LogOut size={16}/>Sair</button>
         </div>
