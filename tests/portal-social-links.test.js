@@ -26,3 +26,14 @@ test("social links are editable, saved, and rendered only as safe clickable icon
   assert.match(migration, /grant select \([\s\S]*social_links[\s\S]*\) on table public\.profiles to anon/i);
   assert.match(migration, /left\(lower\(v_social_url\), 8\) <> 'https:\/\/'/i);
 });
+
+
+test("EXP stays private and social icons appear on public member profiles", () => {
+  const shared = read("../src/components/PortalShared.jsx");
+  const publicContent = read("../src/components/PublicPortalContent.jsx");
+
+  assert.doesNotMatch(shared, /member\.exp_total/);
+  assert.match(shared, /member\.social_links/);
+  assert.match(publicContent, /profile\.exp_total/);
+  assert.match(publicContent, /view === "myprofile"/);
+});
