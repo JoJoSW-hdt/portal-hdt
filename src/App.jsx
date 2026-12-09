@@ -24,7 +24,7 @@ export default function App(){
  const [profile,setProfile]=useState(null),[members,setMembers]=useState([]),[badges,setBadges]=useState([]),[awards,setAwards]=useState([]),[ranks,setRanks]=useState([]),[newsPosts,setNewsPosts]=useState([]),[events,setEvents]=useState([]),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[showAuth,setShowAuth]=useState(false);
  const {
   authMode,setAuthMode,email,setEmail,password,setPassword,username,setUsername,
-  displayName,setDisplayName,discord,setDiscord,tagline,setTagline,avatarFile,setAvatarFile,
+  displayName,setDisplayName,discord,setDiscord,tagline,setTagline,socialLinks,setSocialLinks,avatarFile,setAvatarFile,
   editingBadge,setEditingBadge,badgeName,setBadgeName,badgeDesc,setBadgeDesc,
   badgeRarity,setBadgeRarity,badgeExp,setBadgeExp,badgeFile,setBadgeFile,
   grantMember,setGrantMember,grantBadge,setGrantBadge,
@@ -55,7 +55,7 @@ export default function App(){
   grant, revoke, manageMember, revokeMemberAccess,
  } = usePortalActions({
   supabase, profile, authMode, setAuthMode, setShowAuth,
-  email, password, username, displayName, avatarFile, discord, tagline,
+  email, password, username, displayName, avatarFile, discord, tagline, socialLinks,
   editingBadge, badgeFile, badgeName, badgeDesc, badgeRarity, badgeExp,
   grantMember, grantBadge, setBusy, setMessage, setAvatarFile,
   setEditingBadge, setBadgeName, setBadgeDesc, setBadgeRarity, setBadgeExp, setBadgeFile,
@@ -67,7 +67,7 @@ export default function App(){
  if(!adminMode)return <PublicPortalLayout
   themeClass={themeClass} profile={profile} session={session} roleNames={roleNames} canEnterAdmin={canEnterAdmin}
   view={view} setView={setView} setAdminMode={setAdminMode} setDiscord={setDiscord}
-  setTagline={setTagline} supabase={supabase} setShowAuth={setShowAuth} setAuthMode={setAuthMode}
+  setTagline={setTagline} setSocialLinks={setSocialLinks} supabase={supabase} setShowAuth={setShowAuth} setAuthMode={setAuthMode}
   showAuth={showAuth} message={message} setMessage={setMessage}
   authModalProps={{authMode,setAuthMode,onClose:()=>setShowAuth(false),onSubmit:submitAuth,onResendConfirmation:resendConfirmation,username,setUsername,displayName,setDisplayName,email,setEmail,password,setPassword,busy,message}}
   selectedBadge={selectedBadge} setSelectedBadge={setSelectedBadge} selectedMember={selectedMember}
@@ -81,6 +81,7 @@ export default function App(){
     setSelectedBadge={setSelectedBadge} setSelectedMember={setSelectedMember}
     filtered={filtered} search={search} setSearch={setSearch}
     discord={discord} setDiscord={setDiscord} tagline={tagline} setTagline={setTagline}
+    socialLinks={socialLinks} onSocialLinksChange={(key,value)=>setSocialLinks(current=>({...current,[key]:value}))}
     avatarFile={avatarFile} setAvatarFile={setAvatarFile} busy={busy}
     updateProfile={updateProfile} onFeaturedBadgesSaved={ids=>setProfile(current=>({...current,featured_badge_ids:ids}))}
   />
@@ -88,7 +89,7 @@ export default function App(){
  const myAwards=awards.filter(a=>a.member_id===profile.id);
  return <AdminPortalLayout
   themeClass={themeClass} profile={profile} roleNames={roleNames} view={view} setView={setView} setAdminMode={setAdminMode}
-  setDiscord={setDiscord} setTagline={setTagline} supabase={supabase}
+  setDiscord={setDiscord} setTagline={setTagline} setSocialLinks={setSocialLinks} supabase={supabase}
   canApprove={canApprove} canGrant={canGrant} canGrantExp={canGrantExp} canPublish={canPublish}
   canManageEvents={canManageEvents} isAdmin={isAdmin} isFounder={isFounder} isModerator={isModerator}
   message={message} setMessage={setMessage} selectedBadge={selectedBadge} setSelectedBadge={setSelectedBadge}
@@ -102,6 +103,7 @@ export default function App(){
    selectedBadge={selectedBadge} setSelectedBadge={setSelectedBadge}
    selectedMember={selectedMember} setSelectedMember={setSelectedMember}
    discord={discord} setDiscord={setDiscord} tagline={tagline} setTagline={setTagline}
+   socialLinks={socialLinks} onSocialLinksChange={(key,value)=>setSocialLinks(current=>({...current,[key]:value}))}
    avatarFile={avatarFile} setAvatarFile={setAvatarFile} busy={busy}
    updateProfile={updateProfile} myAwards={myAwards} pending={pending}
    canApprove={canApprove} memberAction={memberAction} isAdmin={isAdmin}

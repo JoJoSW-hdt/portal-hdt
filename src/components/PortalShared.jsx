@@ -1,5 +1,5 @@
 import React from "react";
-import { CalendarDays, Leaf, Swords, UserRound, X } from "lucide-react";
+import { CalendarDays, Leaf, Swords, UserRound, X, Youtube, Instagram, Twitch, Facebook, Globe, AtSign } from "lucide-react";
 import { cleanHtml } from "../RichTextEditor";
 
 export const roleNames={founder:"Fundador",moderator:"Moderador",member:"Membro"};
@@ -27,7 +27,12 @@ export function featuredAwards(member, awards, limit=5){
 
 export function ProfilePreview({member,awards,onBadge}){
  const highlighted=featuredAwards(member,awards,5);
- return <div className="profile-preview"><div className="profile-identity">{member.avatar_url?<img className="profile-avatar" src={member.avatar_url}/>:<div className="profile-avatar placeholder"><UserRound/></div>}<div><h3>{member.display_name}</h3><div className="member-title-tags">{["founder","moderator"].includes(member.role)&&<span className="member-role-tag">{roleNames[member.role]}</span>}{member.community_ranks?.name&&<span className="member-rank-tag" style={{color:member.community_ranks.color,borderColor:member.community_ranks.color}}>{member.community_ranks.name}</span>}</div><span>{member.discord_handle?`Discord: ${member.discord_handle}`:"Discord não informado"}</span><p>{member.tagline||"Uma nova jornada começa a cada encontro."}</p><strong className="exp-total">{Number(member.exp_total||0).toLocaleString("pt-BR")} EXP</strong></div></div><h4>Badges em destaque</h4><div className="badge-grid">{highlighted.map(a=><BadgeTile key={a.id} award={a} onClick={onBadge}/>)}</div>{!highlighted.length&&<p className="empty-copy">Nenhuma badge destacada.</p>}</div>;
+ return <div className="profile-preview"><div className="profile-identity">{member.avatar_url?<img className="profile-avatar" src={member.avatar_url}/>:<div className="profile-avatar placeholder"><UserRound/></div>}<div><h3>{member.display_name}</h3><div className="member-title-tags">{["founder","moderator"].includes(member.role)&&<span className="member-role-tag">{roleNames[member.role]}</span>}{member.community_ranks?.name&&<span className="member-rank-tag" style={{color:member.community_ranks.color,borderColor:member.community_ranks.color}}>{member.community_ranks.name}</span>}</div><span>{member.discord_handle?`Discord: ${member.discord_handle}`:"Discord não informado"}</span><p>{member.tagline||"Uma nova jornada começa a cada encontro."}</p><strong className="exp-total">{Number(member.exp_total||0).toLocaleString("pt-BR")} EXP</strong>
+    {Object.values(member.social_links||{}).some(value=>typeof value==="string"&&value.trim().startsWith("https://"))&&<div className="profile-social-icons">{[
+      ["youtube","YouTube",Youtube],["instagram","Instagram",Instagram],["twitch","Twitch",Twitch],
+      ["facebook","Facebook",Facebook],["x","X",AtSign],["website","Site pessoal",Globe]
+    ].filter(([key])=>typeof member.social_links?.[key]==="string"&&member.social_links[key].trim().startsWith("https://")).map(([key,label,Icon])=><a key={key} href={member.social_links[key].trim()} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}><Icon size={19}/></a>)}</div>}
+    </div></div><h4>Badges em destaque</h4><div className="badge-grid">{highlighted.map(a=><BadgeTile key={a.id} award={a} onClick={onBadge}/>)}</div>{!highlighted.length&&<p className="empty-copy">Nenhuma badge destacada.</p>}</div>;
 }
 
 export function PublicMember({member,awards,onBadge,onProfile,showProfileAction=false}){

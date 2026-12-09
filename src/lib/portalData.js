@@ -3,7 +3,7 @@ export async function fetchPublicPortalData(supabase) {
     await Promise.all([
       supabase
         .from("profiles")
-        .select("id,username,display_name,discord_handle,tagline,avatar_url,role,status,created_at,community_rank_id,featured_badge_ids,community_ranks(name,color,sort_order)")
+        .select("id,username,display_name,discord_handle,tagline,social_links,avatar_url,role,status,created_at,community_rank_id,featured_badge_ids,community_ranks(name,color,sort_order)")
         .order("created_at", { ascending: false }),
       supabase.from("badges").select("*").order("created_at"),
       supabase.from("member_badges").select("*,badges(*)").order("granted_at", { ascending: false }),

@@ -22,7 +22,7 @@ export default function DailyBattlePass({ supabase, profile, setShowAuth, setAut
         ]);
         if(badgeError)throw badgeError;if(claimError)throw claimError;
         setBadge(badgeData);setClaims(claimData||[]);
-        setPopup(Boolean(profile&&!(claimData||[]).some(item=>item.claim_date===todayInBrazil())));
+        setPopup(Boolean(profile&&(claimData||[]).length<7&&!(claimData||[]).some(item=>item.claim_date===todayInBrazil())));
       }else{setBadge(null);setClaims([]);setPopup(false);}
     }catch(error){onMessage?.(error.message||"Não foi possível carregar o Passe de Presença.");}
     finally{setLoading(false);setLoaded(true);}

@@ -8,6 +8,7 @@ export function usePortalFormState() {
   const [displayName, setDisplayName] = useState("");
   const [discord, setDiscord] = useState("");
   const [tagline, setTagline] = useState("");
+  const [socialLinks, setSocialLinks] = useState({ youtube: "", instagram: "", twitch: "", facebook: "", x: "", website: "" });
   const [avatarFile, setAvatarFile] = useState(null);
   const [editingBadge, setEditingBadge] = useState(null);
   const [badgeName, setBadgeName] = useState("");
@@ -26,6 +27,7 @@ export function usePortalFormState() {
     displayName, setDisplayName,
     discord, setDiscord,
     tagline, setTagline,
+    socialLinks, setSocialLinks,
     avatarFile, setAvatarFile,
     editingBadge, setEditingBadge,
     badgeName, setBadgeName,

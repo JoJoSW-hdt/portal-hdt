@@ -1,4 +1,4 @@
-export async function updateAuthenticatedProfile(supabase, { profile, avatarFile, discord, tagline }) {
+export async function updateAuthenticatedProfile(supabase, { profile, avatarFile, discord, tagline, socialLinks }) {
   let url = profile.avatar_url;
 
   if (avatarFile) {
@@ -16,6 +16,7 @@ export async function updateAuthenticatedProfile(supabase, { profile, avatarFile
     p_discord_handle: discord,
     p_tagline: tagline,
     p_avatar_url: url,
+    p_social_links: socialLinks || {},
   });
   if (error) throw error;
 }
