@@ -8,6 +8,7 @@ import PublicHomeSections from "./PublicHomeSections";
 import DailyBattlePass from "./DailyBattlePass";
 import ProfileEditForm from "./ProfileEditForm";
 import MyBadges from "./MyBadges";
+import GamesPage from "./GamesPage";
 
 export default function PublicPortalContent({
   view, session, profile, setShowAuth, setAuthMode, supabase, setMessage,
@@ -24,6 +25,7 @@ export default function PublicPortalContent({
         <CommunityPosts supabase={supabase} profile={session ? profile : null} canModerate={canPublish} onMessage={setMessage}/>
         <PublicHomeSections newsPosts={newsPosts} events={events} members={members} awards={awards} badges={badges} onNews={() => setView("news")} onEvents={() => setView("events")} onMembers={() => setView("members")} onBadge={setSelectedBadge} onProfile={setSelectedMember}/>
       </>}
+      {view === "games" && session && profile?.status === "approved" && <GamesPage/>}
       {view === "community" && <CommunityPosts supabase={supabase} profile={session ? profile : null} canModerate={canPublish} onMessage={setMessage}/>}
       {view === "news" && <PublicNewsPage newsPosts={newsPosts}/>}
       {view === "events" && <PublicEventsPage events={events}/>}
