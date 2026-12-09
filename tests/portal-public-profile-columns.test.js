@@ -22,7 +22,7 @@ test("anonymous profile reads are limited to fields used by public member views"
 });
 
 test("public data queries only request anonymous-readable profile columns", () => {
-  assert.match(publicData, /select\("id,username,display_name,discord_handle,tagline,avatar_url,role,status,created_at,community_rank_id/);
+  assert.match(publicData, /select\("id,username,display_name,discord_handle,tagline,social_links,avatar_url,role,status,created_at,community_rank_id/);
   assert.match(communityData, /from\("profiles"\)\.select\("id,display_name,username,avatar_url,role"\)/);
   assert.doesNotMatch(publicData, /profiles"\)\.select\("\*"/);
   assert.doesNotMatch(communityData, /profiles"\)\.select\("\*"/);
