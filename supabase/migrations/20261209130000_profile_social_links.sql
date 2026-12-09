@@ -5,7 +5,7 @@ alter table public.profiles
 revoke select on table public.profiles from anon;
 grant select (
   id, username, display_name, avatar_url, role, status, created_at,
-  discord_handle, tagline, community_rank_id, social_links
+  discord_handle, tagline, community_rank_id, featured_badge_ids, social_links
 ) on table public.profiles to anon;
 
 create or replace function public.update_my_public_profile(
