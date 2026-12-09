@@ -245,3 +245,7 @@
 .profile-social-icons a{width:34px;height:34px;display:grid;place-items:center;border:1px solid #dce5d6;border-radius:9px;background:#f4f7f0;color:#557c49;text-decoration:none;transition:background .15s,color .15s}
 .profile-social-icons a:hover{background:#557c49;color:#fff}
 @media(max-width:520px){.profile-social-fields{grid-template-columns:1fr}.profile-social-fields>p{grid-column:auto}}
+
+
+/* EXP privada: visível somente na área Meu perfil do próprio usuário */
+.profile-private-exp{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:12px 14px;border:1px solid #dce6d6;border-radius:9px;background:#f4f7f0;color:#66785f;font-size:11px}.profile-private-exp strong{color:#456640;font:700 13px 'DM Mono',monospace}
