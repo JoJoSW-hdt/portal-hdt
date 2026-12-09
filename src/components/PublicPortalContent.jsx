@@ -8,7 +8,6 @@ import PublicHomeSections from "./PublicHomeSections";
 import DailyBattlePass from "./DailyBattlePass";
 import ProfileEditForm from "./ProfileEditForm";
 import MyBadges from "./MyBadges";
-import RaidPage from "./RaidPage";
 
 export default function PublicPortalContent({
   view, session, profile, setShowAuth, setAuthMode, supabase, setMessage,
