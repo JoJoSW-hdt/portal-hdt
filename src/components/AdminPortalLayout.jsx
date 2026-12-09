@@ -4,7 +4,7 @@ import { Brand, BadgeModal } from "./PortalShared";
 import MemberModal from "./MemberModal";
 
 export default function AdminPortalLayout({
-  profile, roleNames, view, setView, setAdminMode, setDiscord, setTagline, themeClass="",
+  profile, roleNames, view, setView, setAdminMode, setDiscord, setTagline, setSocialLinks, themeClass="",
   supabase, canApprove, canGrant, canGrantExp, canPublish, canManageEvents,
   isAdmin, isFounder, isModerator, message, setMessage, selectedBadge, setSelectedBadge,
   selectedMember, setSelectedMember, awards, ranks, manageMember, revokeMemberAccess,
@@ -24,7 +24,7 @@ export default function AdminPortalLayout({
       <div className="side-label">PORTAL</div>
       <button className={`nav-item ${view==="dashboard"?"active":""}`} onClick={()=>setView("dashboard")}><ShieldCheck/>Visão geral</button>
       <button className={`nav-item ${view==="members"?"active":""}`} onClick={()=>setView("members")}><Users/>Membros</button>
-      <button className={`nav-item ${view==="myprofile"?"active":""}`} onClick={()=>{setDiscord(profile.discord_handle||"");setTagline(profile.tagline||"");setView("myprofile")}}><UserRound/>Meu perfil</button>
+      <button className={`nav-item ${view==="myprofile"?"active":""}`} onClick={()=>{setDiscord(profile.discord_handle||"");setTagline(profile.tagline||"");setSocialLinks(profile.social_links||{});setView("myprofile")}}><UserRound/>Meu perfil</button>
       <button className={`nav-item ${view==="badges"?"active":""}`} onClick={()=>setView("badges")}><Award/>Badges</button>
       {(canApprove||canGrant||canGrantExp||canPublish||canManageEvents||isFounder)&&<>
         <div className="side-label">ADMINISTRAÇÃO</div>
