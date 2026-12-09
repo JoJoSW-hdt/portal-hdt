@@ -19,6 +19,7 @@ export default function PublicPortalLayout({
         <button onClick={()=>setView("news")}>Notícias</button>
         <button onClick={()=>setView("events")}>Eventos</button>
         <button onClick={()=>setView("community")}>Comunidade</button>
+        {session && profile?.status === "approved" && <button onClick={()=>setView("games")}>Jogos</button>}
       </nav>
       {session&&profile ? <details className="account-menu">
         <summary>
