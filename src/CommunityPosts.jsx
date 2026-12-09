@@ -5,7 +5,7 @@ import { Heart, MessageCircle, Image as ImageIcon, Send, Pencil, Trash2, X, News
 
 const PAGE_SIZE = 10;
 
-export default function CommunityPosts({supabase,profile,canModerate=false,onMessage=()=>{}}) {
+export default function CommunityPosts({supabase,profile,canModerate=false,onMessage=()=>{},previewLimit=null}) {
   const [posts,setPosts]=useState([]);
   const [loading,setLoading]=useState(true);
   const [loadingMore,setLoadingMore]=useState(false);
@@ -25,7 +25,7 @@ export default function CommunityPosts({supabase,profile,canModerate=false,onMes
     setLoadingMore(false);
     setLoading(true);
     try {
-      const visibleCount=Math.max(posts.length,PAGE_SIZE);
+      const visibleCount=previewLimit ?? Math.max(posts.length,PAGE_SIZE);
       const feed = await fetchCommunityFeed(supabase,{offset:0,limit:visibleCount});
       if(requestId!==requestVersion.current)return;
       setPosts(feed.posts);
@@ -107,7 +107,7 @@ export default function CommunityPosts({supabase,profile,canModerate=false,onMes
         {editing===post.id?<RichTextEditor initialHtml={post.body_html} profile={profile} supabase={supabase} onSave={html=>savePost(html,post.id)} onCancel={()=>setEditing(null)} busy={busy} submitLabel="Salvar edição"/>:<><div className="post-open-area" role="button" tabIndex={0} onClick={()=>setSelected(post.id)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" ")setSelected(post.id);}}><div className="post-rich-content" dangerouslySetInnerHTML={{__html:cleanHtml(post.body_html)}}/><span className="post-read-more">Abrir publicação e comentários</span></div>{postActions(post)}</>}
         {canManage(post)&&<div className="post-management">{post.author_id===profile.id&&<button onClick={()=>setEditing(post.id)}><Pencil size={14}/>Editar</button>}<button onClick={()=>removePost(post.id)}><Trash2 size={14}/>Excluir</button></div>}
       </article>)}
-      {hasMore&&<div className="community-load-more"><button className="outline-btn" disabled={loadingMore} onClick={loadMore}>{loadingMore?"Carregando...":"Carregar mais publicações"}</button></div>}
+      {previewLimit===null&&hasMore&&<div className="community-load-more"><button className="outline-btn" disabled={loadingMore} onClick={loadMore}>{loadingMore?"Carregando...":"Carregar mais publicações"}</button></div>}
     </>:<div className="empty-public"><div className="empty-public-icon"><Newspaper/></div><strong>O mural ainda está vazio</strong><span>Seja o primeiro a compartilhar uma história com os aventureiros!</span></div>}
     {selectedPost&&<div className="modal-backdrop post-modal-backdrop" onClick={()=>setSelected(null)}><section className="post-detail-modal" onClick={e=>e.stopPropagation()}>
       <button className="modal-close" onClick={()=>setSelected(null)} aria-label="Fechar publicação"><X/></button>
