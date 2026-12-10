@@ -4,19 +4,31 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const release = "v1.2.0";
-const url = `https://github.com/OpenLF2/OpenLF2/releases/download/${release}/OpenLF2-Web.zip`;
-const expectedSha256 = "4336977c64a6c2674ae33a3a0a32807ce2ecaa68c9cec5f1a06ae52e6481af38";
+const releaseBase = "https://github.com/JoJoSW-hdt/OpenLF2hdt/releases/download/web-latest";
+const bundleUrl = `${releaseBase}/OpenLF2-Web.zip`;
+const checksumUrl = `${releaseBase}/OpenLF2-Web.zip.sha256`;
 const outputDir = resolve("public/openlf2");
 const tempDir = mkdtempSync(join(tmpdir(), "hdt-openlf2-"));
 
 try {
-  console.log(`Downloading the official OpenLF2 ${release} browser build…`);
-  const response = await fetch(url, { redirect: "follow" });
-  if (!response.ok) throw new Error(`OpenLF2 download failed: HTTP ${response.status}`);
-  const archive = Buffer.from(await response.arrayBuffer());
+  console.log("Downloading the verified WebAssembly build from JoJoSW-hdt/OpenLF2hdt…");
+  const [bundleResponse, checksumResponse] = await Promise.all([
+    fetch(bundleUrl, { redirect: "follow" }),
+    fetch(checksumUrl, { redirect: "follow" })
+  ]);
+  if (!bundleResponse.ok) {
+    throw new Error(`OpenLF2 HDT build is not published yet: HTTP ${bundleResponse.status}. Check the OpenLF2hdt WebAssembly workflow.`);
+  }
+  if (!checksumResponse.ok) throw new Error(`OpenLF2 checksum download failed: HTTP ${checksumResponse.status}`);
+
+  const archive = Buffer.from(await bundleResponse.arrayBuffer());
+  const checksumText = await checksumResponse.text();
+  const expectedSha256 = checksumText.trim().split(/\\s+/)[0];
+  if (!/^[a-f0-9]{64}$/i.test(expectedSha256)) {
+    throw new Error("The OpenLF2 release checksum file is invalid.");
+  }
   const digest = createHash("sha256").update(archive).digest("hex");
-  if (digest !== expectedSha256) {
+  if (digest !== expectedSha256.toLowerCase()) {
     throw new Error(`OpenLF2 checksum mismatch: expected ${expectedSha256}, received ${digest}`);
   }
 
@@ -26,11 +38,19 @@ try {
   mkdirSync(outputDir, { recursive: true });
   execFileSync("unzip", ["-q", archivePath, "-d", outputDir]);
 
-  for (const file of ["index.html", "installer-store.js", "openlf2.js", "openlf2.wasm", "openlf2.data", "licenses/THIRD-PARTY-NOTICES.md"]) {
+  for (const file of [
+    "index.html",
+    "installer-store.js",
+    "openlf2.js",
+    "openlf2.wasm",
+    "openlf2.data",
+    "licenses/LICENSE-OpenLF2.txt",
+    "licenses/THIRD-PARTY-NOTICES.md"
+  ]) {
     try { readFileSync(join(outputDir, file)); }
-    catch { throw new Error(`OpenLF2 release bundle is incomplete: missing ${file}`); }
+    catch { throw new Error(`OpenLF2 HDT bundle is incomplete: missing ${file}`); }
   }
-  console.log(`OpenLF2 ${release} verified and staged in public/openlf2 (${archive.length} bytes).`);
+  console.log(`OpenLF2 HDT build verified and staged in public/openlf2 (${archive.length} bytes).`);
 } finally {
   rmSync(tempDir, { recursive: true, force: true });
 }
