@@ -1,5 +1,5 @@
 import React from "react";
-import { Gamepad2, ExternalLink, Maximize2 } from "lucide-react";
+import { Gamepad2, ExternalLink } from "lucide-react";
 
 const openLf2Url = "/openlf2/index.html";
 
@@ -14,35 +14,19 @@ export default function GamesPage() {
         </div>
       </div>
 
-      <article className="panel" style={{maxWidth: 1180, margin: "0 auto 24px", padding: 18}}>
-        <div style={{display:"flex", alignItems:"center", gap:14, flexWrap:"wrap", marginBottom:16}}>
+      <article className="panel" style={{maxWidth:1180,margin:"0 auto 24px",padding:20}}>
+        <div style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
           <div style={{width:58,height:58,borderRadius:14,display:"grid",placeItems:"center",background:"var(--surface-soft, rgba(128,128,128,.12))"}}>
             <Gamepad2 size={32}/>
           </div>
           <div style={{flex:1,minWidth:180}}>
-            <span className="eyebrow">JOGO EM DESTAQUE</span>
+            <span className="eyebrow">JOGO</span>
             <h3 style={{margin:"5px 0"}}>Little Fighter 2 · OpenLF2</h3>
-            <p style={{margin:0}}>Jogue o OpenLF2 hospedado junto ao Heróis do Tempo, sem depender do site externo.</p>
+            <p style={{margin:0}}>Abra o jogo em uma tela própria para aproveitar melhor os controles e a área de jogo.</p>
           </div>
           <a href={openLf2Url} target="_blank" rel="noopener noreferrer" className="primary-btn" style={{display:"inline-flex",alignItems:"center",gap:8,textDecoration:"none"}}>
-            Abrir em outra aba <ExternalLink size={15}/>
+            Abrir Little Fighter 2 <ExternalLink size={15}/>
           </a>
-        </div>
-
-        <div style={{position:"relative",width:"100%",height:"min(78vh, 860px)",minHeight:620,overflow:"hidden",borderRadius:12,background:"#111",border:"1px solid rgba(128,128,128,.25)"}}>
-          <iframe
-            title="Little Fighter 2 - OpenLF2"
-            src={openLf2Url}
-            loading="eager"
-            allow="autoplay; fullscreen; gamepad"
-            allowFullScreen
-            style={{display:"block",width:"100%",height:"100%",border:0,background:"#111"}}
-          />
-        </div>
-
-        <div style={{display:"flex",alignItems:"flex-start",gap:8,marginTop:13,fontSize:12,opacity:.78}}>
-          <Maximize2 size={15} style={{flexShrink:0,marginTop:1}}/>
-          <p style={{margin:0}}>Na primeira execução, o OpenLF2 solicita os dados originais do Little Fighter 2 v2.0a (aprox. 30 MB). O arquivo é baixado diretamente da fonte indicada pelo projeto e processado no navegador; não é enviado ao Heróis do Tempo. Use a opção de tela cheia para jogar com mais espaço.</p>
         </div>
       </article>
 
