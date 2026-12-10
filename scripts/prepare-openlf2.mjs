@@ -23,7 +23,7 @@ try {
 
   const archive = Buffer.from(await bundleResponse.arrayBuffer());
   const checksumText = await checksumResponse.text();
-  const expectedSha256 = checksumText.trim().split(/\\s+/)[0];
+  const expectedSha256 = checksumText.trim().split(/\s+/)[0];
   if (!/^[a-f0-9]{64}$/i.test(expectedSha256)) {
     throw new Error("The OpenLF2 release checksum file is invalid.");
   }
