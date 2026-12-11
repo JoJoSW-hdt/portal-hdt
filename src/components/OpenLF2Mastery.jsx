@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Award, Clock3, Gamepad2, Swords, Trophy } from "lucide-react";
+import { Award, Clock3, Flag, Gamepad2, Scale, ShieldX, Swords, Trophy } from "lucide-react";
 
 const TIERS = [
   { name: "Recruta", min: 0, next: 100, color: "#9CA3AF" },
@@ -100,15 +100,15 @@ export default function OpenLF2Mastery({ memberId, supabase, refreshKey = 0, com
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(115px,1fr))", gap: 15, marginTop: 18 }}>
         <Stat icon={Gamepad2} label="Partidas" value={matches.toLocaleString("pt-BR")} />
         <Stat icon={Trophy} label="Vitórias" value={Number(mastery?.wins || 0).toLocaleString("pt-BR")} />
-        <Stat icon={Swords} label="Fases concluídas" value={Number(mastery?.stage_clears || 0).toLocaleString("pt-BR")} />
+        <Stat icon={ShieldX} label="Derrotas" value={Number(mastery?.losses || 0).toLocaleString("pt-BR")} />
+        <Stat icon={Scale} label="Empates" value={Number(mastery?.draws || 0).toLocaleString("pt-BR")} />
+        <Stat icon={Flag} label="Fases concluídas" value={Number(mastery?.stage_clears || 0).toLocaleString("pt-BR")} />
         <Stat icon={Clock3} label="Tempo de jogo" value={hours ? `${hours}h ${minutes}m` : `${minutes} min`} />
       </div>
-      {!compact && (
-        <div style={{ marginTop: 16, paddingTop: 13, borderTop: "1px solid var(--border, rgba(128,128,128,.2))", display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
+      <div style={{ marginTop: 16, paddingTop: 13, borderTop: "1px solid var(--border, rgba(128,128,128,.2))", display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
           <span style={{ opacity: .75 }}>Personagem mais utilizado</span>
           <strong>{favorite}</strong>
         </div>
-      )}
       {!matches && <p style={{ margin: "13px 0 0", opacity: .7, fontSize: 13 }}>Jogue partidas no portal para começar a construir sua Maestria.</p>}
     </section>
   );
