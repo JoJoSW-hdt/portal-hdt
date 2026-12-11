@@ -14,7 +14,7 @@ function validMatch(payload) {
     && Number.isInteger(payload.duration_seconds) && payload.duration_seconds >= 0 && payload.duration_seconds <= 21600
     && Number.isInteger(payload.stage_level) && payload.stage_level >= 0 && payload.stage_level <= 50
     && Array.isArray(payload.characters) && payload.characters.length >= 1 && payload.characters.length <= 8
-    && payload.characters.every(id => typeof id === "string" && /^\\d{1,3}$/.test(id));
+    && payload.characters.every(id => typeof id === "string" && /^\d{1,3}$/.test(id));
 }
 
 export default function GamesPage({ profile, supabase }) {
