@@ -359,9 +359,11 @@ begin
     end if;
   end loop;
 
+  -- A partida concede 10 PM; derrota desconta 5 PM, resultando em +5 PM líquidos.
   v_points := 10;
   if p_result = 'victory' then v_points := v_points + 15;
   elsif p_result = 'draw' then v_points := v_points + 5;
+  elsif p_result = 'defeat' then v_points := v_points - 5;
   end if;
   if p_mode = 'stage' and p_result = 'victory' then v_points := v_points + 15; end if;
 
@@ -399,7 +401,7 @@ begin
   limit 1;
 
   update public.openlf2_mastery
-  set total_points = total_points + v_points,
+  set total_points = greatest(0, total_points + v_points),
       matches_played = matches_played + 1,
       wins = wins + case when p_result = 'victory' then 1 else 0 end,
       losses = losses + case when p_result = 'defeat' then 1 else 0 end,
