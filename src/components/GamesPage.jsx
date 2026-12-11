@@ -95,21 +95,6 @@ export default function GamesPage({ profile, supabase }) {
         </p>
       </article>
 
-      <article className="panel" style={{ maxWidth: 1180, margin: "0 auto", padding: 20 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-          <div style={{ width: 52, height: 52, borderRadius: 12, display: "grid", placeItems: "center", background: "var(--surface-soft, rgba(128,128,128,.12))" }}>
-            <Gamepad2 size={28}/>
-          </div>
-          <div style={{ flex: 1, minWidth: 180 }}>
-            <span className="eyebrow">OUTRO JOGO</span>
-            <h3 style={{ margin: "5px 0" }}>Ragnarok Battle Offline (RBO)</h3>
-            <p style={{ margin: 0 }}>Acesse a versão de navegador disponibilizada pelo projeto DORI DORI.</p>
-          </div>
-          <a className="primary-btn" href="https://play.kembara.io/" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 8, textDecoration: "none" }}>
-            Jogar RBO
-          </a>
-        </div>
-      </article>
     </section>
   );
 }
