@@ -19,18 +19,18 @@ function validMatch(payload) {
 
 export default function GamesPage({ profile, supabase }) {
   const frameRef = useRef(null);
+  const savingRef = useRef(false);
   const [status, setStatus] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
-  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     function receiveMatch(event) {
       if (event.origin !== window.location.origin || event.source !== frameRef.current?.contentWindow) return;
       if (event.data?.type !== "hdt:openlf2:match-finished" || !validMatch(event.data.payload)) return;
-      if (!profile?.id || profile.status !== "approved" || !supabase || saving) return;
+      if (!profile?.id || profile.status !== "approved" || !supabase || savingRef.current) return;
 
       const match = event.data.payload;
-      setSaving(true);
+      savingRef.current = true;
       setStatus("Registrando sua partida na Maestria...");
       supabase.rpc("record_openlf2_match", {
         p_event_id: crypto.randomUUID(),
@@ -46,12 +46,12 @@ export default function GamesPage({ profile, supabase }) {
         setRefreshKey(value => value + 1);
       }).catch(error => {
         setStatus(error?.message || "Não foi possível registrar esta partida. Seu jogo não foi afetado.");
-      }).finally(() => setSaving(false));
+      }).finally(() => { savingRef.current = false; });
     }
 
     window.addEventListener("message", receiveMatch);
     return () => window.removeEventListener("message", receiveMatch);
-  }, [profile?.id, profile?.status, supabase, saving]);
+  }, [profile?.id, profile?.status, supabase]);
 
   return (
     <section className="public-profile-view">
