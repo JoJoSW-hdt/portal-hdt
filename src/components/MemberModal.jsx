@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Crown, ShieldCheck, X, Sparkles } from "lucide-react";
 import { ProfilePreview } from "./PortalShared";
+import OpenLF2Mastery from "./OpenLF2Mastery";
 
 function MemberModal({
   member,
@@ -147,6 +148,7 @@ function MemberModal({
           onClick={(event) => event.stopPropagation()}
         >
         <ProfilePreview member={member} awards={awards} onBadge={onBadge} />
+        <OpenLF2Mastery memberId={member.id} supabase={supabase} compact/>
 
         {canGrantExp && member.status === "approved" && (
           <section className="member-admin-tools">
