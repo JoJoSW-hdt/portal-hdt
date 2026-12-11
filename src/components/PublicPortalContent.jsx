@@ -9,6 +9,7 @@ import DailyBattlePass from "./DailyBattlePass";
 import ProfileEditForm from "./ProfileEditForm";
 import MyBadges from "./MyBadges";
 import GamesPage from "./GamesPage";
+import OpenLF2Mastery from "./OpenLF2Mastery";
 
 export default function PublicPortalContent({
   view, session, profile, setShowAuth, setAuthMode, supabase, setMessage,
@@ -25,7 +26,7 @@ export default function PublicPortalContent({
         <CommunityPosts supabase={supabase} profile={session ? profile : null} canModerate={canPublish} onMessage={setMessage} previewLimit={3}/>
         <PublicHomeSections newsPosts={newsPosts} events={events} members={members} awards={awards} badges={badges} onNews={() => setView("news")} onEvents={() => setView("events")} onMembers={() => setView("members")} onBadge={setSelectedBadge} onProfile={setSelectedMember}/>
       </>}
-      {view === "games" && session && profile?.status === "approved" && <GamesPage/>}
+      {view === "games" && session && profile?.status === "approved" && <GamesPage profile={profile} supabase={supabase}/>}
       {view === "community" && <CommunityPosts supabase={supabase} profile={session ? profile : null} canModerate={canPublish} onMessage={setMessage}/>}
       {view === "news" && <PublicNewsPage newsPosts={newsPosts}/>}
       {view === "events" && <PublicEventsPage events={events}/>}
@@ -33,7 +34,7 @@ export default function PublicPortalContent({
       {view === "myprofile" && session && profile && <section className="public-profile-view">
         <div className="public-section-head"><div><span className="eyebrow">SUA JORNADA</span><h2>Meu perfil</h2><p>Suas informações, patente e conquistas no portal.</p></div></div>
         <div className="panel profile-panel"><div className="profile-private-exp"><span>Sua experiência</span><strong>{Number(profile.exp_total||0).toLocaleString("pt-BR")} EXP</strong></div><div className="panel-heading"><div><h3>Personalizar meu perfil</h3><p>Somente você pode alterar estas informações.</p></div></div><ProfileEditForm profile={profile} discord={discord} tagline={tagline} socialLinks={socialLinks} onSocialLinksChange={onSocialLinksChange} avatarFile={avatarFile} busy={busy} onDiscordChange={setDiscord} onTaglineChange={setTagline} onAvatarChange={setAvatarFile} onSubmit={updateProfile}/></div>
-        <MyBadges awards={awards.filter(award => award.member_id === profile.id)} profile={profile} supabase={supabase} onSaved={onFeaturedBadgesSaved} onBadge={setSelectedBadge}/>
+        <OpenLF2Mastery memberId={profile.id} supabase={supabase}/><MyBadges awards={awards.filter(award => award.member_id === profile.id)} profile={profile} supabase={supabase} onSaved={onFeaturedBadgesSaved} onBadge={setSelectedBadge}/>
       </section>}
     </>
   );
