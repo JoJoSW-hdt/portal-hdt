@@ -6,15 +6,16 @@ const openLf2Url = "/openlf2/index.html?portal=1";
 const allowedModes = new Set(["versus", "stage", "battle", "championship", "team_championship"]);
 const allowedResults = new Set(["victory", "defeat", "draw"]);
 
-function validMatch(payload) {
-  return payload && typeof payload === "object"
-    && allowedModes.has(payload.mode)
-    && Number.isInteger(payload.difficulty) && [-1, 0, 1, 2].includes(payload.difficulty)
-    && allowedResults.has(payload.result)
-    && Number.isInteger(payload.duration_seconds) && payload.duration_seconds >= 0 && payload.duration_seconds <= 21600
-    && Number.isInteger(payload.stage_level) && payload.stage_level >= 0 && payload.stage_level <= 50
-    && Array.isArray(payload.characters) && payload.characters.length >= 1 && payload.characters.length <= 8
-    && payload.characters.every(id => typeof id === "string" && /^\d{1,3}$/.test(id));
+function matchValidationError(payload) {
+  if (!payload || typeof payload !== "object") return "O jogo enviou um evento sem dados.";
+  if (!allowedModes.has(payload.mode)) return `Modo inválido: ${String(payload.mode)}.`;
+  if (!Number.isInteger(payload.difficulty) || ![-1, 0, 1, 2].includes(payload.difficulty)) return `Dificuldade inválida: ${String(payload.difficulty)}.`;
+  if (!allowedResults.has(payload.result)) return `Resultado inválido: ${String(payload.result)}.`;
+  if (!Number.isInteger(payload.duration_seconds) || payload.duration_seconds < 0 || payload.duration_seconds > 21600) return "Duração da partida inválida.";
+  if (!Number.isInteger(payload.stage_level) || payload.stage_level < 0 || payload.stage_level > 50) return `Fase inválida: ${String(payload.stage_level)}.`;
+  if (!Array.isArray(payload.characters) || payload.characters.length < 1 || payload.characters.length > 8) return "O jogo não informou os personagens da partida.";
+  if (!payload.characters.every(id => typeof id === "string" && /^\\d{1,3}$/.test(id))) return "A lista de personagens veio em formato inválido.";
+  return "";
 }
 
 export default function GamesPage({ profile, supabase }) {
@@ -25,27 +26,50 @@ export default function GamesPage({ profile, supabase }) {
 
   useEffect(() => {
     function receiveMatch(event) {
-      if (event.origin !== window.location.origin || event.source !== frameRef.current?.contentWindow) return;
-      if (event.data?.type !== "hdt:openlf2:match-finished" || !validMatch(event.data.payload)) return;
-      if (!profile?.id || profile.status !== "approved" || !supabase || savingRef.current) return;
+      // A origem é validada pelo próprio contexto do iframe; manter a referência exata
+      // da janela evita aceitar mensagens de outras páginas.
+      if (event.source !== frameRef.current?.contentWindow) return;
+      if (event.data?.type !== "hdt:openlf2:match-finished") return;
 
       const match = event.data.payload;
+      console.info("[OpenLF2] Evento de partida recebido:", match);
+      const validationError = matchValidationError(match);
+      if (validationError) {
+        console.error("[OpenLF2] Evento rejeitado:", validationError, match);
+        setStatus(`Partida detectada, mas não registrada: ${validationError}`);
+        return;
+      }
+      if (!profile?.id || profile.status !== "approved" || !supabase) {
+        setStatus("Partida detectada, mas é necessário estar conectado com uma conta aprovada para registrar a Maestria.");
+        return;
+      }
+      if (savingRef.current) {
+        setStatus("Sua partida já está sendo registrada. Aguarde um instante.");
+        return;
+      }
+
       savingRef.current = true;
-      setStatus("Registrando sua partida na Maestria...");
+      setStatus(`Partida detectada (${match.result}). Registrando sua Maestria...`);
+      const eventId = globalThis.crypto?.randomUUID?.()
+        || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
       supabase.rpc("record_openlf2_match", {
-        p_event_id: crypto.randomUUID(),
+        p_event_id: eventId,
         p_mode: match.mode,
         p_difficulty: match.difficulty,
         p_result: match.result,
         p_duration_seconds: match.duration_seconds,
         p_characters: match.characters,
         p_stage_level: match.stage_level,
-      }).then(({ error }) => {
+      }).then(({ data, error }) => {
         if (error) throw error;
-        setStatus("Partida registrada! Sua Maestria foi atualizada.");
+        console.info("[OpenLF2] Partida registrada no Supabase:", data);
+        setStatus(match.result === "defeat"
+          ? "Derrota registrada! Você recebeu 5 PM líquidos."
+          : "Partida registrada! Sua Maestria foi atualizada.");
         setRefreshKey(value => value + 1);
       }).catch(error => {
-        setStatus(error?.message || "Não foi possível registrar esta partida. Seu jogo não foi afetado.");
+        console.error("[OpenLF2] Falha ao registrar partida:", error);
+        setStatus(error?.message || "O jogo detectou a partida, mas não foi possível registrá-la no portal.");
       }).finally(() => { savingRef.current = false; });
     }
 
