@@ -176,7 +176,6 @@ export class BeatEmUpScene extends Phaser.Scene {
     }
     this.level = level;
     this.exp = remaining;
-    this.hp = Math.min(100, this.hp + 20);
   }
 
   gainExp(amount) {
