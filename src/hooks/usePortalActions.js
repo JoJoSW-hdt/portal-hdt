@@ -26,6 +26,7 @@ export function usePortalActions({
   discord,
   tagline,
   socialLinks,
+  emailUpdatesEnabled,
   editingBadge,
   badgeFile,
   badgeName,
@@ -70,7 +71,7 @@ export function usePortalActions({
     setBusy(true);
     try {
       await updateAuthenticatedProfile(supabase, {
-        profile, avatarFile, discord, tagline, socialLinks,
+        profile, avatarFile, discord, tagline, socialLinks, emailUpdatesEnabled,
       });
       setAvatarFile(null);
       setMessage("Seu perfil foi atualizado!");
