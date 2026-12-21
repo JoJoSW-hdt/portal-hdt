@@ -3,7 +3,7 @@ import Phaser from "phaser";
 import { BeatEmUpScene } from "../game/BeatEmUpScene";
 import "../game/beatEmUp.css";
 
-export default function BeatEmUpGame({ profile, onExit }) {
+export default function BeatEmUpGame({ onExit }) {
   const mountRef = useRef(null);
 
   useEffect(() => {
@@ -25,7 +25,7 @@ export default function BeatEmUpGame({ profile, onExit }) {
 
   return <section className="beat-game-page">
     <div className="beat-game-heading">
-      <div><span className="eyebrow">ARCADE DOS HERÓIS</span><h1>Heróis do Tempo: Beat 'em Up</h1><p>Primeiro protótipo jogável · Noah, Taekwondo</p></div>
+      <div><span className="eyebrow">ARCADE DOS HERÓIS</span><h1>War Of Time</h1><p>Primeiro protótipo jogável · Noah, Taekwondo</p></div>
       <button className="outline-btn" onClick={onExit}>Voltar ao portal</button>
     </div>
     <div className="beat-game-frame"><div ref={mountRef} className="beat-game-canvas"/></div>
