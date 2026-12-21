@@ -95,7 +95,6 @@ export class BeatEmUpScene extends Phaser.Scene {
     this.cameras.main.setBounds(0, 0, WORLD_WIDTH, 520);
     this.cameras.main.startFollow(this.player, true, 0.08, 0.08);
     this.cameras.main.setDeadzone(220, 100);
-    this.physics.world.setBounds(0, 0, WORLD_WIDTH, 520);
   }
 
   drawStreet() {
@@ -143,13 +142,14 @@ export class BeatEmUpScene extends Phaser.Scene {
     const last = special ? this.lastSpecial : this.lastAttack;
     if (now - last < cooldown || !this.playerData.alive) return;
     if (special) this.lastSpecial = now; else this.lastAttack = now;
-    this.setPlayerPose(special ? "kick" : "punch");
-    const reach = special ? 118 : 86;
-    const damage = special ? 28 : 14;
+    const jumpAttack = this.jumpZ > 0;
+    this.setPlayerPose(jumpAttack ? "jump" : (special ? "kick" : "punch"));
+    const reach = jumpAttack ? 108 : (special ? 118 : 86);
+    const damage = jumpAttack ? 20 : (special ? 28 : 14);
     this.enemies.forEach(enemy => {
       if (!enemy.alive || Math.abs(enemy.y - this.playerData.y) > 42) return;
       const dx = (enemy.x - this.playerData.x) * this.facing;
-      if (dx > -18 && dx < reach && this.jumpZ < 35) {
+      if (dx > -18 && dx < reach && (jumpAttack || this.jumpZ < 35)) {
         enemy.hp -= damage;
         enemy.stunUntil = now + 260;
         enemy.sprite.setTexture("enemy-hurt");
@@ -207,6 +207,7 @@ export class BeatEmUpScene extends Phaser.Scene {
     this.player.x = this.playerData.x;
     this.player.y = this.playerData.y - this.jumpZ;
     this.player.setDepth(this.playerData.y + this.jumpZ * 0.1);
+    this.player.setFlipX(this.facing < 0);
 
     if (Phaser.Input.Keyboard.JustDown(this.keys.SPACE) && this.jumpZ === 0) {
       this.jumpVelocity = 430;
