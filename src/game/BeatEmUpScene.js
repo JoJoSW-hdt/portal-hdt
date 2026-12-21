@@ -179,7 +179,7 @@ export class BeatEmUpScene extends Phaser.Scene {
   }
 
   gainExp(amount) {
-    this.events.emit("xp-earned", amount);
+    if (this.onXpEarned) this.onXpEarned(amount);
     this.exp += amount;
     while (this.exp >= this.level * 100) {
       this.exp -= this.level * 100;

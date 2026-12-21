@@ -38,14 +38,14 @@ export default function BeatEmUpGame({ onExit, supabase, profile }) {
             setSaveStatus("Progresso sincronizado com sua conta");
           })
           .catch(() => setSaveStatus("Não foi possível carregar o salvamento"));
-        scene.events.on("xp-earned", (amount) => {
+        scene.onXpEarned = (amount) => {
           saveQueue.current = saveQueue.current.then(async () => {
             const { data, error } = await supabase.rpc("war_of_time_award_xp", { p_amount: amount });
             if (error) throw error;
             if (data) scene.applySavedProgress(data.total_xp);
             setSaveStatus("Progresso salvo na sua conta");
           }).catch(() => setSaveStatus("Falha ao salvar · EXP desta partida não foi sincronizado"));
-        });
+        };
       } else {
         setSaveStatus("Modo visitante · entre em uma conta aprovada para salvar");
       }
