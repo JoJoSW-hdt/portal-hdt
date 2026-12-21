@@ -167,7 +167,20 @@ export class BeatEmUpScene extends Phaser.Scene {
     });
   }
 
+  applySavedProgress(totalXp = 0) {
+    let remaining = Math.max(0, Number(totalXp) || 0);
+    let level = 1;
+    while (remaining >= level * 100) {
+      remaining -= level * 100;
+      level += 1;
+    }
+    this.level = level;
+    this.exp = remaining;
+    this.hp = Math.min(100, this.hp + 20);
+  }
+
   gainExp(amount) {
+    this.events.emit("xp-earned", amount);
     this.exp += amount;
     while (this.exp >= this.level * 100) {
       this.exp -= this.level * 100;
