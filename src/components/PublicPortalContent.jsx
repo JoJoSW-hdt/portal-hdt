@@ -25,7 +25,7 @@ export default function PublicPortalContent({
         <CommunityPosts supabase={supabase} profile={session ? profile : null} canModerate={canPublish} onMessage={setMessage} previewLimit={3}/>
         <PublicHomeSections newsPosts={newsPosts} events={events} members={members} awards={awards} badges={badges} onNews={() => setView("news")} onEvents={() => setView("events")} onMembers={() => setView("members")} onBadge={setSelectedBadge} onProfile={setSelectedMember}/>
       </>}
-      {view === "game" && session && profile?.status === "approved" && <BeatEmUpGame profile={profile} onExit={() => setView("home")}/>}
+      {view === "game" && <BeatEmUpGame profile={session ? profile : null} onExit={() => setView("home")}/>}
       {view === "community" && <CommunityPosts supabase={supabase} profile={session ? profile : null} canModerate={canPublish} onMessage={setMessage}/>}
       {view === "news" && <PublicNewsPage newsPosts={newsPosts}/>}
       {view === "events" && <PublicEventsPage events={events}/>}
