@@ -1,4 +1,4 @@
-export async function updateAuthenticatedProfile(supabase, { profile, avatarFile, discord, tagline, socialLinks }) {
+export async function updateAuthenticatedProfile(supabase, { profile, avatarFile, discord, tagline, socialLinks, emailUpdatesEnabled }) {
   let url = profile.avatar_url;
 
   if (avatarFile) {
@@ -19,4 +19,6 @@ export async function updateAuthenticatedProfile(supabase, { profile, avatarFile
     p_social_links: socialLinks || {},
   });
   if (error) throw error;
+  const { error: preferenceError } = await supabase.rpc("set_my_email_updates_preference", { p_enabled: Boolean(emailUpdatesEnabled) });
+  if (preferenceError) throw preferenceError;
 }
