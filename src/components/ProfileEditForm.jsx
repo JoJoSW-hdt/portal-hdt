@@ -48,10 +48,6 @@ export default function ProfileEditForm({
           placeholder="Uma frase que representa sua jornada..."
         />
       </label>
-      <fieldset className="profile-email-updates">
-        <legend>Comunicados do portal</legend>
-        <label className="profile-email-toggle"><input type="checkbox" checked={emailUpdatesEnabled} onChange={e=>onEmailUpdatesChange?.(e.target.checked)}/> <span><strong>Receber novidades por e-mail</strong><small>Comunicados importantes, eventos, atualizações e novidades da comunidade. Você pode cancelar quando quiser.</small></span></label>
-      </fieldset>
       <fieldset className="profile-social-fields">
         <legend>Minhas redes sociais</legend>
         <p>Preencha apenas as redes que deseja mostrar. Os ícones aparecerão no seu perfil e serão clicáveis.</p>
