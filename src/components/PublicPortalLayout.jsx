@@ -3,9 +3,10 @@ import { UserRound, ShieldCheck, LogOut, AlertCircle, X } from "lucide-react";
 import { Brand, BadgeModal } from "./PortalShared";
 import AuthModal from "./AuthModal";
 import MemberModal from "./MemberModal";
+import EmailUpdatesPrompt from "./EmailUpdatesPrompt";
 
 export default function PublicPortalLayout({
-  profile, session, roleNames, canEnterAdmin, view, setView, setAdminMode, themeClass="",
+  profile, session, roleNames, canEnterAdmin, view, setView, setAdminMode, themeClass="", emailUpdatesEnabled, setEmailUpdatesEnabled, onEmailUpdatesPromptSaved,
   setDiscord, setTagline, setSocialLinks, supabase, setShowAuth, setAuthMode, showAuth,
   authModalProps, selectedBadge, setSelectedBadge, selectedMember, awards,
   message, setMessage,
@@ -27,7 +28,7 @@ export default function PublicPortalLayout({
           <span className="account-chevron">▾</span>
         </summary>
         <div className="account-dropdown">
-          <button onClick={e=>{e.currentTarget.closest("details")?.removeAttribute("open");setDiscord(profile.discord_handle||"");setTagline(profile.tagline||"");setSocialLinks(profile.social_links||{});setView("myprofile")}}><UserRound size={16}/>Meu perfil</button>
+          <button onClick={e=>{e.currentTarget.closest("details")?.removeAttribute("open");setDiscord(profile.discord_handle||"");setTagline(profile.tagline||"");setSocialLinks(profile.social_links||{});setEmailUpdatesEnabled(profile.email_updates_enabled!==false);setView("myprofile")}}><UserRound size={16}/>Meu perfil</button>
           {canEnterAdmin&&<button onClick={e=>{e.currentTarget.closest("details")?.removeAttribute("open");setView("dashboard");setAdminMode(true)}}><ShieldCheck size={16}/>Administração</button>}
           <button className="account-logout" onClick={()=>supabase.auth.signOut()}><LogOut size={16}/>Sair</button>
         </div>
@@ -40,6 +41,7 @@ export default function PublicPortalLayout({
     <footer className="public-footer">HERÓIS DO TEMPO · UMA CASA PARA AVENTUREIROS</footer>
     {showAuth&&<AuthModal {...authModalProps}/>}
     <BadgeModal award={selectedBadge} onClose={()=>setSelectedBadge(null)}/>
+    {profile?.status==="approved"&&profile?.email_updates_prompt_required&&<EmailUpdatesPrompt supabase={supabase} onSaved={onEmailUpdatesPromptSaved} onMessage={setMessage}/>}
     <MemberModal member={selectedMember} awards={awards.filter(a=>a.member_id===selectedMember?.id)} ranks={ranks} isFounder={false} onAdminChange={manageMember} onRevokeAccess={revokeMemberAccess} supabase={supabase} canGrantExp={false} onClose={()=>setSelectedMember(null)} onBadge={setSelectedBadge}/>
   </div>;
 }

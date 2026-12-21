@@ -14,6 +14,7 @@ export default function AuthModal({ authMode, setAuthMode, onClose, onSubmit, us
         <p>Enviar o cadastro <strong>não libera o acesso imediatamente</strong>. A equipe do Heróis do Tempo precisa analisar e aprovar sua entrada no portal.</p>
         <p>Depois de se cadastrar, fique de olho no e-mail informado: é por ele que você acompanha as mensagens sobre a aprovação. <strong>Confira também a caixa de spam ou lixo eletrônico</strong>, pois nossos e-mails podem parar lá.</p>
         <p className="signup-approval-last">A aprovação pode levar até 24 horas. Não deixe de verificar sua caixa de entrada e o spam.</p>
+        <p>Na sua primeira entrada no portal, você poderá escolher se deseja receber novidades e comunicados da comunidade por e-mail.</p>
       </div>}
       {signingUp&&<>
         <label>Nick do portal<input required minLength="3" maxLength="24" value={username} onChange={e=>setUsername(e.target.value)} placeholder="Seu apelido"/></label>

@@ -21,7 +21,7 @@ export default function App(){
  const themeClass=themeActive?"theme-christmas":"";
 
 
- const [profile,setProfile]=useState(null),[members,setMembers]=useState([]),[badges,setBadges]=useState([]),[awards,setAwards]=useState([]),[ranks,setRanks]=useState([]),[newsPosts,setNewsPosts]=useState([]),[events,setEvents]=useState([]),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[showAuth,setShowAuth]=useState(false);
+ const [profile,setProfile]=useState(null),[members,setMembers]=useState([]),[badges,setBadges]=useState([]),[awards,setAwards]=useState([]),[ranks,setRanks]=useState([]),[newsPosts,setNewsPosts]=useState([]),[events,setEvents]=useState([]),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[showAuth,setShowAuth]=useState(false),[emailUpdatesEnabled,setEmailUpdatesEnabled]=useState(true);
  const {
   authMode,setAuthMode,email,setEmail,password,setPassword,username,setUsername,
   displayName,setDisplayName,discord,setDiscord,tagline,setTagline,socialLinks,setSocialLinks,avatarFile,setAvatarFile,
@@ -38,6 +38,7 @@ export default function App(){
   setProfile, setLoading, setMessage,
  });
  const { isAdmin, isFounder, isModerator, canManageEvents, canApprove, canGrant, canPublish, canGrantExp, canEnterAdmin } = usePortalPermissions(profile);
+ useEffect(()=>{if(profile)setEmailUpdatesEnabled(profile.email_updates_enabled!==false)},[profile?.id,profile?.email_updates_enabled]);
  const resendConfirmation = async () => {
   const targetEmail = email.trim();
   if (!targetEmail) { setMessage("Informe seu e-mail para reenviar a confirmação."); return; }
@@ -55,7 +56,7 @@ export default function App(){
   grant, revoke, manageMember, revokeMemberAccess,
  } = usePortalActions({
   supabase, profile, authMode, setAuthMode, setShowAuth,
-  email, password, username, displayName, avatarFile, discord, tagline, socialLinks,
+  email, password, username, displayName, avatarFile, discord, tagline, socialLinks, emailUpdatesEnabled,
   editingBadge, badgeFile, badgeName, badgeDesc, badgeRarity, badgeExp,
   grantMember, grantBadge, setBusy, setMessage, setAvatarFile,
   setEditingBadge, setBadgeName, setBadgeDesc, setBadgeRarity, setBadgeExp, setBadgeFile,
@@ -65,7 +66,7 @@ export default function App(){
  if(session&&!profile)return <main className="auth-wrap"><section className="auth-card pending-card"><Brand/><h1>Não foi possível carregar seu perfil</h1><p>{message||"Não encontramos os dados desta conta no portal."}</p><button className="primary-btn" onClick={loadProfile}>Tentar novamente</button><button className="outline-btn" onClick={()=>supabase.auth.signOut()}>Sair da conta</button></section></main>;
  if(session&&profile.status!=="approved")return <main className="auth-wrap"><section className="auth-card pending-card"><Brand/><div className="pending-icon"><Clock3 size={34}/></div><h1>{profile.status==="suspended"?"Acesso ao portal revogado":"Seu cadastro está em análise"}</h1><p>{profile.status==="suspended"?"O acesso desta conta foi revogado pela administração. Se acredita que isso aconteceu por engano, entre em contato com a equipe.":"A administração precisa aprovar sua entrada antes de liberar o acesso."}</p><button className="outline-btn" onClick={()=>supabase.auth.signOut()}>Sair da conta</button></section></main>;
  if(!adminMode)return <PublicPortalLayout
-  themeClass={themeClass} profile={profile} session={session} roleNames={roleNames} canEnterAdmin={canEnterAdmin}
+  themeClass={themeClass} profile={profile} session={session} roleNames={roleNames} canEnterAdmin={canEnterAdmin} emailUpdatesEnabled={emailUpdatesEnabled} setEmailUpdatesEnabled={setEmailUpdatesEnabled} onEmailUpdatesPromptSaved={loadProfile}
   view={view} setView={setView} setAdminMode={setAdminMode} setDiscord={setDiscord}
   setTagline={setTagline} setSocialLinks={setSocialLinks} supabase={supabase} setShowAuth={setShowAuth} setAuthMode={setAuthMode}
   showAuth={showAuth} message={message} setMessage={setMessage}
@@ -82,13 +83,14 @@ export default function App(){
     filtered={filtered} search={search} setSearch={setSearch}
     discord={discord} setDiscord={setDiscord} tagline={tagline} setTagline={setTagline}
     socialLinks={socialLinks} onSocialLinksChange={(key,value)=>setSocialLinks(current=>({...current,[key]:value}))}
+    emailUpdatesEnabled={emailUpdatesEnabled} onEmailUpdatesChange={setEmailUpdatesEnabled}
     avatarFile={avatarFile} setAvatarFile={setAvatarFile} busy={busy}
     updateProfile={updateProfile} onFeaturedBadgesSaved={ids=>setProfile(current=>({...current,featured_badge_ids:ids}))}
   />
 </PublicPortalLayout>;
  const myAwards=awards.filter(a=>a.member_id===profile.id);
  return <AdminPortalLayout
-  themeClass={themeClass} profile={profile} roleNames={roleNames} view={view} setView={setView} setAdminMode={setAdminMode}
+  themeClass={themeClass} profile={profile} roleNames={roleNames} view={view} setView={setView} setAdminMode={setAdminMode} emailUpdatesEnabled={emailUpdatesEnabled} setEmailUpdatesEnabled={setEmailUpdatesEnabled}
   setDiscord={setDiscord} setTagline={setTagline} setSocialLinks={setSocialLinks} supabase={supabase}
   canApprove={canApprove} canGrant={canGrant} canGrantExp={canGrantExp} canPublish={canPublish}
   canManageEvents={canManageEvents} isAdmin={isAdmin} isFounder={isFounder} isModerator={isModerator}
@@ -104,6 +106,7 @@ export default function App(){
    selectedMember={selectedMember} setSelectedMember={setSelectedMember}
    discord={discord} setDiscord={setDiscord} tagline={tagline} setTagline={setTagline}
    socialLinks={socialLinks} onSocialLinksChange={(key,value)=>setSocialLinks(current=>({...current,[key]:value}))}
+   emailUpdatesEnabled={emailUpdatesEnabled} onEmailUpdatesChange={setEmailUpdatesEnabled}
    avatarFile={avatarFile} setAvatarFile={setAvatarFile} busy={busy}
    updateProfile={updateProfile} myAwards={myAwards} pending={pending}
    canApprove={canApprove} memberAction={memberAction} isAdmin={isAdmin}
