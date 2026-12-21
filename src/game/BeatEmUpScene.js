@@ -74,7 +74,8 @@ export class BeatEmUpScene extends Phaser.Scene {
     this.playerData = { x: 150, y: 350, speed: 210, alive: true };
 
     this.cursors = this.input.keyboard.createCursorKeys();
-    this.keys = this.input.keyboard.addKeys("W,A,S,D,SHIFT,SPACE,J,K,R");
+    this.controlMap = this.controlMap || { left: "A", right: "D", up: "W", down: "S", jump: "SPACE", attack: "J", special: "K", run: "SHIFT" };
+    this.keys = this.input.keyboard.addKeys("W,A,S,D,LEFT,RIGHT,UP,DOWN,SHIFT,SPACE,J,K,Z,X,R");
 
     this.hud = this.add.text(18, 16, "", {
       fontFamily: "monospace", fontSize: "16px", color: "#ffffff",
@@ -200,12 +201,12 @@ export class BeatEmUpScene extends Phaser.Scene {
       return;
     }
 
-    const left = this.cursors.left.isDown || this.keys.A.isDown;
-    const right = this.cursors.right.isDown || this.keys.D.isDown;
-    const up = this.cursors.up.isDown || this.keys.W.isDown;
-    const down = this.cursors.down.isDown || this.keys.S.isDown;
+    const left = this.cursors.left.isDown || this.keys[this.controlMap.left].isDown;
+    const right = this.cursors.right.isDown || this.keys[this.controlMap.right].isDown;
+    const up = this.cursors.up.isDown || this.keys[this.controlMap.up].isDown;
+    const down = this.cursors.down.isDown || this.keys[this.controlMap.down].isDown;
     const moving = left || right || up || down;
-    const running = this.keys.SHIFT.isDown;
+    const running = this.keys[this.controlMap.run].isDown;
     const speed = this.playerData.speed * (running ? 1.55 : 1);
     let vx = (right ? 1 : 0) - (left ? 1 : 0);
     let vy = (down ? 1 : 0) - (up ? 1 : 0);
@@ -221,7 +222,7 @@ export class BeatEmUpScene extends Phaser.Scene {
     this.player.setDepth(this.playerData.y + this.jumpZ * 0.1);
     this.player.setFlipX(this.facing < 0);
 
-    if (Phaser.Input.Keyboard.JustDown(this.keys.SPACE) && this.jumpZ === 0) {
+    if (Phaser.Input.Keyboard.JustDown(this.keys[this.controlMap.jump]) && this.jumpZ === 0) {
       this.jumpVelocity = 430;
       this.setPlayerPose("jump");
     }
@@ -232,8 +233,8 @@ export class BeatEmUpScene extends Phaser.Scene {
       this.player.y = this.playerData.y - this.jumpZ;
     }
 
-    if (Phaser.Input.Keyboard.JustDown(this.keys.J)) this.attack(false);
-    if (Phaser.Input.Keyboard.JustDown(this.keys.K)) this.attack(true);
+    if (Phaser.Input.Keyboard.JustDown(this.keys[this.controlMap.attack])) this.attack(false);
+    if (Phaser.Input.Keyboard.JustDown(this.keys[this.controlMap.special])) this.attack(true);
 
     if (this.playerState !== "punch" && this.playerState !== "kick" && this.playerState !== "hurt" && this.jumpZ === 0) {
       if (moving) {
