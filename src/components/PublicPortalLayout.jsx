@@ -4,6 +4,7 @@ import { Brand, BadgeModal } from "./PortalShared";
 import AuthModal from "./AuthModal";
 import MemberModal from "./MemberModal";
 import EmailUpdatesPrompt from "./EmailUpdatesPrompt";
+import ChristmasLetter from "./ChristmasLetter";
 
 export default function PublicPortalLayout({
   profile, session, roleNames, canEnterAdmin, view, setView, setAdminMode, themeClass="", emailUpdatesEnabled, setEmailUpdatesEnabled, onEmailUpdatesPromptSaved,
@@ -39,7 +40,8 @@ export default function PublicPortalLayout({
       {children}
     </main>
     <footer className="public-footer">HERÓIS DO TEMPO · UMA CASA PARA AVENTUREIROS</footer>
-    {showAuth&&<AuthModal {...authModalProps}/>}
+    <ChristmasLetter/>
+    {showAuth&&<AuthModal {...authModalProps}/>
     <BadgeModal award={selectedBadge} onClose={()=>setSelectedBadge(null)}/>
     {profile?.status==="approved"&&profile?.email_updates_prompt_required&&<EmailUpdatesPrompt supabase={supabase} onSaved={onEmailUpdatesPromptSaved} onMessage={setMessage}/>}
     <MemberModal member={selectedMember} awards={awards.filter(a=>a.member_id===selectedMember?.id)} ranks={ranks} isFounder={false} onAdminChange={manageMember} onRevokeAccess={revokeMemberAccess} supabase={supabase} canGrantExp={false} onClose={()=>setSelectedMember(null)} onBadge={setSelectedBadge}/>
