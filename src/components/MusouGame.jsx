@@ -24,6 +24,7 @@ export default function MusouGame({ onExit, profile }) {
     if (!ctx) return undefined;
     const s = { x:800, y:1500, hp:100, xp:0, gold:0, level:1, kills:0, bases:0, idle:false, attackUntil:0, lastFarm:0, lastSpawn:0, keys:{}, enemies:[], particles:[], baseState:basePoints.map(()=>0), dungeonUsed:new Set(), lastBase:0 };
     for(let i=0;i<22;i++) s.enemies.push({x:520+Math.random()*850,y:350+Math.random()*2200,hp:2,kind:0});
+    s.dungeons=dungeonPoints.map(d=>{const z=zones.find(q=>q.id===d.zone);return {...d,x:z.x+180+Math.random()*(z.w-360),y:180+Math.random()*(WORLD.h-360)};});
     stateRef.current=s;
     const keydown=e=>{s.keys[e.key.toLowerCase()]=true;if([" ","arrowup","arrowdown","arrowleft","arrowright"].includes(e.key.toLowerCase()))e.preventDefault();if(e.key===" ")s.attackUntil=performance.now()+260;};
     const keyup=e=>{s.keys[e.key.toLowerCase()]=false;};
