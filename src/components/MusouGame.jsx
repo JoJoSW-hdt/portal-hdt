@@ -4,6 +4,7 @@ import worldLayout from "../../wotmusou/maps/world.json";
 
 const WORLD = { w:worldLayout.world.width, h:worldLayout.world.height };
 const fusionTilesetUrl = new URL("../../wotmusou/tilesets/grassland-sprites.webp", import.meta.url).href;
+const hearthomeTilesetUrl = new URL("../../wotmusou/tilesets/hearthome-sprites.webp", import.meta.url).href;
 const SAFE = { x:worldLayout.safeZone.bounds.x, y:worldLayout.safeZone.bounds.y, w:worldLayout.safeZone.bounds.width, h:worldLayout.safeZone.bounds.height, cx:worldLayout.safeZone.spawn.x, cy:worldLayout.safeZone.spawn.y };
 const regionStyle = {
   eldergreen:{id:"forest",ground:"#547b45",dark:"#365b35",accent:"#a4c66d"},
@@ -79,6 +80,7 @@ export default function MusouGame({onExit,profile}) {
     const canvas=canvasRef.current,ctx=canvas?.getContext("2d");
     if(!ctx)return undefined;
     const atlas=new Image();let atlasReady=false;atlas.onload=()=>{atlasReady=true;};atlas.src=fusionTilesetUrl;
+    const villageAtlas=new Image();let villageAtlasReady=false;villageAtlas.onload=()=>{villageAtlasReady=true;};villageAtlas.src=hearthomeTilesetUrl;
     const s={x:SAFE.cx,y:SAFE.cy,hp:100,maxHp:100,xp:0,gold:0,level:1,kills:0,bases:0,keys:{},enemies:[],baseState:basePoints.map(()=>0),dungeonUsed:new Set(),dungeons:[],lastSpawn:0,lastHud:0,lastBase:0,lastAttack:0,lastSpecial:0,attackUntil:0,specialUntil:0,attackHits:new Set(),invulnerableUntil:0,respawnUntil:0,facing:1,combo:0,comboUntil:0,wasSafe:true,defeated:false};
     s.dungeons=dungeonPoints.map(d=>({...d}));
     const spawnEnemy=(x,y)=>{const region=Math.max(0,regionAt(x,y));const tier=region;const hp=3+tier*2;s.enemies.push({x,y,tier,hp,maxHp:hp,speed:54+tier*9,xpReward:18+tier*14,goldReward:4+tier*3,attackAt:0,hitUntil:0,flashUntil:0,dead:false});};
@@ -162,22 +164,34 @@ export default function MusouGame({onExit,profile}) {
         eldergreenMap.landmarks.forEach(mark=>{const x=mark.x-camX,y=mark.y-camY;if(x<-100||y<-100||x>canvas.width+100||y>canvas.height+100)return;ctx.save();ctx.textAlign="center";ctx.font="bold 10px monospace";ctx.fillStyle="#203328";if(mark.type==="mill"){ctx.fillRect(x-25,y-19,50,38);ctx.fillStyle="#bca77a";ctx.fillRect(x-20,y-15,40,29);ctx.strokeStyle="#5a4b37";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x-23,y-20);ctx.lineTo(x,y-38);ctx.lineTo(x+23,y-20);ctx.stroke();}else if(mark.type==="ruin"){ctx.fillRect(x-30,y-18,13,36);ctx.fillRect(x+17,y-28,13,46);ctx.fillRect(x-17,y-24,34,8);}else if(mark.type==="camp"){ctx.fillStyle="#6c4a32";ctx.beginPath();ctx.moveTo(x,y-23);ctx.lineTo(x-25,y+15);ctx.lineTo(x+25,y+15);ctx.fill();ctx.fillStyle="#d0aa69";ctx.fillRect(x-3,y-2,6,17);}else{ctx.fillStyle="#315d3b";for(let j=0;j<5;j++){ctx.beginPath();ctx.arc(x+Math.cos(j*1.256)*23,y+Math.sin(j*1.256)*18,16,0,Math.PI*2);ctx.fill();}}ctx.fillStyle="#fff4d2";ctx.strokeStyle="#253b2c";ctx.lineWidth=3;ctx.strokeText(mark.name,x,y+47);ctx.fillText(mark.name,x,y+47);ctx.restore();});
       }else{
         const rng=seeded(zone.id==="ice"?702:1902);ctx.save();ctx.globalAlpha=.23;for(let i=0;i<260;i++){const wx=zone.x+rng()*zone.w,wy=rng()*WORLD.h,sx=wx-camX,sy=wy-camY;if(sx<0||sy<0||sx>canvas.width||sy>canvas.height)continue;ctx.fillStyle=zone.id==="ice"?(i%3?"#e8f7f5":"#4c8290"):(i%3?"#382f32":"#e18a55");ctx.fillRect(Math.round(sx),Math.round(sy),i%4+2,i%4+2);}ctx.globalAlpha=.16;ctx.strokeStyle=zone.dark;ctx.lineWidth=2;for(let x=zone.x;x<zone.x+zone.w;x+=96){ctx.beginPath();ctx.moveTo(x-camX,0);ctx.lineTo(x-camX,canvas.height);ctx.stroke();}for(let y=0;y<WORLD.h;y+=96){ctx.beginPath();ctx.moveTo(0,y-camY);ctx.lineTo(canvas.width,y-camY);ctx.stroke();}ctx.restore();}
-      // Safe Zone settlement: walls, gate, buildings and a clearly marked sanctuary.
-      const sx=SAFE.x-camX,sy=SAFE.y-camY;ctx.fillStyle="#263d2c";ctx.fillRect(sx,sy,SAFE.w,SAFE.h);ctx.fillStyle="#78945d";ctx.fillRect(sx+12,sy+12,SAFE.w-24,SAFE.h-24);if(atlasReady){for(let gy=Math.floor(SAFE.y/32)*32;gy<SAFE.y+SAFE.h;gy+=32)for(let gx=Math.floor(SAFE.x/32)*32;gx<SAFE.x+SAFE.w;gx+=32)ctx.drawImage(atlas,0,0,32,32,gx-camX,gy-camY,32,32);}ctx.strokeStyle="#e6d6a1";ctx.lineWidth=8;ctx.strokeRect(sx+8,sy+8,SAFE.w-16,SAFE.h-16);ctx.fillStyle="#d9c38a";ctx.fillRect(sx+SAFE.w/2-65,sy+SAFE.h-20,130,30);
-      [[sx+110,sy+100],[sx+520,sy+110],[sx+115,sy+470],[sx+520,sy+470]].forEach(([x,y],i)=>{
-        ctx.fillStyle="#1e3025";ctx.fillRect(x-8,y+95,186,35);
-        ctx.fillStyle="#58402f";ctx.fillRect(x,y+20,170,100);ctx.fillStyle="#b58c5b";ctx.fillRect(x+8,y+28,154,84);
-        ctx.fillStyle=i%2?"#74483b":"#794b38";ctx.beginPath();ctx.moveTo(x-12,y+28);ctx.lineTo(x+85,y-28);ctx.lineTo(x+182,y+28);ctx.closePath();ctx.fill();
-        ctx.fillStyle="#d6b57a";ctx.fillRect(x+20,y+45,28,25);ctx.fillRect(x+120,y+45,28,25);ctx.fillStyle="#426b70";ctx.fillRect(x+24,y+49,20,17);ctx.fillRect(x+124,y+49,20,17);
-        ctx.strokeStyle="#d7c18d";ctx.lineWidth=3;ctx.strokeRect(x+20,y+45,28,25);ctx.strokeRect(x+120,y+45,28,25);
-        ctx.fillStyle="#49372c";ctx.fillRect(x+68,y+67,34,53);ctx.fillStyle="#b88c55";ctx.fillRect(x+73,y+72,24,48);ctx.fillStyle="#f0d18b";ctx.fillRect(x+90,y+94,3,3);
-      });
-      // Praça central do refúgio: poço, canteiros e caminhos entre as casas.
-      ctx.fillStyle="#b59a6a";ctx.beginPath();ctx.ellipse(sx+SAFE.w/2,sy+SAFE.h/2,118,84,0,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle="#d2bd8b";ctx.beginPath();ctx.ellipse(sx+SAFE.w/2,sy+SAFE.h/2,88,58,0,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle="#526e4a";ctx.fillRect(sx+SAFE.w/2-19,sy+SAFE.h/2-19,38,38);ctx.fillStyle="#9bc2b2";ctx.fillRect(sx+SAFE.w/2-13,sy+SAFE.h/2-13,26,26);ctx.strokeStyle="#e5d4a2";ctx.lineWidth=5;ctx.strokeRect(sx+SAFE.w/2-22,sy+SAFE.h/2-22,44,44);
-      [[sx+65,sy+300],[sx+SAFE.w-65,sy+300],[sx+SAFE.w/2,sy+70],[sx+SAFE.w/2,sy+SAFE.h-70]].forEach(([x,y],i)=>{ctx.fillStyle="#416b3f";ctx.beginPath();ctx.ellipse(x,y,25,17,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=i%2?"#e8cf83":"#d5a2a0";for(let k=0;k<5;k++){ctx.fillRect(x-12+k*6,y-3+(k%2)*5,3,3);}});
-      ctx.fillStyle="#fff4c8";ctx.textAlign="center";ctx.font="bold 18px monospace";ctx.fillText("HEARTHOME",sx+SAFE.w/2,sy+SAFE.h/2-112);ctx.font="12px monospace";ctx.fillText("REFÚGIO SEGURO",sx+SAFE.w/2,sy+SAFE.h/2+112);
+      // Hearthome rebuilt with Fusion Tileset architecture, tiled paths and a lived-in village plan.
+      const sx=SAFE.x-camX,sy=SAFE.y-camY,sw=SAFE.w,sh=SAFE.h;
+      ctx.fillStyle="#394c36";ctx.fillRect(sx,sy,sw,sh);
+      if(atlasReady){for(let gy=Math.floor(SAFE.y/32)*32;gy<SAFE.y+sh;gy+=32)for(let gx=Math.floor(SAFE.x/32)*32;gx<SAFE.x+sw;gx+=32)ctx.drawImage(atlas,0,0,32,32,gx-camX,gy-camY,32,32);}
+      ctx.fillStyle="rgba(35,49,34,.28)";ctx.fillRect(sx+20,sy+20,sw-40,sh-40);
+      const villagePath=(pts,width)=>{ctx.beginPath();pts.forEach((pt,i)=>{const x=pt[0]-camX,y=pt[1]-camY;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#6f6249";ctx.lineWidth=width+12;ctx.stroke();ctx.strokeStyle="#bca77d";ctx.lineWidth=width;ctx.stroke();ctx.strokeStyle="#d7c79e";ctx.lineWidth=2;ctx.setLineDash([3,13]);ctx.stroke();ctx.setLineDash([]);};
+      villagePath([[SAFE.x+sw/2,SAFE.y+sh-5],[SAFE.x+sw/2,SAFE.y+sh*.70],[SAFE.x+sw/2,SAFE.y+sh*.48],[SAFE.x+sw/2,SAFE.y+sh*.18]],78);
+      villagePath([[SAFE.x+sw*.18,SAFE.y+sh*.54],[SAFE.x+sw*.82,SAFE.y+sh*.54]],58);
+      villagePath([[SAFE.x+sw*.20,SAFE.y+sh*.54],[SAFE.x+sw*.20,SAFE.y+sh*.30]],42);
+      villagePath([[SAFE.x+sw*.80,SAFE.y+sh*.54],[SAFE.x+sw*.80,SAFE.y+sh*.30]],42);
+      const plazaX=SAFE.x+sw/2,plazaY=SAFE.y+sh*.49;
+      ctx.fillStyle="#76694f";ctx.beginPath();ctx.ellipse(plazaX-camX,plazaY-camY,116,82,0,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#b9a57a";ctx.beginPath();ctx.ellipse(plazaX-camX,plazaY-camY,108,74,0,0,Math.PI*2);ctx.fill();
+      for(let row=-3;row<=3;row++)for(let col=-5;col<=5;col++){const px=plazaX-camX+col*18+(row%2)*8,py=plazaY-camY+row*16;if(Math.hypot((px-(plazaX-camX))/108,(py-(plazaY-camY))/74)<.92){ctx.fillStyle=(row+col)%3===0?"#cbbb91":"#a9956d";ctx.globalAlpha=.45;ctx.fillRect(px,py,13,9);ctx.globalAlpha=1;}}
+      ctx.fillStyle="#514c3d";ctx.fillRect(plazaX-camX-29,plazaY-camY-23,58,48);ctx.fillStyle="#d3c49a";ctx.fillRect(plazaX-camX-25,plazaY-camY-27,50,48);ctx.fillStyle="#527e79";ctx.fillRect(plazaX-camX-17,plazaY-camY-19,34,32);ctx.fillStyle="#8fc0b0";ctx.fillRect(plazaX-camX-12,plazaY-camY-15,24,23);ctx.fillStyle="#5b3f2c";ctx.fillRect(plazaX-camX-4,plazaY-camY-48,8,22);ctx.fillRect(plazaX-camX-27,plazaY-camY-49,54,6);
+      const drawFusionHouse=(wx,wy,flip=0,scale=1)=>{const x=wx-camX,y=wy-camY,w=190*scale,h=188*scale;ctx.save();ctx.translate(x,y);if(flip)ctx.scale(-1,1);ctx.fillStyle="rgba(24,34,27,.42)";ctx.beginPath();ctx.ellipse(0,h*.83,w*.48,15*scale,0,0,Math.PI*2);ctx.fill();if(villageAtlasReady){ctx.imageSmoothingEnabled=false;ctx.drawImage(villageAtlas,32,0,32,32,-w*.53,-h*.80,w*1.06,h*.52);ctx.drawImage(villageAtlas,32,32,32,32,-w*.43,-h*.38,w*.86,h*.53);ctx.drawImage(villageAtlas,0,32,32,32,-w*.39,-h*.29,w*.78,h*.38);ctx.fillStyle="#533a2c";ctx.fillRect(-w*.075,-h*.18,w*.15,h*.33);ctx.fillStyle="#c49b63";ctx.fillRect(-w*.052,-h*.15,w*.104,h*.30);ctx.fillStyle="#f0d18b";ctx.fillRect(w*.035,-h*.02,3*scale,3*scale);}else{ctx.fillStyle="#79543b";ctx.fillRect(-w*.38,-h*.42,w*.76,h*.42);ctx.fillStyle="#75483a";ctx.fillRect(-w*.48,-h*.72,w*.96,h*.28);}ctx.restore();};
+      drawFusionHouse(SAFE.x+sw*.20,SAFE.y+sh*.34,0,1.05);
+      drawFusionHouse(SAFE.x+sw*.80,SAFE.y+sh*.34,1,1.05);
+      drawFusionHouse(SAFE.x+sw*.50,SAFE.y+sh*.13,0,.92);
+      const fence=(x1,y1,x2,y2)=>{ctx.strokeStyle="#5b422f";ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(x1-camX,y1-camY);ctx.lineTo(x2-camX,y2-camY);ctx.stroke();ctx.strokeStyle="#c09a61";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x1-camX,y1-camY-3);ctx.lineTo(x2-camX,y2-camY-3);ctx.stroke();const n=Math.max(2,Math.floor(Math.hypot(x2-x1,y2-y1)/24));for(let i=0;i<=n;i++){const t=i/n,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;ctx.fillStyle="#684a31";ctx.fillRect(x-camX-3,y-camY-11,6,18);ctx.fillStyle="#d1ae73";ctx.fillRect(x-camX-2,y-camY-11,4,3);}};
+      fence(SAFE.x+65,SAFE.y+sh*.39,SAFE.x+sw*.29,SAFE.y+sh*.39);fence(SAFE.x+sw*.71,SAFE.y+sh*.39,SAFE.x+sw-65,SAFE.y+sh*.39);
+      const garden=(cx,cy)=>{ctx.fillStyle="#4d623b";ctx.fillRect(cx-camX-37,cy-camY-24,74,48);ctx.strokeStyle="#c3a16b";ctx.lineWidth=5;ctx.strokeRect(cx-camX-37,cy-camY-24,74,48);for(let i=0;i<8;i++){ctx.fillStyle=i%3===0?"#e9c77c":i%3===1?"#d98e89":"#8eae63";ctx.fillRect(cx-camX-27+(i%4)*17,cy-camY-13+Math.floor(i/4)*20,7,7);ctx.fillStyle="#456d43";ctx.fillRect(cx-camX-25+(i%4)*17,cy-camY-6+Math.floor(i/4)*20,3,6);}};
+      garden(SAFE.x+sw*.13,SAFE.y+sh*.70);garden(SAFE.x+sw*.87,SAFE.y+sh*.70);
+      const post=(x,y)=>{ctx.fillStyle="#4a3729";ctx.fillRect(x-camX-3,y-camY-22,6,28);ctx.fillStyle="#d6bd7b";ctx.fillRect(x-camX-9,y-camY-28,18,9);ctx.fillStyle="#f4d995";ctx.fillRect(x-camX-5,y-camY-25,10,4);};
+      post(SAFE.x+sw*.12,SAFE.y+sh*.52);post(SAFE.x+sw*.88,SAFE.y+sh*.52);post(SAFE.x+sw*.50,SAFE.y+sh*.88);
+      ctx.fillStyle="#694c35";ctx.fillRect(SAFE.x+sw*.36-camX,SAFE.y+sh*.76-camY,54,8);ctx.fillRect(SAFE.x+sw*.36-camX+5,SAFE.y+sh*.76-camY+7,5,8);ctx.fillRect(SAFE.x+sw*.36-camX+44,SAFE.y+sh*.76-camY+7,5,8);
+      ctx.fillStyle="#3c3027";ctx.fillRect(sx+sw/2-76,sy+sh-27,152,15);ctx.fillStyle="#b18a55";ctx.fillRect(sx+sw/2-70,sy+sh-31,140,8);ctx.fillRect(sx+sw/2-70,sy+sh-31,8,31);ctx.fillRect(sx+sw/2+62,sy+sh-31,8,31);
+      ctx.fillStyle="#fff0c5";ctx.textAlign="center";ctx.font="bold 18px monospace";ctx.fillText("HEARTHOME",sx+sw/2,sy+sh*.08);ctx.font="12px monospace";ctx.fillText("REFÚGIO SEGURO",sx+sw/2,sy+sh*.64);
       basePoints.forEach((b,i)=>{const x=b.x-camX,y=b.y-camY;ctx.fillStyle=s.baseState[i]?"#e4c76c":"#4a3430";ctx.fillRect(x-34,y-26,68,52);ctx.fillStyle=s.baseState[i]?"#f9e8a1":"#c26b50";ctx.fillRect(x-25,y-18,50,36);ctx.fillStyle="#fff";ctx.font="bold 12px monospace";ctx.textAlign="center";ctx.fillText(s.baseState[i]?"ALIADA":"BASE INIMIGA",x,y+45);});
       s.dungeons.forEach((d,i)=>{if(s.dungeonUsed.has(i))return;const x=d.x-camX,y=d.y-camY;ctx.fillStyle="#211c2c";ctx.fillRect(x-25,y-24,50,48);ctx.fillStyle="#d7b5ff";ctx.fillRect(x-13,y-12,26,24);ctx.fillStyle="#fff";ctx.font="10px monospace";ctx.textAlign="center";ctx.fillText(d.name.toUpperCase(),x,y+39);ctx.font="9px monospace";ctx.fillText("AMEAÇA TIER "+d.tier,x,y+52);});
       s.enemies.forEach(e=>{if(e.dead)return;const x=e.x-camX,y=e.y-camY;drawMob(ctx,x,y,e.tier,e.flashUntil,now,e.x+e.y);ctx.fillStyle="#2b1e20";ctx.fillRect(x-14,y-34,28,4);ctx.fillStyle="#d65d55";ctx.fillRect(x-14,y-34,28*(e.hp/e.maxHp),4);});
@@ -190,7 +204,7 @@ export default function MusouGame({onExit,profile}) {
       raf=requestAnimationFrame(draw);
     };
     raf=requestAnimationFrame(draw);
-    return()=>{cancelAnimationFrame(raf);atlas.onload=null;window.removeEventListener("keydown",keydown);window.removeEventListener("keyup",keyup);canvas.removeEventListener("pointerdown",click);};
+    return()=>{cancelAnimationFrame(raf);atlas.onload=null;villageAtlas.onload=null;window.removeEventListener("keydown",keydown);window.removeEventListener("keyup",keyup);canvas.removeEventListener("pointerdown",click);};
   },[]);
 
   const useSpecial=()=>{const s=stateRef.current;if(!s||insideSafe(s.x,s.y)||performance.now()-s.lastSpecial<5200||performance.now()<s.respawnUntil)return;s.lastSpecial=performance.now();s.specialUntil=s.lastSpecial+380;s.enemies.forEach(e=>{if(!e.dead&&Math.hypot(e.x-s.x,e.y-s.y)<205){e.hp-=4;e.flashUntil=s.lastSpecial+220;if(e.hp<=0){e.dead=true;s.kills++;s.xp+=e.xpReward;s.gold+=e.goldReward;}}});};
