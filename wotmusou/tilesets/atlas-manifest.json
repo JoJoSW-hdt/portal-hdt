@@ -1,0 +1,13 @@
+{
+  "source": "Fusion Tileset.png",
+  "sourceDimensions": [256, 45442],
+  "extractedSheet": "01 Grassland",
+  "runtimeAsset": "grassland-sprites.webp",
+  "runtimeDimensions": [148, 105],
+  "grid": 32,
+  "sprites": {
+    "grassGround": [0, 0, 32, 32],
+    "largeTree": [48, 0, 100, 105]
+  },
+  "notes": "Lossless WebP extraction for the live Eldergreen renderer. The original Fusion Tileset remains unchanged."
+}
