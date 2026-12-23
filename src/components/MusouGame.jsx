@@ -11,6 +11,7 @@ const regionStyle = {
 };
 const zones = worldLayout.regions.map(region => ({...regionStyle[region.id],name:region.name,x:region.bounds.x,y:region.bounds.y,w:region.bounds.width,h:region.bounds.height}));
 const basePoints = worldLayout.regions.flatMap(region => region.bases.map(base => ({...base,region:region.id})));
+import eldergreenMap from "../../wotmusou/maps/eldergreen.json";
 const dungeonPoints = worldLayout.regions.flatMap(region => region.dungeons.map(dungeon => ({...dungeon,zone:region.id})));
 const insideSafe=(x,y)=>x>=SAFE.x&&x<=SAFE.x+SAFE.w&&y>=SAFE.y&&y<=SAFE.y+SAFE.h;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
@@ -54,8 +55,19 @@ export default function MusouGame({onExit,profile}) {
       if(s.hp<=0&&!s.defeated){s.defeated=true;s.x=SAFE.cx;s.y=SAFE.cy;s.hp=s.maxHp;setNotice("Você foi derrotado e retornou à Safe Zone. Reorganize-se e tente novamente.");setCombat(v=>({...v,safe:true}));s.wasSafe=true;}
       const camX=clamp(s.x-canvas.width/2,0,WORLD.w-canvas.width),camY=clamp(s.y-canvas.height/2,0,WORLD.h-canvas.height);
       ctx.clearRect(0,0,canvas.width,canvas.height);
-      zones.forEach(z=>{ctx.fillStyle=z.ground;ctx.fillRect(z.x-camX,z.y-camY,z.w,z.h);ctx.strokeStyle=z.dark;ctx.globalAlpha=.22;for(let x=z.x;x<z.x+z.w;x+=72){ctx.beginPath();ctx.moveTo(x-camX,0);ctx.lineTo(x-camX,canvas.height);ctx.stroke();}for(let y=z.y;y<z.y+z.h;y+=72){ctx.beginPath();ctx.moveTo(0,y-camY);ctx.lineTo(canvas.width,y-camY);ctx.stroke();}ctx.globalAlpha=1;});
-      for(let i=0;i<210;i++){const x=(i*197+83)%WORLD.w,y=(i*313+151)%WORLD.h,z=zones.find(q=>x>=q.x&&x<q.x+q.w);ctx.fillStyle=z.id==="forest"?"#294c2e":z.id==="ice"?"#d6eef0":"#5c302c";ctx.globalAlpha=.32;ctx.fillRect(x-camX,y-camY,18,18);ctx.globalAlpha=1;}
+      zones.forEach(z=>{ctx.fillStyle=z.ground;ctx.fillRect(z.x-camX,z.y-camY,z.w,z.h);});
+      // Hand-authored Eldergreen terrain: meadows, winding roads, creek and clearings.
+      if(zone.id==="forest"){
+        const p=eldergreenMap.palette;ctx.fillStyle=p.meadow;ctx.fillRect(-camX,-camY,1600,3000);
+        eldergreenMap.clearings.forEach(c=>{ctx.fillStyle=p.clearing;ctx.beginPath();ctx.ellipse(c.x-camX,c.y-camY,c.rx,c.ry,0,0,Math.PI*2);ctx.fill();});
+        const strokePath=(points,width,color)=>{ctx.beginPath();points.forEach((pt,i)=>{const x=pt[0]-camX,y=pt[1]-camY;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();};
+        eldergreenMap.water.forEach(w=>{if(w.points)strokePath(w.points,w.width+12,p.waterLight);else{ctx.fillStyle=p.waterLight;ctx.beginPath();ctx.ellipse(w.x-camX,w.y-camY,w.rx+7,w.ry+7,0,0,Math.PI*2);ctx.fill();}});
+        eldergreenMap.water.forEach(w=>{if(w.points)strokePath(w.points,w.width,p.water);else{ctx.fillStyle=p.water;ctx.beginPath();ctx.ellipse(w.x-camX,w.y-camY,w.rx,w.ry,0,0,Math.PI*2);ctx.fill();}});
+        eldergreenMap.paths.forEach(path=>{strokePath(path.points,path.width+18,p.roadEdge);strokePath(path.points,path.width,p.road);});
+        let seed=eldergreenMap.props.treeSeed;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+        for(let i=0;i<eldergreenMap.props.treeCount;i++){const x=35+rand()*1530,y=35+rand()*2930;if(insideSafe(x,y)||eldergreenMap.clearings.some(c=>Math.hypot((x-c.x)/c.rx,(y-c.y)/c.ry)<1.12)||eldergreenMap.paths.some(p=>{for(let j=1;j<p.points.length;j++){const a=p.points[j-1],b=p.points[j],dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy),0,1);if(Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)<p.width*.72)return true;}return false;}))continue;const sx=x-camX,sy=y-camY;if(sx<-45||sy<-55||sx>canvas.width+45||sy>canvas.height+55)continue;ctx.fillStyle="#29452f";ctx.beginPath();ctx.ellipse(sx+5,sy+13,19,11,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=rand()>.5?"#315d3b":"#3e7044";ctx.beginPath();ctx.arc(sx,sy,17+rand()*7,0,Math.PI*2);ctx.fill();ctx.fillStyle="#6f9650";ctx.beginPath();ctx.arc(sx-5,sy-6,8,0,Math.PI*2);ctx.fill();}
+        for(let i=0;i<eldergreenMap.props.rockCount;i++){const x=(i*173+91)%1560,y=(i*239+47)%2960,sx=x-camX,sy=y-camY;if(sx<0||sy<0||sx>canvas.width||sy>canvas.height||insideSafe(x,y))continue;ctx.fillStyle="#66715a";ctx.fillRect(sx-7,sy-5,14,10);ctx.fillStyle="#9aa080";ctx.fillRect(sx-5,sy-5,7,3);}
+      }else{ctx.strokeStyle=zone.dark;ctx.globalAlpha=.2;for(let x=zone.x;x<zone.x+zone.w;x+=72){ctx.beginPath();ctx.moveTo(x-camX,0);ctx.lineTo(x-camX,canvas.height);ctx.stroke();}for(let y=zone.y;y<zone.y+zone.h;y+=72){ctx.beginPath();ctx.moveTo(0,y-camY);ctx.lineTo(canvas.width,y-camY);ctx.stroke();}ctx.globalAlpha=1;}
       // Safe Zone settlement: walls, gate, buildings and a clearly marked sanctuary.
       const sx=SAFE.x-camX,sy=SAFE.y-camY;ctx.fillStyle="#263d2c";ctx.fillRect(sx,sy,SAFE.w,SAFE.h);ctx.fillStyle="#78945d";ctx.fillRect(sx+12,sy+12,SAFE.w-24,SAFE.h-24);ctx.strokeStyle="#e6d6a1";ctx.lineWidth=8;ctx.strokeRect(sx+8,sy+8,SAFE.w-16,SAFE.h-16);ctx.fillStyle="#d9c38a";ctx.fillRect(sx+SAFE.w/2-65,sy+SAFE.h-20,130,30);
       [[sx+110,sy+100],[sx+520,sy+110],[sx+115,sy+470],[sx+520,sy+470]].forEach(([x,y])=>{ctx.fillStyle="#614b37";ctx.fillRect(x,y,170,120);ctx.fillStyle="#9d7952";ctx.fillRect(x+12,y+12,146,96);ctx.fillStyle="#49372c";ctx.fillRect(x+68,y+60,34,60);});
