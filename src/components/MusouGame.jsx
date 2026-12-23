@@ -47,7 +47,7 @@ export default function MusouGame({ onExit, profile }) {
       // Natural landmarks give each continuous biome its own visual language.
       for(let i=0;i<210;i++){const x=(i*197+83)%WORLD.w,y=(i*313+151)%WORLD.h,z=zones.find(q=>x>=q.x&&x<q.x+q.w);ctx.fillStyle=z.id==="forest"?"#294c2e":z.id==="ice"?"#d6eef0":"#5c302c";ctx.globalAlpha=.34;ctx.fillRect(x-camX,y-camY,18,18);ctx.globalAlpha=1;}
       basePoints.forEach((b,i)=>{const x=b.x-camX,y=b.y-camY;ctx.fillStyle=s.baseState[i]?"#e4c76c":"#4a3430";ctx.fillRect(x-34,y-26,68,52);ctx.fillStyle=s.baseState[i]?"#f9e8a1":"#c26b50";ctx.fillRect(x-25,y-18,50,36);ctx.fillStyle="#fff";ctx.font="bold 12px monospace";ctx.textAlign="center";ctx.fillText(s.baseState[i]?"ALIADA":"BASE INIMIGA",x,y+45);});
-      dungeonPoints.forEach((d,i)=>{if(s.dungeonUsed.has(i))return;const x=d.x-camX,y=d.y-camY;ctx.fillStyle="#211c2c";ctx.fillRect(x-25,y-24,50,48);ctx.fillStyle="#d7b5ff";ctx.fillRect(x-13,y-12,26,24);ctx.fillStyle="#fff";ctx.font="11px monospace";ctx.textAlign="center";ctx.fillText("DUNGEON",x,y+39);});
+      s.dungeons.forEach((d,i)=>{if(s.dungeonUsed.has(i))return;const x=d.x-camX,y=d.y-camY;ctx.fillStyle="#211c2c";ctx.fillRect(x-25,y-24,50,48);ctx.fillStyle="#d7b5ff";ctx.fillRect(x-13,y-12,26,24);ctx.fillStyle="#fff";ctx.font="11px monospace";ctx.textAlign="center";ctx.fillText("DUNGEON",x,y+39);});
       s.enemies.forEach(e=>{if(e.hp<=0)return;const x=e.x-camX,y=e.y-camY;ctx.fillStyle="#36222a";ctx.fillRect(x-10,y-15,20,30);ctx.fillStyle=zone.accent;ctx.fillRect(x-7,y-23,14,9);});
       const px=s.x-camX,py=s.y-camY;ctx.fillStyle="#172b22";ctx.fillRect(px-12,py-18,24,35);ctx.fillStyle="#e7d7a0";ctx.fillRect(px-9,py-30,18,14);ctx.fillStyle="#f4f0dc";ctx.fillRect(px-11,py-4,22,18);
       if(now<s.attackUntil){ctx.strokeStyle="#fff1a6";ctx.lineWidth=5;ctx.beginPath();ctx.arc(px,py,95,-.9,.9);ctx.stroke();}
@@ -61,7 +61,7 @@ export default function MusouGame({ onExit, profile }) {
   }, []);
 
   const toggleIdle=()=>{const s=stateRef.current;if(!s)return;s.idle=!s.idle;setIdle(s.idle);setNotice(s.idle?"Farm idle ativado: EXP e ouro acumulados enquanto você organiza sua próxima expedição.":"Farm idle pausado.");};
-  const enterDungeon=()=>{const s=stateRef.current;if(!s)return;let nearest=-1,dist=Infinity;dungeonPoints.forEach((d,i)=>{if(!s.dungeonUsed.has(i)){const n=Math.hypot(s.x-d.x,s.y-d.y);if(n<dist){dist=n;nearest=i;}}});if(nearest>=0&&dist<160){s.dungeonUsed.add(nearest);s.xp+=100;s.gold+=80;setStats(v=>({...v,xp:s.xp,gold:s.gold,dungeon:"Dungeon concluída!"}));setNotice("Dungeon explorada! Recompensas adicionadas ao seu inventário.");}else setNotice("Aproxime-se de uma entrada de dungeon no mapa para explorá-la.");};
+  const enterDungeon=()=>{const s=stateRef.current;if(!s)return;let nearest=-1,dist=Infinity;s.dungeons.forEach((d,i)=>{if(!s.dungeonUsed.has(i)){const n=Math.hypot(s.x-d.x,s.y-d.y);if(n<dist){dist=n;nearest=i;}}});if(nearest>=0&&dist<160){s.dungeonUsed.add(nearest);s.xp+=100;s.gold+=80;setStats({level:s.level,xp:s.xp,gold:s.gold,kills:s.kills,bases:s.bases,dungeon:"Dungeon concluída!"});setNotice("Dungeon explorada! Recompensas adicionadas ao seu inventário.");}else setNotice("Aproxime-se de uma entrada de dungeon no mapa para explorá-la.");};
   const syncStats=()=>{const s=stateRef.current;if(s)setStats({level:s.level,xp:s.xp,gold:s.gold,kills:s.kills,bases:s.bases,dungeon:stats.dungeon});};
 
   return <section className="musou-page">
