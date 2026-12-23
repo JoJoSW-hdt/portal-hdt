@@ -1,0 +1,12 @@
+{
+  "source": "Fusion Tileset.png",
+  "sourceDimensions": [256, 45442],
+  "sheet": "Fusion architecture sheet extracted at y=8192",
+  "runtimeAsset": "hearthome-sprites.webp",
+  "runtimeDimensions": [64, 64],
+  "regions": {
+    "roofAndMasonry": [32, 0, 32, 32],
+    "wallTexture": [32, 32, 32, 32],
+    "windowAndFacadeDetails": [0, 32, 32, 32]
+  }
+}
