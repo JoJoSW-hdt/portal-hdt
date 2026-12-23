@@ -362,5 +362,19 @@
     "Each region has two strategic bases and two dungeon entrances in the first world pass.",
     "Dungeon rooms will become separate combat instances later; overworld entrances are persistent landmarks.",
     "Tile IDs and collision masks are intentionally not fabricated before the fusion atlas is inspected."
-  ]
+  ],
+  "safeZone": {
+    "id": "hearthome",
+    "name": "Refúgio Hearthome",
+    "bounds": {
+      "x": 260,
+      "y": 1120,
+      "width": 820,
+      "height": 760
+    },
+    "spawn": {
+      "x": 670,
+      "y": 1500
+    }
+  }
 }
