@@ -1,15 +1,17 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./musou.css";
+import worldLayout from "../../wotmusou/maps/world.json";
 
-const WORLD = { w:4800, h:3000 };
-const SAFE = { x:260, y:1120, w:820, h:760, cx:670, cy:1500 };
-const zones = [
-  {id:"forest",name:"Florestas de Eldergreen",x:0,y:0,w:1600,h:3000,ground:"#547b45",dark:"#365b35",accent:"#a4c66d"},
-  {id:"ice",name:"Terras Gélidas",x:1600,y:0,w:1600,h:3000,ground:"#86b5c3",dark:"#477d91",accent:"#d7f2f3"},
-  {id:"lava",name:"Ermos de Brasa",x:3200,y:0,w:1600,h:3000,ground:"#9b5540",dark:"#542e32",accent:"#f4a34c"}
-];
-const basePoints=[{x:1250,y:700},{x:1250,y:2300},{x:2200,y:800},{x:2800,y:2250},{x:3650,y:720},{x:4200,y:2200}];
-const dungeonPoints=[{zone:"forest"},{zone:"forest"},{zone:"ice"},{zone:"ice"},{zone:"lava"},{zone:"lava"}];
+const WORLD = { w:worldLayout.world.width, h:worldLayout.world.height };
+const SAFE = { x:worldLayout.safeZone.bounds.x, y:worldLayout.safeZone.bounds.y, w:worldLayout.safeZone.bounds.width, h:worldLayout.safeZone.bounds.height, cx:worldLayout.safeZone.spawn.x, cy:worldLayout.safeZone.spawn.y };
+const regionStyle = {
+  eldergreen:{id:"forest",ground:"#547b45",dark:"#365b35",accent:"#a4c66d"},
+  frostmarch:{id:"ice",ground:"#86b5c3",dark:"#477d91",accent:"#d7f2f3"},
+  cinderfall:{id:"lava",ground:"#9b5540",dark:"#542e32",accent:"#f4a34c"}
+};
+const zones = worldLayout.regions.map(region => ({...regionStyle[region.id],name:region.name,x:region.bounds.x,y:region.bounds.y,w:region.bounds.width,h:region.bounds.height}));
+const basePoints = worldLayout.regions.flatMap(region => region.bases.map(base => ({...base,region:region.id})));
+const dungeonPoints = worldLayout.regions.flatMap(region => region.dungeons.map(dungeon => ({...dungeon,zone:region.id})));
 const insideSafe=(x,y)=>x>=SAFE.x&&x<=SAFE.x+SAFE.w&&y>=SAFE.y&&y<=SAFE.y+SAFE.h;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 
@@ -24,7 +26,7 @@ export default function MusouGame({onExit,profile}) {
     const canvas=canvasRef.current,ctx=canvas?.getContext("2d");
     if(!ctx)return undefined;
     const s={x:SAFE.cx,y:SAFE.cy,hp:100,maxHp:100,xp:0,gold:0,level:1,kills:0,bases:0,keys:{},enemies:[],baseState:basePoints.map(()=>0),dungeonUsed:new Set(),dungeons:[],lastSpawn:0,lastHud:0,lastBase:0,lastAttack:0,lastSpecial:0,attackUntil:0,specialUntil:0,attackHits:new Set(),invulnerableUntil:0,facing:1,combo:0,comboUntil:0,wasSafe:true,defeated:false};
-    s.dungeons=dungeonPoints.map((d,i)=>{const z=zones.find(q=>q.id===d.zone),slot=i%2;return {...d,x:z.x+260+Math.random()*(z.w-520),y:300+Math.random()*(WORLD.h-600)};});
+    s.dungeons=dungeonPoints.map(d=>({...d}));
     const spawnEnemy=(x,y)=>s.enemies.push({x,y,hp:3,maxHp:3,speed:54,attackAt:0,hitUntil:0,flashUntil:0,dead:false});
     for(let i=0;i<18;i++){let x=1250+Math.random()*500,y=300+Math.random()*2400;if(insideSafe(x,y)){x=1200+Math.random()*500;}spawnEnemy(x,y);}
     stateRef.current=s;
