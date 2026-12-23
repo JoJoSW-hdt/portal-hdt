@@ -43,7 +43,8 @@ function drawMob(ctx,x,y,tier,flash,now,phase=0){
   ctx.fillStyle=palette[1];ctx.fillRect(x-10,py-17,20,6);ctx.fillRect(x-15,py-6,5,13);ctx.fillRect(x+10,py-6,5,13);
   ctx.fillStyle=palette[2];ctx.fillRect(x-6,py-8,3,3);ctx.fillRect(x+4,py-8,3,3);
 }
-\nexport default function MusouGame({onExit,profile}) {
+
+export default function MusouGame({onExit,profile}) {
   const canvasRef=useRef(null), stateRef=useRef(null);
   const [stats,setStats]=useState({level:1,xp:0,gold:0,kills:0,bases:0,hp:100,maxHp:100});
   const [notice,setNotice]=useState("Você está na Safe Zone. Prepare-se antes de sair para o campo de batalha.");
