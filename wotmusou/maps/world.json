@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "id": "great-frontier",
+  "name": "The Great Frontier",
+  "tileSize": 32,
+  "world": {
+    "width": 4800,
+    "height": 3000,
+    "continuous": true
+  },
+  "regions": [
+    {
+      "id": "eldergreen",
+      "name": "Eldergreen — A Fronteira Verde",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1600,
+        "height": 3000
+      },
+      "levelRange": [
+        1,
+        18
+      ],
+      "mood": "safe woodland, old roads, overgrown ruins",
+      "landmarks": [
+        {
+          "id": "hearth-home",
+          "name": "Refúgio Hearthome",
+          "type": "safe-zone",
+          "x": 670,
+          "y": 1500
+        },
+        {
+          "id": "whispering-grove",
+          "name": "Bosque dos Sussurros",
+          "type": "landmark",
+          "x": 330,
+          "y": 470
+        },
+        {
+          "id": "old-mill",
+          "name": "Moinho Abandonado",
+          "type": "landmark",
+          "x": 1180,
+          "y": 520
+        },
+        {
+          "id": "fallen-watch",
+          "name": "Torre da Vigília Caída",
+          "type": "ruin",
+          "x": 340,
+          "y": 2460
+        },
+        {
+          "id": "moss-road",
+          "name": "Estrada dos Musgos",
+          "type": "route",
+          "x": 1120,
+          "y": 1500
+        }
+      ],
+      "bases": [
+        {
+          "id": "greenwatch",
+          "name": "Posto Greenwatch",
+          "x": 1250,
+          "y": 700
+        },
+        {
+          "id": "thornfield",
+          "name": "Acampamento Thornfield",
+          "x": 1250,
+          "y": 2300
+        }
+      ],
+      "dungeons": [
+        {
+          "id": "root-hollow",
+          "name": "Gruta das Raízes",
+          "x": 360,
+          "y": 820,
+          "tier": 1
+        },
+        {
+          "id": "forgotten-cellar",
+          "name": "Cripta Esquecida",
+          "x": 1390,
+          "y": 1850,
+          "tier": 2
+        }
+      ]
+    },
+    {
+      "id": "frostmarch",
+      "name": "Frostmarch — As Terras Gélidas",
+      "bounds": {
+        "x": 1600,
+        "y": 0,
+        "width": 1600,
+        "height": 3000
+      },
+      "levelRange": [
+        15,
+        35
+      ],
+      "mood": "snowfields, frozen waterways, old stone keeps",
+      "landmarks": [
+        {
+          "id": "glass-lake",
+          "name": "Lago de Vidro",
+          "type": "landmark",
+          "x": 2200,
+          "y": 1450
+        },
+        {
+          "id": "white-spire",
+          "name": "Observatório da Espira Branca",
+          "type": "ruin",
+          "x": 2820,
+          "y": 440
+        },
+        {
+          "id": "wolf-pass",
+          "name": "Passagem dos Lobos",
+          "type": "route",
+          "x": 1780,
+          "y": 2200
+        }
+      ],
+      "bases": [
+        {
+          "id": "northwall",
+          "name": "Fortaleza Northwall",
+          "x": 2200,
+          "y": 800
+        },
+        {
+          "id": "icebound",
+          "name": "Bastião Icebound",
+          "x": 2800,
+          "y": 2250
+        }
+      ],
+      "dungeons": [
+        {
+          "id": "blue-vein",
+          "name": "Mina da Veia Azul",
+          "x": 1800,
+          "y": 650,
+          "tier": 3
+        },
+        {
+          "id": "hollow-glacier",
+          "name": "Glaciar Oco",
+          "x": 2900,
+          "y": 1750,
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "id": "cinderfall",
+      "name": "Cinderfall — Os Ermos de Brasa",
+      "bounds": {
+        "x": 3200,
+        "y": 0,
+        "width": 1600,
+        "height": 3000
+      },
+      "levelRange": [
+        30,
+        55
+      ],
+      "mood": "black rock, ash plains, lava channels, ruined war machines",
+      "landmarks": [
+        {
+          "id": "ashen-road",
+          "name": "Estrada das Cinzas",
+          "type": "route",
+          "x": 3500,
+          "y": 1500
+        },
+        {
+          "id": "ember-crater",
+          "name": "Cratera do Primeiro Fogo",
+          "type": "landmark",
+          "x": 4200,
+          "y": 600
+        },
+        {
+          "id": "broken-colossus",
+          "name": "Colosso Despedaçado",
+          "type": "ruin",
+          "x": 3500,
+          "y": 2480
+        }
+      ],
+      "bases": [
+        {
+          "id": "embergate",
+          "name": "Fortaleza Embergate",
+          "x": 3650,
+          "y": 720
+        },
+        {
+          "id": "blackforge",
+          "name": "Bastião da Forja Negra",
+          "x": 4200,
+          "y": 2200
+        }
+      ],
+      "dungeons": [
+        {
+          "id": "molten-veins",
+          "name": "Veias Incandescentes",
+          "x": 3500,
+          "y": 400,
+          "tier": 5
+        },
+        {
+          "id": "heart-of-ash",
+          "name": "Coração das Cinzas",
+          "x": 4550,
+          "y": 1700,
+          "tier": 6
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "frontier-road",
+      "name": "Estrada da Fronteira",
+      "points": [
+        [
+          670,
+          1500
+        ],
+        [
+          1120,
+          1500
+        ],
+        [
+          1450,
+          1500
+        ],
+        [
+          1800,
+          1500
+        ],
+        [
+          2200,
+          1450
+        ],
+        [
+          2800,
+          1500
+        ],
+        [
+          3200,
+          1500
+        ],
+        [
+          3650,
+          1500
+        ],
+        [
+          4200,
+          1500
+        ]
+      ]
+    },
+    {
+      "id": "northern-trail",
+      "name": "Trilha do Norte",
+      "points": [
+        [
+          670,
+          1500
+        ],
+        [
+          700,
+          1050
+        ],
+        [
+          1100,
+          800
+        ],
+        [
+          1500,
+          650
+        ],
+        [
+          1800,
+          650
+        ],
+        [
+          2200,
+          800
+        ],
+        [
+          2820,
+          440
+        ],
+        [
+          3500,
+          400
+        ],
+        [
+          4200,
+          600
+        ]
+      ]
+    },
+    {
+      "id": "southern-trail",
+      "name": "Trilha do Sul",
+      "points": [
+        [
+          670,
+          1500
+        ],
+        [
+          700,
+          1950
+        ],
+        [
+          1100,
+          2250
+        ],
+        [
+          1450,
+          2400
+        ],
+        [
+          1800,
+          2200
+        ],
+        [
+          2200,
+          2250
+        ],
+        [
+          2800,
+          2250
+        ],
+        [
+          3500,
+          2480
+        ],
+        [
+          4200,
+          2200
+        ]
+      ]
+    }
+  ],
+  "designNotes": [
+    "Hearthome is the first safe hub and the only guaranteed safe area in the initial build.",
+    "The main road links all three biomes and should remain traversable without loading a separate level.",
+    "Each region has two strategic bases and two dungeon entrances in the first world pass.",
+    "Dungeon rooms will become separate combat instances later; overworld entrances are persistent landmarks.",
+    "Tile IDs and collision masks are intentionally not fabricated before the fusion atlas is inspected."
+  ]
+}
