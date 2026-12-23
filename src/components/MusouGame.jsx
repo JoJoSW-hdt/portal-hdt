@@ -15,6 +15,7 @@ import eldergreenMap from "../../wotmusou/maps/eldergreen.json";
 const dungeonPoints = worldLayout.regions.flatMap(region => region.dungeons.map(dungeon => ({...dungeon,zone:region.id})));
 const insideSafe=(x,y)=>x>=SAFE.x&&x<=SAFE.x+SAFE.w&&y>=SAFE.y&&y<=SAFE.y+SAFE.h;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+const regionAt=(x,y)=>worldLayout.regions.findIndex(r=>x>=r.bounds.x&&x<r.bounds.x+r.bounds.width&&y>=r.bounds.y&&y<r.bounds.y+r.bounds.height);
 
 export default function MusouGame({onExit,profile}) {
   const canvasRef=useRef(null), stateRef=useRef(null);
@@ -26,13 +27,13 @@ export default function MusouGame({onExit,profile}) {
   useEffect(()=>{
     const canvas=canvasRef.current,ctx=canvas?.getContext("2d");
     if(!ctx)return undefined;
-    const s={x:SAFE.cx,y:SAFE.cy,hp:100,maxHp:100,xp:0,gold:0,level:1,kills:0,bases:0,keys:{},enemies:[],baseState:basePoints.map(()=>0),dungeonUsed:new Set(),dungeons:[],lastSpawn:0,lastHud:0,lastBase:0,lastAttack:0,lastSpecial:0,attackUntil:0,specialUntil:0,attackHits:new Set(),invulnerableUntil:0,facing:1,combo:0,comboUntil:0,wasSafe:true,defeated:false};
+    const s={x:SAFE.cx,y:SAFE.cy,hp:100,maxHp:100,xp:0,gold:0,level:1,kills:0,bases:0,keys:{},enemies:[],baseState:basePoints.map(()=>0),dungeonUsed:new Set(),dungeons:[],lastSpawn:0,lastHud:0,lastBase:0,lastAttack:0,lastSpecial:0,attackUntil:0,specialUntil:0,attackHits:new Set(),invulnerableUntil:0,respawnUntil:0,facing:1,combo:0,comboUntil:0,wasSafe:true,defeated:false};
     s.dungeons=dungeonPoints.map(d=>({...d}));
-    const spawnEnemy=(x,y)=>s.enemies.push({x,y,hp:3,maxHp:3,speed:54,attackAt:0,hitUntil:0,flashUntil:0,dead:false});
+    const spawnEnemy=(x,y)=>{const region=Math.max(0,regionAt(x,y));const tier=region;const hp=3+tier*2;s.enemies.push({x,y,hp,maxHp:hp,speed:54+tier*9,xpReward:18+tier*14,goldReward:4+tier*3,attackAt:0,hitUntil:0,flashUntil:0,dead:false});};
     for(let i=0;i<18;i++){let x=1250+Math.random()*500,y=300+Math.random()*2400;if(insideSafe(x,y)){x=1200+Math.random()*500;}spawnEnemy(x,y);}
     stateRef.current=s;
-    const attack=()=>{const now=performance.now();if(insideSafe(s.x,s.y)||now-s.lastAttack<360||s.defeated)return;s.lastAttack=now;s.attackUntil=now+190;s.attackHits.clear();s.combo=now<s.comboUntil?s.combo%3+1:1;s.comboUntil=now+850;};
-    const special=()=>{const now=performance.now();if(insideSafe(s.x,s.y)||now-s.lastSpecial<5200||s.defeated)return;s.lastSpecial=now;s.specialUntil=now+380;s.enemies.forEach((e,i)=>{if(!e.dead&&Math.hypot(e.x-s.x,e.y-s.y)<205){e.hp-=4;e.flashUntil=now+220;if(e.hp<=0){e.dead=true;s.kills++;s.xp+=18;s.gold+=4;}}});};
+    const attack=()=>{const now=performance.now();if(insideSafe(s.x,s.y)||now-s.lastAttack<360||now<s.respawnUntil)return;s.lastAttack=now;s.attackUntil=now+190;s.attackHits.clear();s.combo=now<s.comboUntil?s.combo%3+1:1;s.comboUntil=now+850;};
+    const special=()=>{const now=performance.now();if(insideSafe(s.x,s.y)||now-s.lastSpecial<5200||now<s.respawnUntil)return;s.lastSpecial=now;s.specialUntil=now+380;s.enemies.forEach((e,i)=>{if(!e.dead&&Math.hypot(e.x-s.x,e.y-s.y)<205){e.hp-=4;e.flashUntil=now+220;if(e.hp<=0){e.dead=true;s.kills++;s.xp+=e.xpReward;s.gold+=e.goldReward;}}});};
     const keydown=e=>{const k=e.key.toLowerCase();if([" ","arrowup","arrowdown","arrowleft","arrowright"].includes(k))e.preventDefault();if(!s.keys[k]){if(k===" "||k==="j")attack();if(k==="k")special();}s.keys[k]=true;};
     const keyup=e=>{s.keys[e.key.toLowerCase()]=false;};
     const click=()=>attack();
@@ -41,6 +42,7 @@ export default function MusouGame({onExit,profile}) {
     const draw=now=>{
       const dt=Math.min((now-last)/1000||0,.04);last=now;frame++;
       const safe=insideSafe(s.x,s.y);
+      if(s.defeated&&now>=s.respawnUntil){s.defeated=false;setNotice("Você se recuperou no refúgio. A próxima batalha está por sua conta!");}
       if(safe!==s.wasSafe){s.wasSafe=safe;setCombat(v=>({...v,safe}));setNotice(safe?"Você entrou na Safe Zone. Inimigos não entram aqui e seu personagem está protegido.":"Você saiu da Safe Zone. Cuidado: o combate está liberado!");}
       const dx=(s.keys.d||s.keys.arrowright?1:0)-(s.keys.a||s.keys.arrowleft?1:0),dy=(s.keys.s||s.keys.arrowdown?1:0)-(s.keys.w||s.keys.arrowup?1:0),len=Math.hypot(dx,dy)||1;
       const speed=(s.keys.shift?330:205)*dt;
@@ -48,11 +50,11 @@ export default function MusouGame({onExit,profile}) {
       s.x=clamp(s.x+dx/len*speed,16,WORLD.w-16);s.y=clamp(s.y+dy/len*speed,16,WORLD.h-16);
       const zone=zones.find(z=>s.x>=z.x&&s.x<z.x+z.w)||zones[0];
       if(!safe&&!s.defeated&&now-s.lastSpawn>2600&&s.enemies.filter(e=>!e.dead).length<52){s.lastSpawn=now;const a=Math.random()*Math.PI*2,r=420+Math.random()*380;let ex=clamp(s.x+Math.cos(a)*r,24,WORLD.w-24),ey=clamp(s.y+Math.sin(a)*r,24,WORLD.h-24);if(!insideSafe(ex,ey))spawnEnemy(ex,ey);}
-      if(now<s.attackUntil&&!safe){s.enemies.forEach((e,i)=>{if(e.dead||s.attackHits.has(i))return;const vx=e.x-s.x,vy=e.y-s.y,dist=Math.hypot(vx,vy);if(dist<112&&vx*s.facing>-30&&Math.abs(vy)<75){s.attackHits.add(i);e.hp-=s.combo===3?2:1;e.flashUntil=now+140;if(e.hp<=0){e.dead=true;s.kills++;s.xp+=18;s.gold+=4;}}});}
+      if(now<s.attackUntil&&!safe){s.enemies.forEach((e,i)=>{if(e.dead||s.attackHits.has(i))return;const vx=e.x-s.x,vy=e.y-s.y,dist=Math.hypot(vx,vy);if(dist<112&&vx*s.facing>-30&&Math.abs(vy)<75){s.attackHits.add(i);e.hp-=s.combo===3?2:1;e.flashUntil=now+140;if(e.hp<=0){e.dead=true;s.kills++;s.xp+=e.xpReward;s.gold+=e.goldReward;}}});}
       s.enemies.forEach(e=>{if(e.dead)return;const d=Math.hypot(s.x-e.x,s.y-e.y);if(safe){if(d<250){e.x+=(e.x-s.x)/(d||1)*e.speed*dt;e.y+=(e.y-s.y)/(d||1)*e.speed*dt;}return;}if(d>34){e.x+=(s.x-e.x)/d*e.speed*dt;e.y+=(s.y-e.y)/d*e.speed*dt;}else if(now>e.attackAt&&now>s.invulnerableUntil){e.attackAt=now+1250;if(!safe){s.hp=Math.max(0,s.hp-8);s.invulnerableUntil=now+520;}}});
       if(s.xp>=s.level*120){s.xp-=s.level*120;s.level++;}
       if(!safe&&now-s.lastBase>850){s.lastBase=now;basePoints.forEach((b,i)=>{if(!s.baseState[i]&&Math.hypot(s.x-b.x,s.y-b.y)<100){s.baseState[i]=1;s.bases++;s.xp+=55;s.gold+=30;setNotice("Base conquistada! A posição agora pertence à sua facção.");}});}
-      if(s.hp<=0&&!s.defeated){s.defeated=true;s.x=SAFE.cx;s.y=SAFE.cy;s.hp=s.maxHp;setNotice("Você foi derrotado e retornou à Safe Zone. Reorganize-se e tente novamente.");setCombat(v=>({...v,safe:true}));s.wasSafe=true;}
+      if(s.hp<=0&&!s.defeated){s.defeated=true;s.x=SAFE.cx;s.y=SAFE.cy;s.hp=s.maxHp;s.respawnUntil=now+1400;setNotice("Você foi derrotado e retornou à Safe Zone. Aguarde um instante para se recuperar.");setCombat(v=>({...v,safe:true}));s.wasSafe=true;}
       const camX=clamp(s.x-canvas.width/2,0,WORLD.w-canvas.width),camY=clamp(s.y-canvas.height/2,0,WORLD.h-canvas.height);
       ctx.clearRect(0,0,canvas.width,canvas.height);
       zones.forEach(z=>{ctx.fillStyle=z.ground;ctx.fillRect(z.x-camX,z.y-camY,z.w,z.h);});
@@ -88,7 +90,7 @@ export default function MusouGame({onExit,profile}) {
     return()=>{cancelAnimationFrame(raf);window.removeEventListener("keydown",keydown);window.removeEventListener("keyup",keyup);canvas.removeEventListener("pointerdown",click);};
   },[]);
 
-  const useSpecial=()=>{const s=stateRef.current;if(!s||insideSafe(s.x,s.y)||performance.now()-s.lastSpecial<5200)return;s.lastSpecial=performance.now();s.specialUntil=s.lastSpecial+380;s.enemies.forEach(e=>{if(!e.dead&&Math.hypot(e.x-s.x,e.y-s.y)<205){e.hp-=4;e.flashUntil=s.lastSpecial+220;if(e.hp<=0){e.dead=true;s.kills++;s.xp+=18;s.gold+=4;}}});};
+  const useSpecial=()=>{const s=stateRef.current;if(!s||insideSafe(s.x,s.y)||performance.now()-s.lastSpecial<5200||performance.now()<s.respawnUntil)return;s.lastSpecial=performance.now();s.specialUntil=s.lastSpecial+380;s.enemies.forEach(e=>{if(!e.dead&&Math.hypot(e.x-s.x,e.y-s.y)<205){e.hp-=4;e.flashUntil=s.lastSpecial+220;if(e.hp<=0){e.dead=true;s.kills++;s.xp+=e.xpReward;s.gold+=e.goldReward;}}});};
   const enterDungeon=()=>{const s=stateRef.current;if(!s)return;let nearest=-1,dist=Infinity;s.dungeons.forEach((d,i)=>{if(!s.dungeonUsed.has(i)){const n=Math.hypot(s.x-d.x,s.y-d.y);if(n<dist){dist=n;nearest=i;}}});if(nearest>=0&&dist<120){s.dungeonUsed.add(nearest);s.xp+=100;s.gold+=80;setNotice("Dungeon concluída! Recompensas adicionadas.");}else setNotice("Aproxime-se de uma entrada de dungeon para interagir.");};
 
   return <section className="musou-page">
