@@ -21,27 +21,38 @@ const regionAt=(x,y)=>worldLayout.regions.findIndex(r=>x>=r.bounds.x&&x<r.bounds
 const seeded=(n)=>{let x=(n|0)+0x6D2B79F5;return()=>{x=Math.imul(x^(x>>>15),x|1);x^=x+Math.imul(x^(x>>>7),x|61);return((x^(x>>>14))>>>0)/4294967296;};};
 function drawTree(ctx,x,y,variant=0,scale=1){
   ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.scale(scale,scale);
-  ctx.fillStyle="#263b2b";ctx.fillRect(-5,5,11,16);ctx.fillStyle="#735238";ctx.fillRect(-3,1,7,17);ctx.fillStyle="#24452e";ctx.fillRect(-15,-8,30,18);ctx.fillRect(-10,-18,21,17);ctx.fillRect(-5,-25,12,10);
-  const greens=variant%3===0?["#315d3b","#477a43","#6d9650"]:variant%3===1?["#28523a","#3b7049","#65965b"]:["#3b6240","#557e49","#82a45b"];
-  ctx.fillStyle=greens[0];ctx.fillRect(-19,-10,12,12);ctx.fillRect(7,-13,13,13);ctx.fillRect(-12,-22,20,10);ctx.fillStyle=greens[1];ctx.fillRect(-12,-14,22,13);ctx.fillRect(-7,-25,14,12);ctx.fillRect(8,-7,8,9);ctx.fillStyle=greens[2];ctx.fillRect(-7,-22,8,6);ctx.fillRect(1,-15,7,6);
+  ctx.fillStyle="#1d3427";ctx.fillRect(-15,8,30,8);ctx.fillStyle="#68482f";ctx.fillRect(-5,-1,10,25);ctx.fillStyle="#8a6540";ctx.fillRect(-2,1,3,18);
+  const palettes=[["#203f2c","#315d3b","#477a43","#78a35a"],["#254634","#3b7049","#65965b","#91b96b"],["#31513a","#557e49","#82a45b","#b3c77b"]];
+  const g=palettes[variant%3];
+  ctx.fillStyle=g[0];ctx.fillRect(-19,-10,38,19);ctx.fillRect(-14,-21,28,16);ctx.fillRect(-8,-29,16,12);ctx.fillRect(-25,-4,12,12);ctx.fillRect(13,-7,12,13);
+  ctx.fillStyle=g[1];ctx.fillRect(-16,-14,31,17);ctx.fillRect(-11,-24,23,13);ctx.fillRect(-21,-5,11,10);ctx.fillRect(12,-10,11,11);
+  ctx.fillStyle=g[2];ctx.fillRect(-11,-20,20,11);ctx.fillRect(-5,-28,12,9);ctx.fillRect(2,-13,10,8);
+  ctx.fillStyle=g[3];ctx.fillRect(-7,-24,7,5);ctx.fillRect(2,-18,6,5);ctx.fillRect(-16,-9,5,5);
+  if(variant%4===0){ctx.fillStyle="#d4a0a0";ctx.fillRect(-14,-5,3,3);ctx.fillRect(10,-12,3,3);}
   ctx.restore();
 }
 function drawRock(ctx,x,y,variant=0){
-  ctx.fillStyle="#3e5144";ctx.fillRect(x-8,y-3,17,9);ctx.fillStyle=variant%2?"#8a9780":"#9aa48a";ctx.fillRect(x-6,y-7,11,8);ctx.fillStyle="#c0c5a3";ctx.fillRect(x-4,y-7,5,3);ctx.fillStyle="#526653";ctx.fillRect(x+4,y+2,4,3);
+  ctx.fillStyle="#314438";ctx.fillRect(x-10,y+1,21,7);ctx.fillStyle=variant%2?"#778c7b":"#8b9a83";ctx.fillRect(x-8,y-5,16,8);ctx.fillRect(x-4,y-10,9,7);ctx.fillStyle="#bdc9a7";ctx.fillRect(x-4,y-9,6,3);ctx.fillRect(x+3,y-4,4,2);ctx.fillStyle="#526653";ctx.fillRect(x-9,y+3,5,2);
 }
 function drawHero(ctx,x,y,facing=1,frame=0){
-  const bob=Math.floor(Math.sin(frame/8)*1.5),py=Math.round(y+bob);
-  ctx.fillStyle="#24392d";ctx.fillRect(x-10,py+11,21,5);ctx.fillStyle="#4d372b";ctx.fillRect(x-8,py+6,6,9);ctx.fillRect(x+2,py+6,6,9);
-  ctx.fillStyle="#315d3b";ctx.fillRect(x-10,py-7,20,16);ctx.fillStyle="#477d49";ctx.fillRect(x-8,py-9,16,12);ctx.fillStyle="#8b5b3b";ctx.fillRect(x-12,py-5,5,12);ctx.fillRect(x+7,py-5,5,12);
-  ctx.fillStyle="#e7bd91";ctx.fillRect(x-7,py-20,14,13);ctx.fillStyle="#382b27";ctx.fillRect(x-8,py-22,16,6);ctx.fillRect(x-8,py-17,3,4);ctx.fillStyle="#f1e2bd";ctx.fillRect(x-10,py+1,20,3);
-  ctx.fillStyle="#d7dce0";ctx.fillRect(x+facing*10,py-5,3,13);ctx.fillStyle="#7e5738";ctx.fillRect(x+facing*8,py-7,4,8);
+  const moving=Math.sin(frame/3),bob=Math.floor(Math.sin(frame/8)*1.5),py=Math.round(y+bob),step=Math.round(moving*2);
+  ctx.fillStyle="#1c3026";ctx.fillRect(x-12,py+14,24,5);
+  ctx.fillStyle="#493326";ctx.fillRect(x-8,py+7+step,6,10);ctx.fillRect(x+2,py+7-step,6,10);
+  ctx.fillStyle="#876044";ctx.fillRect(x-9,py+13+step,8,4);ctx.fillRect(x+1,py+13-step,8,4);
+  ctx.fillStyle="#315d3b";ctx.fillRect(x-11,py-8,22,18);ctx.fillStyle="#477d49";ctx.fillRect(x-8,py-10,16,13);ctx.fillStyle="#6d9853";ctx.fillRect(x-5,py-8,8,7);
+  ctx.fillStyle="#8b5b3b";ctx.fillRect(x-14,py-5,5,12);ctx.fillRect(x+9,py-5,5,12);ctx.fillStyle="#e7bd91";ctx.fillRect(x-7,py-21,14,13);ctx.fillStyle="#382b27";ctx.fillRect(x-8,py-23,16,6);ctx.fillRect(x-8,py-18,3,4);
+  ctx.fillStyle="#f1e2bd";ctx.fillRect(x-10,py+1,20,3);ctx.fillStyle="#d7dce0";ctx.fillRect(x+facing*11,py-8,3,17);ctx.fillStyle="#7e5738";ctx.fillRect(x+facing*9,py-9,4,8);
+  ctx.fillStyle="#2b241e";ctx.fillRect(x+facing*4,py-16,2,2);
 }
 function drawMob(ctx,x,y,tier,flash,now,phase=0){
-  const palette=[["#315d3b","#91b86a","#d7e5a7"],["#477d91","#a5d9dc","#effcff"],["#873e32","#e17a45","#ffd18a"]][Math.min(2,tier)];
-  const bob=Math.floor(Math.sin(now/180+phase)*2),py=Math.round(y+bob);
-  ctx.fillStyle="#26362b";ctx.fillRect(x-13,py+12,26,5);ctx.fillStyle=now<flash?"#fff":palette[0];ctx.fillRect(x-12,py-9,24,21);ctx.fillRect(x-9,py-15,18,9);
-  ctx.fillStyle=palette[1];ctx.fillRect(x-10,py-17,20,6);ctx.fillRect(x-15,py-6,5,13);ctx.fillRect(x+10,py-6,5,13);
-  ctx.fillStyle=palette[2];ctx.fillRect(x-6,py-8,3,3);ctx.fillRect(x+4,py-8,3,3);
+  const palettes=[["#274b32","#6c9650","#c7d88b"],["#426c80","#83b7c4","#e5f6f2"],["#71372f","#c45b3d","#ffbd69"]],p=palettes[Math.min(2,tier)];
+  const bob=Math.floor(Math.sin(now/180+phase)*2),py=Math.round(y+bob),body=now<flash?"#fff":p[0];
+  ctx.fillStyle="#1f2d28";ctx.fillRect(x-14,py+12,28,6);
+  ctx.fillStyle=body;ctx.fillRect(x-12,py-9,24,21);ctx.fillRect(x-9,py-16,18,9);
+  ctx.fillStyle=p[1];ctx.fillRect(x-11,py-18,22,6);ctx.fillRect(x-16,py-5,6,13);ctx.fillRect(x+10,py-5,6,13);
+  ctx.fillStyle=p[2];ctx.fillRect(x-7,py-9,4,4);ctx.fillRect(x+4,py-9,4,4);
+  if(tier===1){ctx.fillStyle=p[1];ctx.fillRect(x-12,py-24,5,10);ctx.fillRect(x+7,py-24,5,10);}
+  if(tier===2){ctx.fillStyle="#e28a43";ctx.fillRect(x-16,py-12,6,8);ctx.fillRect(x+10,py-12,6,8);}
 }
 
 export default function MusouGame({onExit,profile}) {
@@ -85,6 +96,22 @@ export default function MusouGame({onExit,profile}) {
       const camX=clamp(s.x-canvas.width/2,0,WORLD.w-canvas.width),camY=clamp(s.y-canvas.height/2,0,WORLD.h-canvas.height);
       ctx.clearRect(0,0,canvas.width,canvas.height);
       zones.forEach(z=>{ctx.fillStyle=z.ground;ctx.fillRect(z.x-camX,z.y-camY,z.w,z.h);});
+      // Textura de chão determinística para os biomas de gelo e cinzas.
+      if(zone.id!=="forest"){
+        const tile=64,startX=Math.floor(camX/tile)*tile,startY=Math.floor(camY/tile)*tile;
+        for(let wy=startY;wy<camY+canvas.height+tile;wy+=tile)for(let wx=startX;wx<camX+canvas.width+tile;wx+=tile){
+          const r=seeded(wx*17+wy*31+(zone.id==="ice"?701:1901))(),x=wx-camX,y=wy-camY;
+          if(zone.id==="ice"){
+            ctx.fillStyle=r>.62?"#a7cbd0":r>.3?"#91bec8":"#83b1be";ctx.globalAlpha=.22;ctx.fillRect(x+5,y+7,48,42);ctx.globalAlpha=1;
+            ctx.strokeStyle="#e4f5f1";ctx.globalAlpha=.32;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+12,y+17);ctx.lineTo(x+24+r*18,y+25);ctx.lineTo(x+19,y+42);ctx.stroke();ctx.globalAlpha=1;
+            if(r>.86){ctx.fillStyle="#f2ffff";ctx.fillRect(x+38,y+12,3,3);ctx.fillRect(x+42,y+16,2,2);}
+          }else{
+            ctx.fillStyle=r>.65?"#74463a":r>.32?"#5c3c39":"#49343a";ctx.globalAlpha=.3;ctx.fillRect(x+4,y+5,55,50);ctx.globalAlpha=1;
+            ctx.strokeStyle="#d47a45";ctx.globalAlpha=.28;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+8,y+48);ctx.lineTo(x+22,y+31);ctx.lineTo(x+34,y+38);ctx.lineTo(x+51,y+12);ctx.stroke();ctx.globalAlpha=1;
+            if(r>.88){ctx.fillStyle="#f3a04b";ctx.globalAlpha=.7;ctx.fillRect(x+28,y+27,5,3);ctx.globalAlpha=1;}
+          }
+        }
+      }
       // Hand-authored Eldergreen terrain: meadows, winding roads, creek and clearings.
       if(zone.id==="forest"){
         const p=eldergreenMap.palette;ctx.fillStyle=p.meadow;ctx.fillRect(-camX,-camY,1600,3000);
@@ -102,7 +129,14 @@ export default function MusouGame({onExit,profile}) {
         const rng=seeded(zone.id==="ice"?702:1902);ctx.save();ctx.globalAlpha=.23;for(let i=0;i<260;i++){const wx=zone.x+rng()*zone.w,wy=rng()*WORLD.h,sx=wx-camX,sy=wy-camY;if(sx<0||sy<0||sx>canvas.width||sy>canvas.height)continue;ctx.fillStyle=zone.id==="ice"?(i%3?"#e8f7f5":"#4c8290"):(i%3?"#382f32":"#e18a55");ctx.fillRect(Math.round(sx),Math.round(sy),i%4+2,i%4+2);}ctx.globalAlpha=.16;ctx.strokeStyle=zone.dark;ctx.lineWidth=2;for(let x=zone.x;x<zone.x+zone.w;x+=96){ctx.beginPath();ctx.moveTo(x-camX,0);ctx.lineTo(x-camX,canvas.height);ctx.stroke();}for(let y=0;y<WORLD.h;y+=96){ctx.beginPath();ctx.moveTo(0,y-camY);ctx.lineTo(canvas.width,y-camY);ctx.stroke();}ctx.restore();}
       // Safe Zone settlement: walls, gate, buildings and a clearly marked sanctuary.
       const sx=SAFE.x-camX,sy=SAFE.y-camY;ctx.fillStyle="#263d2c";ctx.fillRect(sx,sy,SAFE.w,SAFE.h);ctx.fillStyle="#78945d";ctx.fillRect(sx+12,sy+12,SAFE.w-24,SAFE.h-24);ctx.strokeStyle="#e6d6a1";ctx.lineWidth=8;ctx.strokeRect(sx+8,sy+8,SAFE.w-16,SAFE.h-16);ctx.fillStyle="#d9c38a";ctx.fillRect(sx+SAFE.w/2-65,sy+SAFE.h-20,130,30);
-      [[sx+110,sy+100],[sx+520,sy+110],[sx+115,sy+470],[sx+520,sy+470]].forEach(([x,y])=>{ctx.fillStyle="#614b37";ctx.fillRect(x,y,170,120);ctx.fillStyle="#9d7952";ctx.fillRect(x+12,y+12,146,96);ctx.fillStyle="#49372c";ctx.fillRect(x+68,y+60,34,60);});
+      [[sx+110,sy+100],[sx+520,sy+110],[sx+115,sy+470],[sx+520,sy+470]].forEach(([x,y],i)=>{
+        ctx.fillStyle="#1e3025";ctx.fillRect(x-8,y+95,186,35);
+        ctx.fillStyle="#58402f";ctx.fillRect(x,y+20,170,100);ctx.fillStyle="#b58c5b";ctx.fillRect(x+8,y+28,154,84);
+        ctx.fillStyle=i%2?"#74483b":"#794b38";ctx.beginPath();ctx.moveTo(x-12,y+28);ctx.lineTo(x+85,y-28);ctx.lineTo(x+182,y+28);ctx.closePath();ctx.fill();
+        ctx.fillStyle="#d6b57a";ctx.fillRect(x+20,y+45,28,25);ctx.fillRect(x+120,y+45,28,25);ctx.fillStyle="#426b70";ctx.fillRect(x+24,y+49,20,17);ctx.fillRect(x+124,y+49,20,17);
+        ctx.strokeStyle="#d7c18d";ctx.lineWidth=3;ctx.strokeRect(x+20,y+45,28,25);ctx.strokeRect(x+120,y+45,28,25);
+        ctx.fillStyle="#49372c";ctx.fillRect(x+68,y+67,34,53);ctx.fillStyle="#b88c55";ctx.fillRect(x+73,y+72,24,48);ctx.fillStyle="#f0d18b";ctx.fillRect(x+90,y+94,3,3);
+      });
       ctx.fillStyle="#fff4c8";ctx.textAlign="center";ctx.font="bold 18px monospace";ctx.fillText("SAFE ZONE · REFÚGIO",sx+SAFE.w/2,sy+SAFE.h/2-12);ctx.font="12px monospace";ctx.fillText("ÁREA DE PREPARAÇÃO",sx+SAFE.w/2,sy+SAFE.h/2+14);
       basePoints.forEach((b,i)=>{const x=b.x-camX,y=b.y-camY;ctx.fillStyle=s.baseState[i]?"#e4c76c":"#4a3430";ctx.fillRect(x-34,y-26,68,52);ctx.fillStyle=s.baseState[i]?"#f9e8a1":"#c26b50";ctx.fillRect(x-25,y-18,50,36);ctx.fillStyle="#fff";ctx.font="bold 12px monospace";ctx.textAlign="center";ctx.fillText(s.baseState[i]?"ALIADA":"BASE INIMIGA",x,y+45);});
       s.dungeons.forEach((d,i)=>{if(s.dungeonUsed.has(i))return;const x=d.x-camX,y=d.y-camY;ctx.fillStyle="#211c2c";ctx.fillRect(x-25,y-24,50,48);ctx.fillStyle="#d7b5ff";ctx.fillRect(x-13,y-12,26,24);ctx.fillStyle="#fff";ctx.font="10px monospace";ctx.textAlign="center";ctx.fillText(d.name.toUpperCase(),x,y+39);ctx.font="9px monospace";ctx.fillText("AMEAÇA TIER "+d.tier,x,y+52);});
