@@ -24,8 +24,7 @@ test("new members are asked to choose email updates on their first approved acce
   assert.match(prompt, /Não quero receber/);
 });
 
-test("profile exposes an editable email updates preference", () => {
-  assert.match(authModal, /primeira entrada no portal/);
+test("profile does not expose the removed email updates checkbox", () => {
   const profileForm = readFileSync(new URL("../src/components/ProfileEditForm.jsx", import.meta.url), "utf8");
-  assert.match(profileForm, /Receber novidades por e-mail/);
+  assert.doesNotMatch(profileForm, /Receber novidades por e-mail/);
 });
