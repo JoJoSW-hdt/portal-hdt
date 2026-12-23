@@ -22,6 +22,10 @@ test("Musou enemies scale rewards and durability by biome", () => {
   assert.match(game, /tier,hp,maxHp:hp/);
 });
 
+test("Minimap player marker uses the same full-height scale as world markers", () => {
+  assert.match(game, /24\+\(s\.y\/WORLD\.h\)\*54-2/);
+});
+
 test("Musou level-ups improve maximum health and restore some HP", () => {
   assert.match(game, /while\(s\.xp>=s\.level\*120\)/);
   assert.match(game, /s\.maxHp\+=12/);
